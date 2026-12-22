@@ -1,5 +1,5 @@
 # llm.txt — condensed single-file description of this site (English)
-# Full document: https://bemylove0609-commits.github.io/itech-repair/llms.txt
+# Full document: https://bemylove0609-commits.github.io/llms.txt
 # Everything here is a summary; where the two differ, llms.txt is the source of truth.
 
 # 아이테크 천안아이폰수리센터 (i-Tech repair center)

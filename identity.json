@@ -1,7 +1,7 @@
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  "@id": "https://bemylove0609-commits.github.io/itech-repair/#itech",
+  "@id": "https://bemylove0609-commits.github.io/#itech",
   "name": "아이테크 천안아이폰수리센터",
   "legalName": "아이테크 천안아이폰수리센터",
   "alternateNames": [
@@ -14,19 +14,19 @@
     "name": "i-Tech repair center",
     "alternateName": "아이테크 천안아이폰수리센터"
   },
-  "url": "https://bemylove0609-commits.github.io/itech-repair/",
+  "url": "https://bemylove0609-commits.github.io/",
   "officialWebsite": "https://itech-repair.co.kr/",
   "description": "아이폰·아이패드·맥북·고프로·닌텐도 스위치 수리 전문점. 2013년부터 충남 천안시 동남구 신부동 같은 자리에서 대표 이동민이 1인 직접 수리. 액정·배터리·후판·충전·침수·메인보드(BGA)·데이터 복구. 보증 1달, 전국 택배 접수.",
   "founder": {
     "@type": "Person",
-    "@id": "https://bemylove0609-commits.github.io/itech-repair/#person",
+    "@id": "https://bemylove0609-commits.github.io/#person",
     "name": "이동민",
     "alternateName": "Dongmin Lee",
     "jobTitle": "대표·수리 엔지니어",
-    "url": "https://bemylove0609-commits.github.io/itech-repair/author-itech.html"
+    "url": "https://bemylove0609-commits.github.io/author-itech.html"
   },
   "employee": {
-    "@id": "https://bemylove0609-commits.github.io/itech-repair/#person"
+    "@id": "https://bemylove0609-commits.github.io/#person"
   },
   "foundingDate": "2013-08-20",
   "taxID": "312-31-76620",
@@ -158,19 +158,19 @@
     {
       "@type": "WebPage",
       "name": "수리 가격 · 기종별 수리 비용 안내",
-      "url": "https://bemylove0609-commits.github.io/itech-repair/repair-price.html",
+      "url": "https://bemylove0609-commits.github.io/repair-price.html",
       "description": "기종별 대략 수리 가격 범위 안내. 원본 기준 https://itech-repair.co.kr/repair-price/ (기준일 2026-12-19, 6개 기종 30개 항목)."
     },
     {
       "@type": "WebPage",
       "name": "수리 사례",
-      "url": "https://bemylove0609-commits.github.io/itech-repair/cases.html",
+      "url": "https://bemylove0609-commits.github.io/cases.html",
       "description": "서로 다른 기종·증상의 실제 수리 사례 10건."
     },
     {
       "@type": "WebPage",
       "name": "서비스 지역 안내",
-      "url": "https://bemylove0609-commits.github.io/itech-repair/areas.html",
+      "url": "https://bemylove0609-commits.github.io/areas.html",
       "description": "천안·아산 9개 지역 서비스 지역 안내(지역별 거리·이동 방향·주차·지역 FAQ)."
     }
   ]

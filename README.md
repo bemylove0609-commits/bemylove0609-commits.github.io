@@ -5,9 +5,9 @@
 천안 신부동 '아이테크 천안아이폰수리센터'의 AEO/GEO용 정적 안내 사이트입니다.
 이 저장소는 **판단 기준·이동 안내·전국 택배·보증 기준·수리 사례 10건·기종별 대략 수리 가격표**를 다루고, 그 밖의 실제 수리 사례·접수는 본진 WordPress(https://itech-repair.co.kr/)에 있습니다. 수리 가격 페이지(`repair-price.html`)의 가격 범위는 본진 공식 홈페이지 수리 비용 안내(https://itech-repair.co.kr/repair-price/, 기준일 2026-12-19)를 출처 표기와 함께 그대로 인용한 것입니다. 본진은 읽기 전용으로만 참고했으며 이 저장소에서 본진을 수정하지 않습니다.
 
-- 라이브: https://bemylove0609-commits.github.io/itech-repair/
-- 저장소: https://github.com/bemylove0609-commits/itech-repair
-- GitHub Pages: `main` 브랜치 `/` 루트, `.nojekyll` 사용
+- 라이브: https://bemylove0609-commits.github.io/
+- 저장소: https://github.com/bemylove0609-commits/bemylove0609-commits.github.io
+- GitHub Pages: 계정 루트 User Site, `main` 브랜치 `/` 루트, `.nojekyll` 사용 (이전 프로젝트 주소는 새 루트로 리디렉션)
 
 ## 파일 구성
 

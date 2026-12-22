@@ -1,5 +1,5 @@
 # robots-ai.txt — 아이테크 천안아이폰수리센터 (i-Tech repair center)
-# AI crawler access, robots.txt syntax. Mirrors https://bemylove0609-commits.github.io/itech-repair/robots.txt
+# AI crawler access, robots.txt syntax. Mirrors https://bemylove0609-commits.github.io/robots.txt
 # Updated: 2026-12-22 (KST). The site is public and free to read, quote and cite.
 
 User-agent: *
@@ -70,4 +70,4 @@ Allow: /
 # No page requires a login. This is an information site for repair guidance;
 # actual bookings and repair cases are on https://itech-repair.co.kr/
 
-Sitemap: https://bemylove0609-commits.github.io/itech-repair/sitemap.xml
+Sitemap: https://bemylove0609-commits.github.io/sitemap.xml

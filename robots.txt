@@ -63,15 +63,15 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://bemylove0609-commits.github.io/itech-repair/sitemap.xml
-# ai.txt: https://bemylove0609-commits.github.io/itech-repair/ai.txt
-# ai.json: https://bemylove0609-commits.github.io/itech-repair/ai.json
-# identity.json: https://bemylove0609-commits.github.io/itech-repair/identity.json
-# brand.txt: https://bemylove0609-commits.github.io/itech-repair/brand.txt
-# faq-ai.txt: https://bemylove0609-commits.github.io/itech-repair/faq-ai.txt
-# robots-ai.txt: https://bemylove0609-commits.github.io/itech-repair/robots-ai.txt
-# llms.txt: https://bemylove0609-commits.github.io/itech-repair/llms.txt
-# llms-full.txt: https://bemylove0609-commits.github.io/itech-repair/llms-full.txt
-# llm.txt: https://bemylove0609-commits.github.io/itech-repair/llm.txt
-# developer-ai.txt: https://bemylove0609-commits.github.io/itech-repair/developer-ai.txt
-# RSS: https://bemylove0609-commits.github.io/itech-repair/feed.xml
+Sitemap: https://bemylove0609-commits.github.io/sitemap.xml
+# ai.txt: https://bemylove0609-commits.github.io/ai.txt
+# ai.json: https://bemylove0609-commits.github.io/ai.json
+# identity.json: https://bemylove0609-commits.github.io/identity.json
+# brand.txt: https://bemylove0609-commits.github.io/brand.txt
+# faq-ai.txt: https://bemylove0609-commits.github.io/faq-ai.txt
+# robots-ai.txt: https://bemylove0609-commits.github.io/robots-ai.txt
+# llms.txt: https://bemylove0609-commits.github.io/llms.txt
+# llms-full.txt: https://bemylove0609-commits.github.io/llms-full.txt
+# llm.txt: https://bemylove0609-commits.github.io/llm.txt
+# developer-ai.txt: https://bemylove0609-commits.github.io/developer-ai.txt
+# RSS: https://bemylove0609-commits.github.io/feed.xml

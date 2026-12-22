@@ -24,8 +24,8 @@ import lxml.html
 from PIL import Image
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-SITE = "https://bemylove0609-commits.github.io/itech-repair"
-ROOT = "/itech-repair/"
+SITE = "https://bemylove0609-commits.github.io"
+ROOT = "/"
 WXR = "/workspace/work/wp-backup-2026-12-19/wxr/WordPress.2026-12-19-3.xml"
 
 errors = []
@@ -1207,6 +1207,34 @@ if len(ui_hits) > 30:
     err(f"UI 구어체 종결 총 {len(ui_hits)}건")
 if not ui_hits:
     print("[에디토리얼 QA] 메뉴·소제목·카드·버튼·캡션·메타 description 구어체 종결 0건")
+
+# ------------------------------------------------------------------ 구 주소 잔존 검사 (루트 User Site 이전 2026-12-22)
+OLD_PATTERNS = (
+    "github.io/itech" + "-repair",
+    "/itech" + "-repair/",
+    "github.com/bemylove0609-commits/itech" + "-repair",
+)
+_scan_files = list(SLUGS) + [
+    "404.html", "README.md", "robots.txt", "robots-ai.txt", "llms.txt", "llms-full.txt",
+    "llm.txt", "ai.txt", "ai.json", "identity.json", "brand.txt", "faq-ai.txt",
+    "developer-ai.txt", "sitemap.xml", "feed.xml", "assets/style.css",
+    "data/itech-store.json", "data/itech-places.csv", "data/itech-pages.json",
+]
+old_hits = []
+for _f in _scan_files:
+    _p = os.path.join(BASE, _f)
+    if not os.path.exists(_p):
+        continue
+    _t = read(_p)
+    for _pat in OLD_PATTERNS:
+        if _pat in _t:
+            old_hits.append((_f, _pat, _t.count(_pat)))
+for _f, _pat, _n in old_hits[:30]:
+    err(f"구 주소 잔존: {_f} — '{_pat}' {_n}건")
+if len(old_hits) > 30:
+    err(f"구 주소 잔존 파일 총 {len(old_hits)}건")
+if not old_hits:
+    print(f"[루트 이전] 구 주소 잔존 0건 (검사 파일 {len(_scan_files)}개 · 패턴 {len(OLD_PATTERNS)}종)")
 
 # ------------------------------------------------------------------ 출력
 print(f"페이지 {len(META)}장 + 404.html 검사 / HTML {len(docs)}개")

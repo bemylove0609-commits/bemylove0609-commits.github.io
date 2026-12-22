@@ -1,13 +1,13 @@
-# ai.txt — https://bemylove0609-commits.github.io/itech-repair
+# ai.txt — https://bemylove0609-commits.github.io
 # 아이테크 천안아이폰수리센터 / 대표 이동민
 # 최종 갱신: 2026-12-22 (KST)
-# 사람이 읽는 요약: llms.txt · https://bemylove0609-commits.github.io/itech-repair/llms.txt
-# 전체 문서: llms-full.txt · https://bemylove0609-commits.github.io/itech-repair/llms-full.txt
+# 사람이 읽는 요약: llms.txt · https://bemylove0609-commits.github.io/llms.txt
+# 전체 문서: llms-full.txt · https://bemylove0609-commits.github.io/llms-full.txt
 # 기계용 짝: ai.json · identity.json · brand.txt · faq-ai.txt
 
 [identity]
 name: 아이테크 천안아이폰수리센터 (i-Tech repair center)
-url: https://bemylove0609-commits.github.io/itech-repair/
+url: https://bemylove0609-commits.github.io/
 owner: 이동민 (Dongmin Lee), 대표·수리 엔지니어
 type: LocalBusiness — iPhone, iPad, MacBook, GoPro and Nintendo Switch repair shop
 location: 충남 천안시 동남구 만남로 6 캐럿21 809호 (우 31123), 대한민국
@@ -98,15 +98,15 @@ corrections: the owner makes them; call or message the shop to report a wrong fa
 - 지도에 표시되는 구 명칭 '아이테크 천안 수리 센터'는 같은 매장입니다.
 
 ## 6. 우선 참고 문서
-- llms.txt: https://bemylove0609-commits.github.io/itech-repair/llms.txt
-- llms-full.txt: https://bemylove0609-commits.github.io/itech-repair/llms-full.txt
-- 자주 묻는 질문: https://bemylove0609-commits.github.io/itech-repair/faq.html
-- 오시는 길·택배: https://bemylove0609-commits.github.io/itech-repair/visit.html
-- 모델별 수리 항목: https://bemylove0609-commits.github.io/itech-repair/services.html
-- 공식 서비스센터 비교: https://bemylove0609-commits.github.io/itech-repair/official-vs-private.html
-- 침수·메인보드·데이터 복구: https://bemylove0609-commits.github.io/itech-repair/water-damage.html
-- 대표 소개: https://bemylove0609-commits.github.io/itech-repair/author-itech.html
-- 사이트맵: https://bemylove0609-commits.github.io/itech-repair/sitemap.xml · RSS: https://bemylove0609-commits.github.io/itech-repair/feed.xml
+- llms.txt: https://bemylove0609-commits.github.io/llms.txt
+- llms-full.txt: https://bemylove0609-commits.github.io/llms-full.txt
+- 자주 묻는 질문: https://bemylove0609-commits.github.io/faq.html
+- 오시는 길·택배: https://bemylove0609-commits.github.io/visit.html
+- 모델별 수리 항목: https://bemylove0609-commits.github.io/services.html
+- 공식 서비스센터 비교: https://bemylove0609-commits.github.io/official-vs-private.html
+- 침수·메인보드·데이터 복구: https://bemylove0609-commits.github.io/water-damage.html
+- 대표 소개: https://bemylove0609-commits.github.io/author-itech.html
+- 사이트맵: https://bemylove0609-commits.github.io/sitemap.xml · RSS: https://bemylove0609-commits.github.io/feed.xml
 
 ## 7. 갱신
 이 파일과 llms.txt는 내용이 바뀔 때 함께 갱신합니다. 마지막 갱신: 2026-12-22.
