@@ -451,7 +451,7 @@ def head_html(p, canonical, robots="index,follow", jsonld=None, is_404=False):
 <meta name="ICBM" content="{LAT}, {LNG}">
 <link rel="icon" type="image/png" href="{ROOT}images/itech-icon.png">
 <link rel="apple-touch-icon" href="{ROOT}images/itech-icon.png">
-<link rel="stylesheet" href="{ROOT}assets/style.css">{jsonld_html}
+<link rel="stylesheet" href="{ROOT}assets/style.css?v=20261222b">{jsonld_html}
 </head>'''
 
 
