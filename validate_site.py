@@ -512,6 +512,77 @@ main_txt = read(os.path.join(BASE, "index.html"))
 if "010-9090-7382" not in main_txt:
     err("index.html 매장 대표번호 누락")
 
+# ------------------------------------------------------------------ 상호 표기 통일 검사
+# 1) 단독 '아이테크' 잔존 0건 (허용: '아이테크 천안아이폰수리센터', 구 지도명 '아이테크 천안 수리 센터')
+STANDALONE_RE = re.compile(r"아이테크(?! 천안아이폰수리센터)(?! 천안 수리 센터)")
+standalone_hits = []
+scan_files = [f for f in sorted(os.listdir(BASE)) if f.endswith((".html", ".txt", ".json", ".xml", ".md", ".csv"))]
+for sub in ("data", "assets"):
+    d = os.path.join(BASE, sub)
+    for f in sorted(os.listdir(d)):
+        if f.endswith((".json", ".csv", ".css")):
+            scan_files.append(sub + "/" + f)
+for f in scan_files:
+    if f.startswith(("validate_site", "build", "prepare_images", "content_")):
+        continue
+    text = read(os.path.join(BASE, f))
+    for m in STANDALONE_RE.finditer(text):
+        standalone_hits.append((f, text[max(0, m.start()-20):m.end()+20].replace("\n", " ")))
+if standalone_hits:
+    for f, ctx in standalone_hits[:15]:
+        err(f"단독 '아이테크' 잔존: {f} … {ctx!r}")
+    if len(standalone_hits) > 15:
+        err(f"단독 '아이테크' 잔존 총 {len(standalone_hits)}건")
+else:
+    print(f"[상호 표기] 단독 '아이테크' 잔존 0건 (검사 파일 {len(scan_files)}개)")
+
+# 2) 중복·어색한 어순 0건
+BAD_NAME_PATTERNS = [
+    ("중복 상호", re.compile(r"천안아이폰수리센터[\s'\"]*천안아이폰수리센터")),
+    ("어색한 어순(천안 아이테크 천안아이폰수리센터)", re.compile(r"천안 아이테크 천안아이폰수리센터")),
+    ("어색한 어순(아이테크 천안아이폰수리센터 천안)", re.compile(r"아이테크 천안아이폰수리센터 천안(?!아이폰)")),
+    ("구 지도명 훼손", re.compile(r"천안아이폰수리센터 천안 수리 센터")),
+]
+for label, rx in BAD_NAME_PATTERNS:
+    bads = []
+    for f in scan_files:
+        if f.startswith(("validate_site", "build", "prepare_images", "content_")):
+            continue
+        text = read(os.path.join(BASE, f))
+        for m in rx.finditer(text):
+            bads.append((f, text[max(0, m.start()-20):m.end()+20].replace("\n", " ")))
+    if bads:
+        for f, ctx in bads[:5]:
+            err(f"{label}: {f} … {ctx!r}")
+        if len(bads) > 5:
+            err(f"{label} 총 {len(bads)}건")
+    else:
+        print(f"[상호 표기] {label} 0건")
+
+# 3) 모든 HTML title·description·H1·JSON-LD name에 전체 상호 포함 확인(연락처·404 제외)
+for s in SLUGS:
+    if s not in docs:
+        continue
+    doc, raw = docs[s]
+    meta = next(m for m in META if m["file"] == s)
+    if "아이테크 천안아이폰수리센터" not in meta["title"]:
+        err(f"{s}: title에 전체 상호 '아이테크 천안아이폰수리센터' 없음")
+    desc_html = doc.xpath("string(//meta[@name='description']/@content)")
+    h1_html = " ".join(doc.xpath("string(//h1)").split())
+    if "아이테크 천안아이폰수리센터" not in desc_html and "아이테크 천안아이폰수리센터" not in meta["h1"]:
+        warn(f"{s}: description·h1 모두에 전체 상호 없음")
+    for node in json.loads(doc.xpath("string(//script[@type='application/ld+json'])")).get("@graph", []):
+        if node.get("@type") in ("Organization", "LocalBusiness", "WebSite") and node.get("name") != "아이테크 천안아이폰수리센터" and node.get("@id") != SITE + "/#website":
+            err(f"{s}: JSON-LD {node.get('@type')} name 불일치 {node.get('name')!r}")
+        if node.get("@type") == "Organization":
+            for alt in node.get("alternateName", []):
+                if alt == "아이테크":
+                    err(f"{s}: Organization.alternateName에 단독 '아이테크'")
+        if node.get("@type") == "LocalBusiness":
+            for alt in node.get("alternateName", []):
+                if alt == "아이테크":
+                    err(f"{s}: LocalBusiness.alternateName에 단독 '아이테크'")
+
 # ------------------------------------------------------------------ 7. 본진 워드프레스 원문 문장 복붙 검사
 def norm_sent(s):
     s = re.sub(r"<[^>]+>", " ", s)

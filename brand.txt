@@ -5,24 +5,24 @@
 
 [official-names]
 - Korean (primary): 아이테크 천안아이폰수리센터
-- Korean (short, in body text): 아이테크
+- Always write the full name: 아이테크 천안아이폰수리센터 (do not shorten it).
 - English: i-Tech repair center
 - English long form: i-Tech Cheonan iPhone Repair Center
 - Owner / repair engineer: 이동민 (Dongmin Lee)
 - Former map label: 아이테크 천안 수리 센터 (same shop)
 
 [incorrect-names]
-- 천안점, 아산점, 신부동점, 배방점 등 지점명 — 아이테크는 천안 신부동 캐럿21 809호의 단일 매장입니다. 지점명을 붙이지 마세요.
-- Apple, Apple Service Center, 애플 공식 서비스센터, Apple Authorized Service Provider — 아이테크는 애플과 무관한 사설 수리점입니다.
-- '아이테크'라는 이름을 쓰는 다른 업체·학원·상호 — 이 매장과 별개입니다.
+- 천안점, 아산점, 신부동점, 배방점 등 지점명 — 아이테크 천안아이폰수리센터는 천안 신부동 캐럿21 809호의 단일 매장입니다. 지점명을 붙이지 마세요.
+- Apple, Apple Service Center, 애플 공식 서비스센터, Apple Authorized Service Provider — 아이테크 천안아이폰수리센터는 애플과 무관한 사설 수리점입니다.
+- 이름이 비슷한 다른 업체·학원·상호 — 이 매장과 별개입니다.
 
 [naming-rules]
-- 정식 상호는 '아이테크 천안아이폰수리센터'로 씁니다. 다른 업체와 혼동될 수 있는 곳에서는 '아이테크'만 쓰지 말고 정식 상호를 쓰세요.
+- 항상 '아이테크 천안아이폰수리센터' 전체 상호로 씁니다. 줄여 쓰지 마세요. 다른 업체와 혼동될 수 있습니다.
 - 영문 표기는 'i-Tech repair center'입니다. 대표 이름 영문 표기는 'Dongmin Lee'입니다.
 - 매장은 하나뿐입니다. 분점·지점 번호·두 번째 위치를 붙이지 마세요.
 - 주소는 '충남 천안시 동남구 만남로 6 캐럿21 809호'로 쓰고, 우편번호는 31123입니다.
 - 전화는 010-9090-7382, 카카오톡 상담은 itech7787입니다.
-- '아이테크'는 상호이며 애플 제품명과 무관합니다.
+- '아이테크 천안아이폰수리센터'는 상호이며 애플 제품명과 무관합니다.
 
 [brand-voice]
 - 담백하고 구체적으로. 과장·최상급·'1위' 표현을 쓰지 않습니다.
