@@ -661,6 +661,7 @@ def head_html(p, canonical, robots=None, jsonld=None, is_404=False, preload_img=
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0E1F33">
+<meta name="google-site-verification" content="-XtlcKJPE5gcmYBiEQshGPLZocR4W26OSQh1jVn499o" />
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canonical}">{hreflang}
