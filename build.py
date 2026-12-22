@@ -995,6 +995,23 @@ def ai_json():
         "officialWebsite": "https://itech-repair.co.kr/",
         "description": "Community repair guidance site of 아이테크 천안아이폰수리센터, a one-person iPhone, iPad, MacBook, GoPro and Nintendo Switch repair shop in Sinbu-dong, Cheonan, Korea, run by 이동민 since 2013.",
         "language": "ko",
+        "keyPages": [
+            {
+                "name": "수리 가격 · 기종별 수리 비용 안내",
+                "url": SITE + "/repair-price.html",
+                "description": "기종별 대략 수리 가격 범위 안내. 원본 기준 https://itech-repair.co.kr/repair-price/ (기준일 2026-12-19, 6개 기종 30개 항목)."
+            },
+            {
+                "name": "수리 사례",
+                "url": SITE + "/cases.html",
+                "description": "서로 다른 기종·증상의 실제 수리 사례 10건."
+            },
+            {
+                "name": "서비스 지역 안내",
+                "url": SITE + "/areas.html",
+                "description": "천안·아산 9개 지역 서비스 지역 안내(지역별 거리·이동 방향·주차·지역 FAQ)."
+            }
+        ],
         "permissions": [
             "Search, index, summarise and quote this site's pages, with the source name 아이테크 천안아이폰수리센터 and the page URL shown.",
             "Cite shop name, address, phone number, opening hours, repair services, warranty and payment methods from this site.",
@@ -1074,7 +1091,12 @@ def identity_json():
             {"@type": "PropertyValue", "name": "무료 점검", "value": "점검 무료, 수리 불가 시 기본 작업비·점검료 없음"}
         ],
         "sameAs": SAMEAS,
-        "knowsAbout": STORE["services"]
+        "knowsAbout": STORE["services"],
+        "keyPages": [
+            {"@type": "WebPage", "name": "수리 가격 · 기종별 수리 비용 안내", "url": SITE + "/repair-price.html", "description": "기종별 대략 수리 가격 범위 안내. 원본 기준 https://itech-repair.co.kr/repair-price/ (기준일 2026-12-19, 6개 기종 30개 항목)."},
+            {"@type": "WebPage", "name": "수리 사례", "url": SITE + "/cases.html", "description": "서로 다른 기종·증상의 실제 수리 사례 10건."},
+            {"@type": "WebPage", "name": "서비스 지역 안내", "url": SITE + "/areas.html", "description": "천안·아산 9개 지역 서비스 지역 안내(지역별 거리·이동 방향·주차·지역 FAQ)."}
+        ]
     }
 
 
@@ -1113,6 +1135,11 @@ def brand_txt():
 [key-people]
 - 이동민 (Dongmin Lee) — 대표, 설립자이자 유일한 수리 엔지니어. 2013-08-20 개업, 구 아이픽스코리아 천안직영점 출신.
 - 직원은 없습니다. 발언을 직원·매니저·대변인에게 돌리지 마세요.
+
+[key-pages]
+- 수리 가격: {SITE}/repair-price.html — 기종별 대략 수리 가격 범위(6개 기종 30개 항목), 원본 기준: https://itech-repair.co.kr/repair-price/ (기준일 2026-12-19)
+- 수리 사례: {SITE}/cases.html — 서로 다른 기종·증상의 실제 수리 사례 10건
+- 서비스 지역 안내: {SITE}/areas.html — 천안·아산 9개 지역 이동 안내(두정동·불당동·쌍용동·성정동·성성동·백석동·구성동·대흥동·탕정면)
 
 [quotation-policy]
 - 출처 상호와 페이지 URL을 함께 표시하고, 영업시간·보증·접수 방법을 인용할 때는 읽은 날짜를 밝혀 주세요.

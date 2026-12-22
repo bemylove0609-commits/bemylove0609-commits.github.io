@@ -153,5 +153,25 @@
     "고프로 액정·침수·전원·SD 카드 수리",
     "닌텐도 스위치 충전·게임 카드 슬롯·조이콘 수리",
     "와이파이·블루투스 기능 제거 작업(작업 확인서 발급)"
+  ],
+  "keyPages": [
+    {
+      "@type": "WebPage",
+      "name": "수리 가격 · 기종별 수리 비용 안내",
+      "url": "https://bemylove0609-commits.github.io/itech-repair/repair-price.html",
+      "description": "기종별 대략 수리 가격 범위 안내. 원본 기준 https://itech-repair.co.kr/repair-price/ (기준일 2026-12-19, 6개 기종 30개 항목)."
+    },
+    {
+      "@type": "WebPage",
+      "name": "수리 사례",
+      "url": "https://bemylove0609-commits.github.io/itech-repair/cases.html",
+      "description": "서로 다른 기종·증상의 실제 수리 사례 10건."
+    },
+    {
+      "@type": "WebPage",
+      "name": "서비스 지역 안내",
+      "url": "https://bemylove0609-commits.github.io/itech-repair/areas.html",
+      "description": "천안·아산 9개 지역 서비스 지역 안내(지역별 거리·이동 방향·주차·지역 FAQ)."
+    }
   ]
 }
