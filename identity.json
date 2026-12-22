@@ -3,20 +3,30 @@
   "@type": "LocalBusiness",
   "@id": "https://bemylove0609-commits.github.io/itech-repair/#itech",
   "name": "아이테크 천안아이폰수리센터",
+  "legalName": "아이테크 천안아이폰수리센터",
   "alternateNames": [
     "i-Tech repair center",
     "i-Tech Cheonan iPhone Repair Center",
     "아이테크 천안 수리 센터"
   ],
+  "brand": {
+    "@type": "Brand",
+    "name": "i-Tech repair center",
+    "alternateName": "아이테크 천안아이폰수리센터"
+  },
   "url": "https://bemylove0609-commits.github.io/itech-repair/",
   "officialWebsite": "https://itech-repair.co.kr/",
   "description": "아이폰·아이패드·맥북·고프로·닌텐도 스위치 수리 전문점. 2013년부터 충남 천안시 동남구 신부동 같은 자리에서 대표 이동민이 1인 직접 수리. 액정·배터리·후판·충전·침수·메인보드(BGA)·데이터 복구. 보증 1달, 전국 택배 접수.",
   "founder": {
     "@type": "Person",
+    "@id": "https://bemylove0609-commits.github.io/itech-repair/#person",
     "name": "이동민",
     "alternateName": "Dongmin Lee",
     "jobTitle": "대표·수리 엔지니어",
     "url": "https://bemylove0609-commits.github.io/itech-repair/author-itech.html"
+  },
+  "employee": {
+    "@id": "https://bemylove0609-commits.github.io/itech-repair/#person"
   },
   "foundingDate": "2013-08-20",
   "taxID": "312-31-76620",
@@ -57,12 +67,46 @@
       "closes": "17:00"
     }
   ],
-  "paymentAccepted": "카드, 계좌입금, 현금",
-  "priceRange": "기종·증상 확인 후 안내 (이 사이트에 금액 미표시)",
+  "paymentAccepted": "카드, 계좌입금, 현금 (결제 방법에 따른 비용 차등 없음)",
+  "currenciesAccepted": "KRW",
+  "priceRange": "1만5천원~50만원 (기종·수리 항목별 대략 범위, 기준일 2026-12-19)",
   "areaServed": [
     "천안시",
     "아산시",
-    "충청남도"
+    "충청남도",
+    "대한민국"
+  ],
+  "additionalProperty": [
+    {
+      "@type": "PropertyValue",
+      "name": "영업시간",
+      "value": "평일 10:00~20:00 · 토요일 10:00~17:00 · 일요일 휴무"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "주차",
+      "value": "건물 지하주차장 무료"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "보증",
+      "value": "수리 부품·작업 기준 1달(30일), 이용자 과실 제외"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "보험 서류",
+      "value": "여행자보험, 일상생활배상책임보험 청구용 수리 서류 발급 가능"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "전국 택배",
+      "value": "전국 택배 접수 가능"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "무료 점검",
+      "value": "점검 무료, 수리 불가 시 기본 작업비·점검료 없음"
+    }
   ],
   "sameAs": [
     "https://itech-repair.co.kr/",

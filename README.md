@@ -3,7 +3,7 @@
 # 아이테크 천안아이폰수리센터 — GitHub Pages 안내 서브사이트
 
 천안 신부동 '아이테크 천안아이폰수리센터'의 AEO/GEO용 정적 안내 사이트입니다.
-실제 수리 사례·가격표·접수는 본진 WordPress(https://itech-repair.co.kr/)에 있고, 이 저장소는 **판단 기준·이동 안내·전국 택배·보증 기준(know)**만 다룹니다. 본진은 읽기 전용으로만 참고했으며 이 저장소에서 본진을 수정하지 않습니다.
+실제 수리 사례·접수는 본진 WordPress(https://itech-repair.co.kr/)에 있고, 이 저장소는 **판단 기준·이동 안내·전국 택배·보증 기준·기종별 대략 수리 가격표**를 다룹니다. 수리 가격 페이지(`repair-price.html`)의 가격 범위는 본진 공식 홈페이지 수리 비용 안내(https://itech-repair.co.kr/repair-price/, 기준일 2026-12-19)를 출처 표기와 함께 그대로 인용한 것입니다. 본진은 읽기 전용으로만 참고했으며 이 저장소에서 본진을 수정하지 않습니다.
 
 - 라이브: https://bemylove0609-commits.github.io/itech-repair/
 - 저장소: https://github.com/bemylove0609-commits/itech-repair
@@ -13,12 +13,12 @@
 
 | 경로 | 내용 |
 |---|---|
-| `index.html` 외 `*.html` | 안내 페이지 28장 (루트 평면, 슬러그 규칙 유지) |
-| `404.html` | 없는 주소 안내 (`noindex,follow`) |
+| `index.html` 외 `*.html` | 안내 페이지 29장 (루트 평면, 슬러그 규칙 유지) |
+| `404.html` | 없는 주소 안내 (`noindex, follow`) |
 | `robots.txt` · `robots-ai.txt` | 검색·AI 크롤러 허용 목록(봇 20종 + `*`) |
 | `llms.txt` · `llms-full.txt` · `llm.txt` | AI용 요약 / 전 페이지 요약 / 영문 축약 |
 | `ai.txt` · `ai.json` · `identity.json` · `brand.txt` · `faq-ai.txt` · `developer-ai.txt` | 허용·금지, 매장 신원, 표기 규칙, 사전 답변, 기술 문맥 |
-| `sitemap.xml` · `feed.xml` | 페이지 28개 사이트맵 / RSS 2.0 |
+| `sitemap.xml` · `feed.xml` | 페이지 29개 사이트맵 / RSS 2.0 |
 | `data/itech-store.json` | 매장 사실 단일 원본 (전화·주소·영업시간·정책·채널) |
 | `data/itech-places.csv` | 매장·주변 거점 좌표 |
 | `data/itech-pages.json` | 페이지 인벤토리 (빌드 시 content_*.py에서 생성) |
@@ -47,7 +47,7 @@ git add -A && git commit -m "..." && git push origin main
 
 ## 규칙
 
-- 본진 WordPress(`itech-repair.co.kr`)의 문장을 그대로 옮기지 않습니다. 사실만 참고해 새로 씁니다.
+- 본진 WordPress(`itech-repair.co.kr`)의 문장을 그대로 옮기지 않습니다. 사실만 참고해 새로 씁니다. **예외:** `repair-price.html`의 가격표와 안내 문구만 사용자 지시로 본진 가격표 원문을 출처와 함께 그대로 인용합니다.
 - 개인 번호·집 주소·가족 정보·기기 시리얼 번호를 넣지 않습니다. 매장 공식 번호 010-9090-7382, 카카오톡 상담 itech7787만 씁니다.
-- 수리 금액·가짜 후기·가짜 수치·애플 공인점 표현을 넣지 않습니다.
+- 수리 금액은 `repair-price.html`에 한해 본진 공식 가격표 원문을 출처와 함께 인용하며, 임의 금액·가짜 후기·가짜 수치·애플 공인점 표현을 넣지 않습니다.
 - 새 페이지를 추가하면 `content_*.py`에 페이지를 넣고 `build.py`를 다시 돌린 뒤 `validate_site.py`를 통과시킵니다. sitemap·feed·llms.txt·data/itech-pages.json은 자동 갱신됩니다.

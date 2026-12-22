@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """공통 HTML 조각 도우미. {{R}} 자리표시자는 build.py가 사이트 루트 경로로 치환한다."""
+import html as _html
 import os
+import re as _re
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -17,11 +19,12 @@ def dims(name):
 
 def img(name, alt, priority=False, lazy=True, caption=None, cls="photo"):
     w, h = dims(name)
-    extra = ""
     if priority:
-        extra = ' fetchpriority="high"'
+        extra = ' fetchpriority="high" loading="eager" decoding="async"'
     elif lazy:
-        extra = ' loading="lazy"'
+        extra = ' loading="lazy" decoding="async"'
+    else:
+        extra = ' decoding="async"'
     tag = (f'<img src="{PH}images/{name}" alt="{alt}" width="{w}" height="{h}"'
            f'{extra} class="{cls}">')
     if caption:
@@ -29,10 +32,14 @@ def img(name, alt, priority=False, lazy=True, caption=None, cls="photo"):
     return tag
 
 
-def tbl(headers, rows, cls=""):
+def tbl(headers, rows, cls="", label=None):
     head = "".join(f'<th scope="col">{c}</th>' for c in headers)
     body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
-    return (f'<div class="tablewrap"><table class="{cls}"><thead><tr>{head}</tr></thead>'
+    if not label:
+        plain = [_re.sub(r"<[^>]+>", "", str(c)).strip() for c in headers]
+        label = " · ".join(plain) + " 표"
+    aria = _html.escape(label, quote=True)
+    return (f'<div class="tablewrap"><table class="{cls}" aria-label="{aria}"><thead><tr>{head}</tr></thead>'
             f'<tbody>{body}</tbody></table></div>')
 
 

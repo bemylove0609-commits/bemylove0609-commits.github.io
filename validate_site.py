@@ -58,6 +58,18 @@ META = pages_meta()
 SLUGS = [m["file"] for m in META]
 CANON = {m["file"]: m["url"] for m in META}
 
+RICH_ROBOTS = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+MENU_NAMES = ["처음으로 가기", "모델별 수리 항목", "수리 가격", "서비스 지역 안내", "오시는 길·택배", "보험 처리 관련 안내", "FAQ", "공식 채널"]
+HUB_CRUMB = {
+    "services.html": "모델별 수리 항목",
+    "repair-price.html": "수리 가격",
+    "visit.html": "오시는 길·택배",
+    "faq.html": "FAQ",
+    "insurance.html": "보험 처리 관련 안내",
+    "channels.html": "공식 채널",
+}
+TECH_STATS = {}
+
 # ------------------------------------------------------------------ 1. 파일 존재
 REQUIRED_ROOT = [
     "index.html", "404.html", ".nojekyll", "README.md", ".gitignore",
@@ -96,6 +108,7 @@ for s in SLUGS + ["404.html"]:
         err(f"{s}: HTML 파싱 실패 {e}")
 
 ids_by_doc = {}
+primary_urls = {}
 all_links = {}   # file -> [href]
 imgs_used = {}   # file -> [src]
 
@@ -140,15 +153,16 @@ for s in SLUGS:
     if canon != exp:
         err(f"{s}: canonical 불일치 {canon!r} != {exp!r}")
 
-    # robots
+    # robots — 색인 페이지는 리치 스니펫 지시문까지, 404는 noindex
     robots = doc.xpath("string(//meta[@name='robots']/@content)").strip()
-    if is404 and robots != "noindex,follow":
-        err("404.html: robots noindex,follow 아님")
-    if not is404 and robots != "index,follow":
-        err(f"{s}: robots index,follow 아님 ({robots})")
+    if is404 and robots != "noindex, follow":
+        err("404.html: robots noindex, follow 아님")
+    if not is404 and robots != RICH_ROBOTS:
+        err(f"{s}: robots 리치 지시문 불일치 ({robots})")
 
-    # head 12필드
-    for prop in ("og:type", "og:locale", "og:site_name", "og:title", "og:description", "og:url", "og:image"):
+    # head 12필드 + 소셜·지역·발견성 메타
+    for prop in ("og:type", "og:locale", "og:site_name", "og:title", "og:description", "og:url",
+                 "og:image", "og:image:alt", "og:image:width", "og:image:height"):
         v = doc.xpath(f"string(//meta[@property='{prop}']/@content)").strip()
         if not v:
             err(f"{s}: {prop} 없음")
@@ -156,13 +170,38 @@ for s in SLUGS:
         err(f"{s}: og:url 불일치")
     if doc.xpath("string(//meta[@property='og:image']/@content)").strip() != SITE + "/images/og-itech.jpg":
         err(f"{s}: og:image 불일치")
+    if doc.xpath("string(//meta[@property='og:image:width']/@content)").strip() != "1200" or \
+            doc.xpath("string(//meta[@property='og:image:height']/@content)").strip() != "630":
+        err(f"{s}: og:image 크기 불일치")
     if doc.xpath("string(//meta[@name='twitter:card']/@content)").strip() != "summary_large_image":
         err(f"{s}: twitter:card 누락")
-    for g in ("geo.region", "geo.placename", "geo.position"):
+    for tname in ("twitter:title", "twitter:description", "twitter:image", "twitter:image:alt"):
+        if not doc.xpath(f"string(//meta[@name='{tname}']/@content)").strip():
+            err(f"{s}: {tname} 없음")
+    if doc.xpath("string(//meta[@name='twitter:image']/@content)").strip() != SITE + "/images/og-itech.jpg":
+        err(f"{s}: twitter:image 불일치")
+    if not doc.xpath("string(//meta[@name='theme-color']/@content)").strip():
+        err(f"{s}: theme-color 없음")
+    for g in ("geo.region", "geo.placename", "geo.position", "ICBM"):
         if not doc.xpath(f"string(//meta[@name='{g}']/@content)").strip():
             err(f"{s}: {g} 없음")
+    geo_pos = doc.xpath("string(//meta[@name='geo.position']/@content)").strip()
+    exp_geo = f"{STORE['geo']['latitude']};{STORE['geo']['longitude']}"
+    if geo_pos != exp_geo:
+        err(f"{s}: geo.position 불일치 {geo_pos!r} != {exp_geo!r}")
+    icbm = doc.xpath("string(//meta[@name='ICBM']/@content)").strip()
+    if icbm != f"{STORE['geo']['latitude']}, {STORE['geo']['longitude']}":
+        err(f"{s}: ICBM 불일치")
     if not doc.xpath("//link[@rel='alternate'][@type='application/rss+xml']/@href"):
         err(f"{s}: RSS alternate 없음")
+    for tfile in ("llms.txt", "llms-full.txt"):
+        if not doc.xpath(f"//link[@rel='alternate'][@type='text/plain'][@href='{SITE}/{tfile}']"):
+            err(f"{s}: {tfile} alternate 링크 없음")
+    if not is404:
+        for hl in ("ko-KR", "x-default"):
+            hv = doc.xpath(f"string(//link[@rel='alternate'][@hreflang='{hl}']/@href)").strip()
+            if hv != exp:
+                err(f"{s}: hreflang {hl} 없음/불일치")
     if not doc.xpath("//link[@rel='author']/@href"):
         err(f"{s}: rel=author 없음")
     if not doc.xpath("//link[@rel='icon']/@href") or not doc.xpath("//link[@rel='apple-touch-icon']/@href"):
@@ -186,11 +225,13 @@ for s in SLUGS:
             graph = data.get("@graph") or []
             types = {}
             ids = set()
+            node_by_id = {}
             for node in graph:
                 t = node.get("@type")
                 types.setdefault(t, []).append(node)
                 if node.get("@id"):
                     ids.add(node["@id"])
+                    node_by_id[node["@id"]] = node
             for need in ("Organization", "LocalBusiness", "WebSite"):
                 if need not in types:
                     err(f"{s}: @graph에 {need} 없음")
@@ -212,25 +253,208 @@ for s in SLUGS:
                         qs = types["FAQPage"][0].get("mainEntity", [])
                         if len(qs) != meta["faq_count"]:
                             err(f"{s}: FAQPage 문항 수 {len(qs)} != 본문 {meta['faq_count']}")
-                        # 본문 details와 문답 일치
+                        # 본문 details와 문답 일치 — 전 페이지 대상
                         det = doc.xpath("//div[contains(@class,'faq')]//details")
                         body_pairs = [(d.xpath("string(summary)").strip(), " ".join(d.xpath("string(p)").split())) for d in det]
-                        if meta["file"] == "faq.html":
-                            sch_pairs = [(q["name"], q["acceptedAnswer"]["text"]) for q in qs]
-                            if body_pairs != sch_pairs:
-                                err("faq.html: 본문 details와 FAQPage 문답 불일치")
+                        sch_pairs = [(q["name"], q["acceptedAnswer"]["text"]) for q in qs]
+                        if body_pairs != sch_pairs:
+                            err(f"{s}: 본문 details와 FAQPage 문답 불일치")
                 if meta["faq_count"] == 0 and "FAQPage" in types:
                     warn(f"{s}: FAQPage 스키마가 있으나 본문 FAQ 없음")
-            # LocalBusiness 필드
-            lb = types["LocalBusiness"][0]
-            if lb.get("telephone") != "+82-10-9090-7382":
+                # WebPage 심화 필드
+                wp = (types.get("WebPage") or types.get("ProfilePage"))[0]
+                for wk in ("datePublished", "dateModified", "inLanguage", "isPartOf", "about", "mainEntity", "primaryImageOfPage", "speakable"):
+                    if not wp.get(wk):
+                        err(f"{s}: WebPage {wk} 비어 있음")
+                if wp.get("dateModified") != meta["updated"]:
+                    err(f"{s}: WebPage dateModified != updated")
+                if wp.get("inLanguage") != "ko-KR":
+                    err(f"{s}: WebPage inLanguage != ko-KR")
+                pi = wp.get("primaryImageOfPage") or {}
+                pi_url = pi.get("url", "")
+                primary_urls[s] = pi_url
+                if not pi_url.startswith(SITE + "/images/") or not os.path.exists(os.path.join(BASE, "images", pi_url.rsplit("/", 1)[-1])):
+                    err(f"{s}: primaryImageOfPage 이미지 경로 오류 {pi_url!r}")
+                if not (isinstance(pi.get("width"), int) and isinstance(pi.get("height"), int)):
+                    err(f"{s}: primaryImageOfPage width/height 누락")
+                sp = (wp.get("speakable") or {}).get("cssSelector")
+                if not sp or (isinstance(sp, list) and not all(isinstance(x, str) and x for x in sp)):
+                    err(f"{s}: speakable cssSelector 오류")
+                # 예상 mainEntity @id
+                if meta["type"] == "profile":
+                    exp_me = SITE + "/#person"
+                elif meta["has_service"]:
+                    exp_me = meta["url"] + "#service"
+                elif s == "visit.html":
+                    exp_me = meta["url"] + "#howto"
+                elif s == "faq.html":
+                    exp_me = meta["url"] + "#faq"
+                elif meta["type"] == "hub" and "ItemList" in types:
+                    exp_me = meta["url"] + "#itemlist"
+                else:
+                    exp_me = SITE + "/#itech"
+                if (wp.get("mainEntity") or {}).get("@id") != exp_me:
+                    err(f"{s}: WebPage mainEntity 불일치 {(wp.get('mainEntity') or {}).get('@id')!r} != {exp_me!r}")
+                # Organization 심화
+                org = types["Organization"][0]
+                for ok in ("name", "legalName", "description", "url", "logo", "image", "foundingDate", "founder", "contactPoint", "sameAs"):
+                    if not org.get(ok):
+                        err(f"{s}: Organization {ok} 비어 있음")
+                # LocalBusiness 심화 — 전체본(홈·허브·대표 소개)에서 검사, 축약본은 핵심 연결만
+                lb = types["LocalBusiness"][0]
+                if (lb.get("parentOrganization") or {}).get("@id") != SITE + "/#org":
+                    err(f"{s}: parentOrganization 미연결")
+                if meta["type"] in ("home", "hub", "profile"):
+                    for lk in ("legalName", "geo", "hasMap", "openingHoursSpecification", "foundingDate", "priceRange", "currenciesAccepted", "paymentAccepted", "areaServed", "sameAs", "founder"):
+                        if not lb.get(lk):
+                            err(f"{s}: LocalBusiness {lk} 비어 있음")
+                    geo = lb.get("geo") or {}
+                    if abs(geo.get("latitude", 0) - STORE["geo"]["latitude"]) > 1e-6 or abs(geo.get("longitude", 0) - STORE["geo"]["longitude"]) > 1e-6:
+                        err(f"{s}: LocalBusiness geo 불일치")
+                    if len(lb.get("openingHoursSpecification", [])) != 2:
+                        err(f"{s}: openingHoursSpecification 2개 아님")
+                    if lb.get("foundingDate") != STORE["foundingDate"]:
+                        err(f"{s}: LocalBusiness foundingDate 불일치")
+                    pa = lb.get("paymentAccepted", "")
+                    if not all(w in pa for w in ("카드", "계좌입금", "현금")) or "차등 없음" not in pa:
+                        err(f"{s}: paymentAccepted 문구 불일치")
+                    for fk in ("employee", "brand", "hasOfferCatalog"):
+                        if not lb.get(fk):
+                            err(f"{s}: LocalBusiness(전체) {fk} 비어 있음")
+                    hoc = lb.get("hasOfferCatalog")
+                    hoc_list = hoc if isinstance(hoc, list) else [hoc]
+                    cats = []
+                    for c in hoc_list:
+                        if isinstance(c, dict) and "@id" in c and "itemListElement" not in c:
+                            cats.append(node_by_id.get(c["@id"], {}))
+                        elif isinstance(c, dict):
+                            cats.append(c)
+                    svc_cats = [c for c in cats if c.get("name") == "모델별 수리 항목"]
+                    if not svc_cats:
+                        err(f"{s}: OfferCatalog '모델별 수리 항목' 없음")
+                    else:
+                        lst = svc_cats[0].get("itemListElement") or []
+                        if len(lst) != sum(1 for x in META if x["has_service"]):
+                            err(f"{s}: OfferCatalog 항목 수 {len(lst)} != 서비스 페이지 수")
+                        for of in lst:
+                            if "price" in of or "priceSpecification" in of:
+                                err(f"{s}: 일반 서비스 Offer에 가격 금지")
+                            io = of.get("itemOffered") or {}
+                            if io.get("@type") != "Service" or not io.get("name") or not io.get("url"):
+                                err(f"{s}: Offer.itemOffered 오류")
+                # 수리 가격 페이지 — 검증된 가격 범위 OfferCatalog + 화면 표와 교차 검증
+                if s == "repair-price.html":
+                    pc = node_by_id.get(meta["url"] + "#price-catalog")
+                    if not pc or pc.get("@type") != "OfferCatalog":
+                        err("repair-price.html: price-catalog OfferCatalog 없음")
+                    else:
+                        groups = pc.get("itemListElement") or []
+                        if len(groups) != 6:
+                            err(f"repair-price.html: 가격 카테고리 {len(groups)}개 (6개여야 함)")
+                        offs = [o for g in groups for o in (g.get("itemListElement") or [])]
+                        if len(offs) != 30:
+                            err(f"repair-price.html: 가격 Offer {len(offs)}개 (30개여야 함)")
+                        # 화면 표(6개×5행)와 이름·범위·통화 일치
+                        tables = doc.xpath("//article//table")
+                        rows = []
+                        for tb in tables:
+                            for tr in tb.xpath(".//tbody/tr"):
+                                tds = [" ".join(td.text_content().split()) for td in tr.xpath("./td")]
+                                if len(tds) >= 2:
+                                    rows.append((tds[0], tds[1]))
+                        if len(tables) != 6 or len(rows) != 30:
+                            err(f"repair-price.html: 화면 가격표 {len(tables)}개/{len(rows)}행 (6개/30행이어야 함)")
+                        def _won(t):
+                            parts = t.split("~")
+                            vals = []
+                            for p in parts:
+                                tot = 0
+                                m = re.search(r"(\d+)만", p)
+                                if m:
+                                    tot += int(m.group(1)) * 10000
+                                m = re.search(r"(\d+)천", p)
+                                if m:
+                                    tot += int(m.group(1)) * 1000
+                                if not tot:
+                                    tot = int(re.sub(r"\D", "", p) or 0)
+                                vals.append(tot)
+                            return min(vals), max(vals)
+                        for i, (of, (tname, tprice)) in enumerate(zip(offs, rows), 1):
+                            io = of.get("itemOffered") or {}
+                            ps = of.get("priceSpecification") or {}
+                            lo, hi = _won(tprice)
+                            if io.get("name") != tname:
+                                err(f"repair-price.html: {i}번 가격 항목명 불일치 {io.get('name')!r} != {tname!r}")
+                            if ps.get("minPrice") != lo or ps.get("maxPrice") != hi:
+                                err(f"repair-price.html: {i}번 가격 범위 불일치 {ps.get('minPrice')}~{ps.get('maxPrice')} != {lo}~{hi}")
+                            if ps.get("priceCurrency") != "KRW" or of.get("priceCurrency") != "KRW":
+                                err(f"repair-price.html: {i}번 priceCurrency != KRW")
+                            if (of.get("description") or "") != f"대략 {tprice}":
+                                err(f"repair-price.html: {i}번 가격 설명 불일치")
+                        # 출처 링크 필수(상단·하단)
+                        if len(doc.xpath("//article//a[contains(@href,'itech-repair.co.kr/repair-price/')]")) < 2:
+                            err("repair-price.html: 원본 가격표 출처 링크(상단·하단) 부족")
+                elif any(node.get("@type") == "OfferCatalog" and "price-catalog" in str(node.get("@id", "")) for node in graph):
+                    err(f"{s}: repair-price.html 외 페이지에 price-catalog 있음")
+                # BreadcrumbList 라벨 = 확정 메뉴명
+                if "BreadcrumbList" in types:
+                    items = types["BreadcrumbList"][0].get("itemListElement", [])
+                    names = [it.get("name") for it in items]
+                    if not names or names[0] != "처음으로 가기":
+                        err(f"{s}: Breadcrumb 첫 항목이 '처음으로 가기'가 아님 {names[:1]!r}")
+                    if s in HUB_CRUMB and (len(names) < 2 or names[1] != HUB_CRUMB[s]):
+                        err(f"{s}: Breadcrumb 2번째 라벨이 메뉴명과 다름 {names[:2]!r} != {HUB_CRUMB[s]!r}")
+                    if (meta["has_service"] or meta["type"] == "guide") and (len(names) < 2 or names[1] != "모델별 수리 항목"):
+                        err(f"{s}: Breadcrumb 상위 라벨이 '모델별 수리 항목'이 아님 {names[:2]!r}")
+                    bc_nav = doc.xpath("//nav[contains(@class,'breadcrumb')]")
+                    if not bc_nav:
+                        err(f"{s}: 화면 breadcrumb nav 없음")
+                    else:
+                        vis = [x.strip() for x in bc_nav[0].text_content().split("›")]
+                        if vis != names:
+                            err(f"{s}: 화면 breadcrumb != JSON-LD BreadcrumbList {vis!r} != {names!r}")
+                # HowTo — visit.html 전국 택배 접수 절차
+                if s == "visit.html":
+                    if "HowTo" not in types:
+                        err("visit.html: HowTo 스키마 없음")
+                    else:
+                        ht = types["HowTo"][0]
+                        hsteps = ht.get("step") or []
+                        ols = doc.xpath("//article//ol[contains(@class,'steps')]")
+                        if len(ols) < 2:
+                            err("visit.html: 택배 절차 ol.steps 없음")
+                        else:
+                            lis = ols[1].xpath("./li")
+                            if len(hsteps) != len(lis):
+                                err(f"visit.html: HowTo 단계 수 {len(hsteps)} != 본문 {len(lis)}")
+                            else:
+                                for i, (hs, li) in enumerate(zip(hsteps, lis), 1):
+                                    bn = li.xpath("string(b)").strip()
+                                    spn = " ".join(li.xpath("string(span)").split())
+                                    if hs.get("name") != bn or hs.get("text") != spn:
+                                        err(f"visit.html: HowTo {i}단계가 본문과 다름")
+                elif "HowTo" in types:
+                    err(f"{s}: HowTo가 visit.html 외 페이지에 있음")
+            # LocalBusiness 핵심값은 404 포함 전 페이지
+            lb0 = types["LocalBusiness"][0]
+            if lb0.get("telephone") != "+82-10-9090-7382":
                 err(f"{s}: LocalBusiness telephone 불일치")
-            addr = lb.get("address", {})
+            addr = lb0.get("address", {})
             if addr.get("streetAddress") != "만남로 6 캐럿21 809호" or addr.get("postalCode") != "31123":
                 err(f"{s}: LocalBusiness address 불일치")
-            for bad_key in ("aggregateRating", "review"):
-                if bad_key in lb:
-                    err(f"{s}: LocalBusiness에 {bad_key} 금지")
+            # 금지 — 가짜 평점·후기·검증 안 된 가격 (그래프 전체 깊은 검사)
+            def scan_forbidden(obj, path=""):
+                if isinstance(obj, dict):
+                    for k, v in obj.items():
+                        if k in ("aggregateRating", "review", "ratingValue", "reviewCount"):
+                            err(f"{s}: 스키마에 {k} 금지 ({path})")
+                        if k in ("price", "priceSpecification", "priceCurrency") and s != "repair-price.html":
+                            err(f"{s}: 스키마에 {k} 금지 ({path})")
+                        scan_forbidden(v, path + "/" + k)
+                elif isinstance(obj, list):
+                    for x in obj:
+                        scan_forbidden(x, path)
+            scan_forbidden(graph)
             # 모든 @id 참조가 같은 문서 안에 존재하는지 (외부 @id 제외)
             def check_refs(obj):
                 if isinstance(obj, dict):
@@ -258,7 +482,34 @@ for s in SLUGS:
     # id 수집
     ids_by_doc[s] = set(doc.xpath("//*[@id]/@id"))
 
-    # 이미지
+    # 시맨틱·접근성 — skip-link, header/nav/article/footer, 헤딩 계층, 표 라벨
+    if not doc.xpath("//a[contains(@class,'skip')][@href='#main']"):
+        err(f"{s}: skip-link 없음")
+    if not doc.xpath("//main[@id='main']"):
+        err(f"{s}: <main id='main'> 없음")
+    if not doc.xpath("//header"):
+        err(f"{s}: <header> 없음")
+    if not doc.xpath("//nav[@aria-label]"):
+        err(f"{s}: <nav aria-label> 없음")
+    if not doc.xpath("//footer"):
+        err(f"{s}: <footer> 없음")
+    if not is404:
+        if not doc.xpath("//main//article"):
+            err(f"{s}: <article> 없음")
+        prev_lvl = 0
+        for h in doc.xpath("//article//h1|//article//h2|//article//h3|//article//h4|//article//h5|//article//h6"):
+            lvl = int(h.tag[1])
+            if prev_lvl and lvl > prev_lvl + 1:
+                err(f"{s}: 헤딩 단계 건너뜀 {h.tag} '{' '.join(h.text_content().split())[:40]}'")
+            prev_lvl = lvl
+    for t in doc.xpath("//table"):
+        if not (t.xpath(".//caption") or (t.get("aria-label") or "").strip() or t.get("aria-labelledby")):
+            err(f"{s}: table에 caption/aria-label 없음")
+        for th in t.xpath(".//th"):
+            if th.get("scope") not in ("col", "row"):
+                err(f"{s}: th scope 누락 '{' '.join(th.text_content().split())[:20]}'")
+
+    # 이미지 — alt·치수·로딩 전략(fetchpriority/eager/lazy/decoding)
     srcs = doc.xpath("//img/@src")
     imgs_used[s] = srcs
     if len(srcs) == 0:
@@ -272,14 +523,40 @@ for s in SLUGS:
             err(f"{s}: img alt가 일반명사 {src}")
         if not im.get("width") or not im.get("height"):
             err(f"{s}: img width/height 누락 {src}")
+        loading = (im.get("loading") or "").strip()
+        decoding = (im.get("decoding") or "").strip()
+        fp = (im.get("fetchpriority") or "").strip()
+        if not loading:
+            err(f"{s}: img loading 속성 누락 {src}")
+        if decoding != "async":
+            err(f"{s}: img decoding=async 누락 {src}")
+        if fp == "high" and loading != "eager":
+            err(f"{s}: 우선순위 이미지 loading=eager 아님 {src}")
         if not src.startswith(ROOT + "images/"):
             if not src.startswith("http"):
                 err(f"{s}: img src가 로컬 images/ 밖: {src}")
                 continue
         if src.startswith(ROOT):
-            fp = os.path.join(BASE, src[len(ROOT):])
-            if not os.path.exists(fp) or os.path.getsize(fp) == 0:
+            fp_img = os.path.join(BASE, src[len(ROOT):])
+            if not os.path.exists(fp_img) or os.path.getsize(fp_img) == 0:
                 err(f"{s}: img 파일 없음/빈 파일 {src}")
+            elif os.path.getsize(fp_img) > 300 * 1024:
+                err(f"{s}: 이미지 파일 300KB 초과 {src} {os.path.getsize(fp_img)//1024}KB")
+    # LCP 후보(히어로/본문 첫 콘텐츠 사진)에 fetchpriority=high 확인
+    if not is404:
+        if meta["type"] == "home":
+            first = doc.xpath("//section[contains(@class,'hero-band')]//img")
+        else:
+            first = [x for x in doc.xpath("//article//img")
+                     if x.get("src", "").startswith(ROOT + "images/")
+                     and not x.get("src", "").endswith(("itech-icon.png", "itech-logo.png"))][:1]
+        if first and (first[0].get("fetchpriority") or "") != "high":
+            err(f"{s}: LCP 후보 이미지에 fetchpriority=high 없음")
+        # 실제 사진을 primaryImageOfPage로 쓴 페이지는 preload 링크 필수
+        pu = primary_urls.get(s, "")
+        if pu and pu != SITE + "/images/og-itech.jpg":
+            if not doc.xpath(f"//head/link[@rel='preload'][@as='image'][@href='{pu}']"):
+                err(f"{s}: 대표 이미지 preload 링크 없음 {pu}")
 
     # 링크 수집
     links = doc.xpath("//a/@href")
@@ -314,8 +591,28 @@ for s, links in all_links.items():
             if anchor not in ids_by_doc[target]:
                 err(f"{s}: 앵커 대상 없음 {href}")
 
+# 고아 페이지 — 다른 페이지에서 내부 링크를 하나도 받지 못한 페이지 0건
+incoming = {s: set() for s in SLUGS}
+for s, links in all_links.items():
+    if s == "404.html":
+        continue
+    for href in links:
+        href = href.strip()
+        if href.startswith(ROOT):
+            rest = href[len(ROOT):]
+            target, _, _anchor = rest.partition("#")
+            target = target or "index.html"
+            if target in incoming and target != s:
+                incoming[target].add(s)
+orphans = [s for s in SLUGS if not incoming[s]]
+for s in orphans:
+    err(f"{s}: 고아 페이지(다른 페이지에서 링크 없음)")
+print(f"[링크 그래프] 고아 페이지 {len(orphans)}건 · 깨진 내부링크/앵커 검사 완료")
+
 # 링크된 로컬 파일(이미지·css·txt·xml·json) 존재 확인은 위에서 처리. style.css 내 url() 확인
 css = read(os.path.join(BASE, "assets/style.css"))
+if ".skip" not in css:
+    err("style.css에 skip-link 스타일(.skip) 없음")
 for m in re.finditer(r"url\(([^)]+)\)", css):
     u = m.group(1).strip("'\" ")
     if u.startswith("data:"):
@@ -366,10 +663,31 @@ IDJ = load_json("identity.json")
 PJ = load_json("data/itech-pages.json")
 SJ = load_json("data/itech-store.json")
 
+IMG_NS = "http://www.google.com/schemas/sitemap-image/1.1"
+sm_imgs = []
 try:
     sm = ET.parse(os.path.join(BASE, "sitemap.xml"))
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in sm.findall(".//sm:loc", ns)]
+    for u in sm.findall(".//sm:url", ns):
+        loc = u.findtext("sm:loc", namespaces=ns)
+        lm = u.findtext("sm:lastmod", namespaces=ns) or ""
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", lm):
+            err(f"sitemap.xml lastmod 형식 오류: {loc} {lm!r}")
+        img_el = u.find("{%s}image" % IMG_NS)
+        il = img_el.findtext("{%s}loc" % IMG_NS) if img_el is not None else None
+        if not il:
+            err(f"sitemap.xml image:loc 없음: {loc}")
+        else:
+            sm_imgs.append(il)
+            if not il.startswith(SITE + "/images/"):
+                err(f"sitemap.xml image:loc 경로 오류: {il}")
+            elif not os.path.exists(os.path.join(BASE, "images", il.rsplit("/", 1)[-1])):
+                err(f"sitemap.xml image 파일 없음: {il}")
+    if not sm.findall(".//{%s}image" % IMG_NS):
+        err("sitemap.xml에 image:image 확장 태그 없음")
+    if len(locs) != len(set(locs)):
+        err("sitemap.xml URL 중복")
 except Exception as e:
     err(f"sitemap.xml 파싱 실패 {e}")
     locs = []
@@ -380,6 +698,14 @@ try:
     feed_links = [it.findtext("link") for it in items]
     if not fd.findall(".//channel/atom:link", {"atom": "http://www.w3.org/2005/Atom"}):
         err("feed.xml: atom:link self 없음")
+    for it in items:
+        for tag in ("title", "link", "guid", "pubDate", "description"):
+            if not (it.findtext(tag) or "").strip():
+                err(f"feed.xml item {tag} 누락: {it.findtext('link')}")
+        if it.findtext("guid") != it.findtext("link"):
+            err(f"feed.xml guid != link: {it.findtext('link')}")
+        if not re.fullmatch(r"(Mon|Tue|Wed|Thu|Fri|Sat|Sun), \d{2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4} \d{2}:\d{2}:\d{2} \+0900", it.findtext("pubDate") or ""):
+            err(f"feed.xml pubDate 형식 오류: {it.findtext('link')}")
 except Exception as e:
     err(f"feed.xml 파싱 실패 {e}")
     items, feed_links = [], []
@@ -387,8 +713,11 @@ except Exception as e:
 canon_set = {m["url"] for m in META}
 if len(locs) != len(META) or set(locs) != canon_set:
     err(f"sitemap.xml URL 불일치: {len(locs)}개 / 페이지 {len(META)}개")
+if len(sm_imgs) != len(META):
+    err(f"sitemap.xml image:image 수 {len(sm_imgs)} != 페이지 {len(META)}")
 if len(feed_links) != len(META) or set(feed_links) != canon_set:
     err(f"feed.xml link 불일치: {len(feed_links)} / {len(META)}")
+print(f"[사이트맵/피드] sitemap {len(locs)} URL · image:image {len(sm_imgs)}개 · feed {len(feed_links)} item 검증")
 if PJ != META:
     err("data/itech-pages.json이 내구 메타와 다름")
 if len(META) < 20:
@@ -477,6 +806,40 @@ faq_doc = docs["faq.html"][0]
 details_n = len(faq_doc.xpath("//div[contains(@class,'faq')]//details"))
 if q_count != details_n:
     err(f"faq-ai.txt 질문({q_count})과 faq.html details({details_n}) 불일치")
+
+# 기계판독 정합성 — 메뉴명 7개·확정 정책·필수 발견 경로
+for mn in MENU_NAMES:
+    if mn not in llms:
+        err(f"llms.txt에 확정 메뉴명 누락: {mn}")
+    if mn not in read(os.path.join(BASE, "index.html")):
+        err(f"index.html에 확정 메뉴명 누락: {mn}")
+for pol, where in (("보증", llms), ("1달", llms), ("보험 서류", llms), ("전국 택배", llms), ("무료 점검", llms), ("계좌입금", llms), ("현금", llms)):
+    if pol not in where:
+        err(f"llms.txt에 확정 정책 문구 누락: {pol}")
+for pol in ("보증", "1달", "보험", "전국 택배", "점검", "계좌", "현금", "차등"):
+    if pol not in ai_txt:
+        err(f"ai.txt에 확정 정책 문구 누락: {pol}")
+if "출처: 출처" in llms:
+    err("llms.txt 중복 문구 '출처: 출처'")
+for mf in ("ai.txt", "ai.json", "identity.json", "brand.txt", "faq-ai.txt", "robots-ai.txt", "llms.txt",
+           "llms-full.txt", "llm.txt", "developer-ai.txt"):
+    if f"# {mf}: {SITE}/{mf}" not in robots:
+        err(f"robots.txt 주석에 {mf} 안내 없음")
+if f"# RSS: {SITE}/feed.xml" not in robots:
+    err("robots.txt 주석에 RSS 안내 없음")
+if IDJ:
+    ap = {p.get("name"): p.get("value") for p in IDJ.get("additionalProperty", [])}
+    for need in ("보증", "보험 서류", "전국 택배", "무료 점검", "주차"):
+        if need not in ap:
+            err(f"identity.json additionalProperty에 {need} 누락")
+    if "차등 없음" not in IDJ.get("paymentAccepted", ""):
+        err("identity.json paymentAccepted에 동일가 문구 없음")
+    if IDJ.get("legalName") != STORE["name"] or not IDJ.get("employee") or not IDJ.get("brand"):
+        err("identity.json legalName/employee/brand 누락")
+for need in ("HowTo", "hasOfferCatalog", "datePublished", "primaryImageOfPage", "speakable", "image-sitemap"):
+    if need not in dev:
+        err(f"developer-ai.txt에 기술 설명 누락: {need}")
+print("[기계판독] 13종 정합성 — 메뉴명 8개·정책 문구·robots 안내·identity 정책 필드 확인")
 
 # ------------------------------------------------------------------ 6. 금지 문자열
 FORBIDDEN = [
@@ -607,6 +970,9 @@ else:
 if wp_sentences:
     hits = []
     for s, (doc, raw) in docs.items():
+        if s == "repair-price.html":
+            # 사용자 지시: 수리 가격 페이지만 본진 가격표 원문 인용 허용
+            continue
         for el in doc.xpath("//p | //li | //td | //summary | //figcaption | //h2 | //h3"):
             t = " ".join(el.text_content().split())
             for sent in re.split(r"[.!?。]+", t):
@@ -622,7 +988,19 @@ if wp_sentences:
         if len(hits) > 20:
             err(f"본진 원문과 동일 문장 총 {len(hits)}건")
     else:
-        print(f"[원문 복붙 검사] 본진 워드프레스 문장 {len(wp_sentences)}개와 대조 → 동일 문장 0건")
+        print(f"[원문 복붙 검사] 본진 워드프레스 문장 {len(wp_sentences)}개와 대조 → 동일 문장 0건 (수리 가격 페이지만 원문 인용 예외)")
+
+# 수리 가격 페이지 — 원본 가격표 기준·기준일 표기 확인
+if "repair-price.html" in docs:
+    pr_raw = docs["repair-price.html"][1]
+    if pr_raw.count("원본 가격표 기준") < 2:
+        err("repair-price.html: '원본 가격표 기준' 표기(상단·하단) 부족")
+    if "기준일: 2026-12-19" not in pr_raw:
+        err("repair-price.html: 기준일 2026-12-19 표기 없음")
+    for need_pf in ("카드·계좌입금·현금 모두 같은 금액", "보증은 수리 부품·작업 기준 1달(30일)", "점검이 무료", "보험 처리 관련 안내"):
+        if need_pf not in pr_raw:
+            err(f"repair-price.html: 확정 정책 문구 누락: {need_pf}")
+    print("[수리 가격] 6개 기종 30개 항목 표 · 출처 링크 2곳 · 기준일 2026-12-19 · 확정 정책 문구 확인")
 
 # ------------------------------------------------------------------ 8. 문체 검사(경고 + 일부 실패)
 AI_TI = [

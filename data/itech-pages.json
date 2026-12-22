@@ -26,6 +26,19 @@
   "has_service": false
  },
  {
+  "file": "repair-price.html",
+  "url": "https://bemylove0609-commits.github.io/itech-repair/repair-price.html",
+  "path": "/repair-price.html",
+  "title": "수리 가격 · 기종별 수리 비용 안내 — 아이테크 천안아이폰수리센터",
+  "h1": "수리 가격 · 기종별 수리 비용 안내",
+  "type": "hub",
+  "priority": "0.9",
+  "changefreq": "monthly",
+  "updated": "2026-12-22",
+  "faq_count": 4,
+  "has_service": false
+ },
+ {
   "file": "visit.html",
   "url": "https://bemylove0609-commits.github.io/itech-repair/visit.html",
   "path": "/visit.html",
