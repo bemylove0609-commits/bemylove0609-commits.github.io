@@ -13,12 +13,12 @@
 
 | 경로 | 내용 |
 |---|---|
-| `index.html` 외 `*.html` | 안내 페이지 50장 (루트 평면, 슬러그 규칙 유지) |
+| `index.html` 외 `*.html` | 안내 페이지 53장 (루트 평면, 슬러그 규칙 유지) |
 | `404.html` | 없는 주소 안내 (`noindex, follow`) |
 | `robots.txt` · `robots-ai.txt` | 검색·AI 크롤러 허용 목록(봇 20종 + `*`) |
 | `llms.txt` · `llms-full.txt` · `llm.txt` | AI용 요약 / 전 페이지 요약 / 영문 축약 |
 | `ai.txt` · `ai.json` · `identity.json` · `brand.txt` · `faq-ai.txt` · `developer-ai.txt` | 허용·금지, 매장 신원, 표기 규칙, 사전 답변, 기술 문맥 |
-| `sitemap.xml` · `feed.xml` | 페이지 50개 사이트맵 / RSS 2.0 |
+| `sitemap.xml` · `feed.xml` | 페이지 53개 사이트맵 / RSS 2.0 |
 | `data/itech-store.json` | 매장 사실 단일 원본 (전화·주소·영업시간·정책·채널) |
 | `data/itech-places.csv` | 매장·주변 거점 좌표 |
 | `data/itech-pages.json` | 페이지 인벤토리 (빌드 시 content_*.py에서 생성) |

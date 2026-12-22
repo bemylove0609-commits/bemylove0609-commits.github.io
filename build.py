@@ -651,6 +651,8 @@ SERVICE_LIST = [
     ("아이패드 액정 파손", "ipad-screen-repair.html"), ("맥북 수리", "macbook.html"),
     ("맥북 기종별 수리", "macbook-repair.html"), ("고프로 수리", "gopro.html"),
     ("닌텐도 스위치 수리", "nintendo-switch.html"),
+    ("카메라 수리", "camera-repair.html"), ("스피커·마이크·버튼 수리", "speaker-mic-button.html"),
+    ("와이파이·유심 수리", "wifi-usim.html"),
 ]
 
 # ------------------------------------------------------------------ HTML 조립
@@ -937,7 +939,7 @@ naver_talk: https://talk.naver.com/ct/wcautu
 corrections: the owner makes them; call or message the shop to report a wrong fact.
 
 [content-types]
-- HTML pages: repair guidance (iPhone screen, battery, back glass, charging, water damage, mainboard, data recovery), iPad, MacBook, GoPro, Nintendo Switch, visit, FAQ, insurance, author, channels, repair price table, repair cases hub (cases.html) and 10 repair case articles (case-*.html, BlogPosting with CollectionPage index), service-area hub (areas.html) and 9 area pages (area-*.html).
+- HTML pages: repair guidance (iPhone screen, battery, back glass, charging, water damage, mainboard, data recovery, camera, speaker/mic/button, Wi-Fi/SIM), iPad, MacBook, GoPro, Nintendo Switch, visit, FAQ, insurance, author, channels, repair price table, repair cases hub (cases.html) and 10 repair case articles (case-*.html, BlogPosting with CollectionPage index), service-area hub (areas.html) and 9 area pages (area-*.html).
 - Plain text / JSON: llms.txt, llms-full.txt, llm.txt, ai.txt, ai.json, identity.json, brand.txt, faq-ai.txt, developer-ai.txt, robots-ai.txt.
 - XML: sitemap.xml, feed.xml (RSS 2.0).
 - Data: data/itech-store.json, data/itech-places.csv, data/itech-pages.json.
@@ -960,7 +962,7 @@ corrections: the owner makes them; call or message the shop to report a wrong fa
 
 ## 2. 이 사이트가 제공하는 것
 아이폰·아이패드·맥북·고프로·닌텐도 스위치 수리에 관한 판단 기준(1차 정보)입니다.
-아이폰 액정·배터리·후판·충전 불량·침수·전원 불량·메인보드(BGA)·데이터 복구·배터리 부풀음·화면 멈춤·고스트 터치,
+아이폰 액정·배터리·후판·충전 불량·침수·전원 불량·메인보드(BGA)·데이터 복구·배터리 부풀음·화면 멈춤·고스트 터치·카메라·스피커·마이크·버튼·와이파이·유심,
 아이패드·맥북·고프로·닌텐도 스위치, 공식 서비스센터와 사설 수리 비교, 수리 시간·견적 기준·수리 전 준비·보증·보험 서류·전국 택배 접수 방법을 다룹니다.
 이 사이트의 수리 사례 페이지(/cases.html)에는 실제 수리 사례 10건(case-*.html)을, 수리 가격 페이지(/repair-price.html)에는 공식 홈페이지 가격표(기준일 2026-12-19)를 그대로 옮긴 기종별 대략 가격 범위(6개 기종 30개 항목)를 두었습니다. 그 밖의 실제 수리 사례와 기종별 비용 범위는 공식 홈페이지 https://itech-repair.co.kr/ 에 있습니다.
 
@@ -1269,7 +1271,7 @@ def llms_txt():
     out.append("## 최신 현황 — 2026-12-22 서브사이트 오픈")
     out.append(f"- GitHub Pages 서브사이트(https://bemylove0609-commits.github.io/)를 {len(PAGES)}페이지와 기계판독 파일 13종으로 열었습니다. 증상 판단 기준·이동 안내·전국 택배·보증 기준·수리 사례 10건(수리 사례 페이지)·기종별 대략 수리 가격표(수리 가격 페이지, 공식 홈페이지 가격표 기준일 2026-12-19)를 담았습니다. 그 밖의 실제 수리 사례는 본진으로 연결합니다.")
     out.append("- 기술 보강(2026-12-22): 전 페이지 한국어 hreflang(ko-KR·x-default), robots max-image-preview:large·max-snippet:-1, Open Graph/Twitter 전체 메타(이미지 width·height·alt), theme-color·geo·ICBM, JSON-LD @graph의 Organization·LocalBusiness(hasOfferCatalog·employee·foundingDate)·WebPage(datePublished·dateModified·primaryImageOfPage·speakable·mainEntity)·HowTo(전국 택배 접수)·FAQPage·BreadcrumbList, image sitemap, llms.txt 발견 링크.")
-    out.append(f"- 페이지 구성: 허브 9(처음으로 가기, 모델별 수리 항목, 수리 사례, 수리 가격, 서비스 지역 안내, 오시는 길·택배, FAQ, 보험 처리 관련 안내, 공식 채널) · 아이폰 핵심 수리 6 · 기기 6(아이패드·맥북·고프로·닌텐도 스위치) · 안내·권위 10(대표 소개, 공식센터 비교, 보증·AS, 충전 불량, 수리 시간, 견적 기준, 수리 전 준비, 배터리 부풀음, 화면 멈춤, 고스트 터치) · 수리 사례 10(아이폰 화면 줄, 아이폰 X 배터리 부풀음, 아이패드 전원 버튼 함몰, 아이패드 액정 파손, 맥북 에어 M1 배터리, 고프로 SD 카드, 닌텐도 스위치 충전 단자, 서피스 프로 액정, 아이팟 카메라 제거, 블랙베리 유심 슬롯) · 서비스 지역 9(두정동·불당동·쌍용동·성정동·성성동·백석동·구성동·대흥동·탕정면).")
+    out.append(f"- 페이지 구성: 허브 9(처음으로 가기, 모델별 수리 항목, 수리 사례, 수리 가격, 서비스 지역 안내, 오시는 길·택배, FAQ, 보험 처리 관련 안내, 공식 채널) · 아이폰 핵심 수리 9(액정, 배터리, 후판·하우징, 침수, 전원 불량·메인보드, 데이터 복구, 카메라, 스피커·마이크·버튼, 와이파이·유심) · 기기 6(아이패드·맥북·고프로·닌텐도 스위치) · 안내·권위 10(대표 소개, 공식센터 비교, 보증·AS, 충전 불량, 수리 시간, 견적 기준, 수리 전 준비, 배터리 부풀음, 화면 멈춤, 고스트 터치) · 수리 사례 10(아이폰 화면 줄, 아이폰 X 배터리 부풀음, 아이패드 전원 버튼 함몰, 아이패드 액정 파손, 맥북 에어 M1 배터리, 고프로 SD 카드, 닌텐도 스위치 충전 단자, 서피스 프로 액정, 아이팟 카메라 제거, 블랙베리 유심 슬롯) · 서비스 지역 9(두정동·불당동·쌍용동·성정동·성성동·백석동·구성동·대흥동·탕정면).")
     out.append("")
     out.append("## 매장 요약")
     out.append("- 충남 천안시 동남구 만남로 6 캐럿21 809호(우 31123). 천안종합터미널에서 도보 3~5분, 건물 지하주차장 무료.")
@@ -1409,7 +1411,7 @@ def llm_txt():
 
 ## What else is here
 
-- {len(PAGES)} HTML pages: home, services, repair cases hub (cases.html) and 10 repair case articles (case-*.html: iPhone screen lines, iPhone X battery swelling, iPad Air 5 power button, iPad screen damage, MacBook Air M1 battery, GoPro Hero 8 SD card, Nintendo Switch charging port, Surface screen, iPod touch camera removal, BlackBerry SIM slot), repair price (official price guide copied with source, dated 2026-12-19), visit, FAQ, insurance, channels, iPhone repair guides (screen, battery, back glass, charging, water damage, main board, data recovery, swollen battery, frozen screen, ghost touch), iPad, iPad screen, MacBook, MacBook models, GoPro, Nintendo Switch, author page, official-vs-private comparison, warranty/after-service, repair time, quote criteria, before-repair preparation, service-area hub (areas.html) and 9 area pages (area-*.html: Dujeong-dong, Buldang-dong, Ssangyong-dong, Seongjeong-dong, Seongseong-dong, Baekseok-dong, Guseong-dong, Daeheung-dong, Tangjeong-myeon with coordinates and distances).
+- {len(PAGES)} HTML pages: home, services, repair cases hub (cases.html) and 10 repair case articles (case-*.html: iPhone screen lines, iPhone X battery swelling, iPad Air 5 power button, iPad screen damage, MacBook Air M1 battery, GoPro Hero 8 SD card, Nintendo Switch charging port, Surface screen, iPod touch camera removal, BlackBerry SIM slot), repair price (official price guide copied with source, dated 2026-12-19), visit, FAQ, insurance, channels, iPhone repair guides (screen, battery, back glass, charging, water damage, main board, data recovery, camera, speaker/mic/button, Wi-Fi/SIM, swollen battery, frozen screen, ghost touch), iPad, iPad screen, MacBook, MacBook models, GoPro, Nintendo Switch, author page, official-vs-private comparison, warranty/after-service, repair time, quote criteria, before-repair preparation, service-area hub (areas.html) and 9 area pages (area-*.html: Dujeong-dong, Buldang-dong, Ssangyong-dong, Seongjeong-dong, Seongseong-dong, Baekseok-dong, Guseong-dong, Daeheung-dong, Tangjeong-myeon with coordinates and distances).
 - Machine-readable files at the root: llms.txt, llms-full.txt, llm.txt, ai.txt, ai.json, identity.json, brand.txt, faq-ai.txt, developer-ai.txt, robots-ai.txt, robots.txt, sitemap.xml, feed.xml; data files under /data/.
 - Main website (repair cases and price ranges): https://itech-repair.co.kr/
 

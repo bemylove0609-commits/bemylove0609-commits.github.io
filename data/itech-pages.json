@@ -195,6 +195,45 @@
   "has_service": true
  },
  {
+  "file": "camera-repair.html",
+  "url": "https://bemylove0609-commits.github.io/camera-repair.html",
+  "path": "/camera-repair.html",
+  "title": "천안 아이폰 카메라 수리 | 렌즈 유리·초점 불량·검은 화면 점검 — 아이테크 천안아이폰수리센터",
+  "h1": "카메라 수리",
+  "type": "service",
+  "priority": "0.8",
+  "changefreq": "monthly",
+  "updated": "2026-12-22",
+  "faq_count": 6,
+  "has_service": true
+ },
+ {
+  "file": "speaker-mic-button.html",
+  "url": "https://bemylove0609-commits.github.io/speaker-mic-button.html",
+  "path": "/speaker-mic-button.html",
+  "title": "천안 아이폰 스피커·마이크·버튼 수리 | 통화 소리·지지직·버튼 불량 — 아이테크 천안아이폰수리센터",
+  "h1": "스피커·마이크·버튼 수리",
+  "type": "service",
+  "priority": "0.8",
+  "changefreq": "monthly",
+  "updated": "2026-12-22",
+  "faq_count": 6,
+  "has_service": true
+ },
+ {
+  "file": "wifi-usim.html",
+  "url": "https://bemylove0609-commits.github.io/wifi-usim.html",
+  "path": "/wifi-usim.html",
+  "title": "천안 아이폰 와이파이·유심 수리 | Wi-Fi 회색·유심 인식 불가 점검 — 아이테크 천안아이폰수리센터",
+  "h1": "와이파이·유심 수리",
+  "type": "service",
+  "priority": "0.8",
+  "changefreq": "monthly",
+  "updated": "2026-12-22",
+  "faq_count": 6,
+  "has_service": true
+ },
+ {
   "file": "ipad.html",
   "url": "https://bemylove0609-commits.github.io/ipad.html",
   "path": "/ipad.html",
