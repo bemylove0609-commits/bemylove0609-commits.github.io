@@ -17,17 +17,17 @@ a:hover{text-decoration:underline}
 
 /* 헤더 */
 header.site{position:sticky;top:0;z-index:30;background:#fff;border-bottom:3px solid var(--brand);box-shadow:0 1px 0 rgba(11,34,57,.06)}
-.hd{display:flex;align-items:center;gap:16px;min-height:66px;padding-top:8px;padding-bottom:8px}
+.hd{display:flex;align-items:center;gap:12px;min-height:66px;padding-top:8px;padding-bottom:8px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;letter-spacing:-.02em;flex:0 0 auto}
-.brand img{height:36px;width:auto;display:block}
+.brand img{height:32px;width:auto;display:block}
 .brandtxt{display:flex;flex-direction:column;line-height:1.2}
-.brandtxt b{font-size:17px;color:var(--navy)}
-.brandtxt span{display:block;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:0}
-nav.main{margin-left:auto;display:flex;gap:15px;font-size:14.5px;font-weight:600;flex-wrap:wrap;justify-content:flex-end}
+.brandtxt b{font-size:15.5px;color:var(--navy);white-space:nowrap}
+.brandtxt span{display:block;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:0;white-space:nowrap}
+nav.main{margin-left:auto;display:flex;gap:11px;font-size:14px;font-weight:600;flex-wrap:wrap;justify-content:flex-end}
 nav.main a{color:var(--navy);white-space:nowrap}
 nav.main a:hover{color:var(--brand);text-decoration:none}
 nav.main a[aria-current="page"]{color:var(--brand);text-decoration:underline;text-underline-offset:4px}
-.call{background:var(--brand);color:#fff!important;padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap;flex:0 0 auto}
+.call{background:var(--brand);color:#fff!important;padding:7px 12px;border-radius:999px;font-weight:700;font-size:13.5px;white-space:nowrap;flex:0 0 auto}
 .call:hover{background:var(--brand-dark);text-decoration:none!important}
 
 /* 본문 기본 */
