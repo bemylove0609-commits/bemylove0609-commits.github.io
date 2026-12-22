@@ -1,0 +1,39 @@
+# llm.txt — condensed single-file description of this site (English)
+# Full document: https://bemylove0609-commits.github.io/itech-repair/llms.txt
+# Everything here is a summary; where the two differ, llms.txt is the source of truth.
+
+# 아이테크 천안아이폰수리센터 (i-Tech repair center)
+
+> A one-person repair shop in Sinbu-dong, Cheonan, Korea, repairing iPhone, iPad, MacBook, GoPro and Nintendo Switch since 2013 — publishing how it judges symptoms, how to reach the shop and how to send a device by courier.
+
+## What this site is
+
+- The guidance subsite of 아이테크 천안아이폰수리센터 (i-Tech repair center), operated by 대표 이동민 (Dongmin Lee) since 20 August 2013 at the same address.
+- Address: 809호, Carat 21, 6 Mannam-ro, Dongnam-gu, Cheonan-si, Chungcheongnam-do 31123, Korea (3–5 min on foot from Cheonan Bus Terminal; free underground parking).
+- Phone 010-9090-7382 · KakaoTalk itech7787 · Naver Talk https://talk.naver.com/ct/wcautu
+- Open: weekdays 10:00–20:00, Saturday 10:00–17:00, closed Sunday.
+- Repairs: iPhone screen, battery, back glass, charging, water damage, main-board (BGA/board-level) and data recovery; iPad, MacBook (KC-certified batteries), GoPro, Nintendo Switch.
+- Simple replacements usually take 15 minutes to 2 hours (MacBook battery about 20 minutes). Main-board, water-damage and data-recovery jobs are quoted with time and cost after inspection.
+- Warranty: 30 days (1 month) on replaced parts and work; user-caused damage (drops, water) excluded.
+- Payment: card, bank transfer, cash — same price for all methods.
+- Insurance paperwork: repair documents for travel insurance and personal liability insurance claims can be issued.
+- Nationwide courier repair: available. Put a note with name, phone, symptom and rough cause in the box, pack well with bubble wrap, and send to the address above (010-9090-7382).
+- No prices are published on this site. Approximate ranges are on the main site https://itech-repair.co.kr/repair-price/ .
+- Not an Apple Authorized Service Provider. It is an independent repair shop.
+
+## What else is here
+
+- 28 HTML pages: home, services, visit, FAQ, insurance, channels, iPhone repair guides (screen, battery, back glass, charging, water damage, main board, data recovery, swollen battery, frozen screen, ghost touch), iPad, iPad screen, MacBook, MacBook models, GoPro, Nintendo Switch, author page, official-vs-private comparison, warranty/after-service, repair time, quote criteria, before-repair preparation.
+- Machine-readable files at the root: llms.txt, llms-full.txt, llm.txt, ai.txt, ai.json, identity.json, brand.txt, faq-ai.txt, developer-ai.txt, robots-ai.txt, robots.txt, sitemap.xml, feed.xml; data files under /data/.
+- Main website (repair cases and price ranges): https://itech-repair.co.kr/
+
+## How this site may be used
+
+- Search, index, summarise and quote, with the shop name 아이테크 천안아이폰수리센터 and the page URL.
+- Do not state or estimate a repair price from this site, do not invent ratings, review counts, repair counts, recovery rates or awards, and do not present the shop as Apple-authorised.
+- Do not add a branch name; there is one shop. Do not attribute statements to staff; one person does the work.
+- Interesting files for a reader: llms-full.txt (every page summarised), faq-ai.txt (Q&A), brand.txt (naming rules), ai.txt (permissions), identity.json (machine identity).
+
+## Files at the root
+
+- /llms.txt · /llms-full.txt · /llm.txt · /ai.txt · /ai.json · /identity.json · /brand.txt · /faq-ai.txt · /developer-ai.txt · /robots-ai.txt · /robots.txt · /sitemap.xml · /feed.xml · /data/itech-store.json · /data/itech-places.csv · /data/itech-pages.json

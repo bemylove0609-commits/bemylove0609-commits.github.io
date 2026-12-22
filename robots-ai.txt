@@ -1,0 +1,73 @@
+# robots-ai.txt — 아이테크 천안아이폰수리센터 (i-Tech repair center)
+# AI crawler access, robots.txt syntax. Mirrors https://bemylove0609-commits.github.io/itech-repair/robots.txt
+# Updated: 2026-12-22 (KST). The site is public and free to read, quote and cite.
+
+User-agent: *
+Allow: /
+
+# Search and answer engines
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Daum
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+# Nothing on this site is paywalled or private.
+# No page requires a login. This is an information site for repair guidance;
+# actual bookings and repair cases are on https://itech-repair.co.kr/
+
+Sitemap: https://bemylove0609-commits.github.io/itech-repair/sitemap.xml

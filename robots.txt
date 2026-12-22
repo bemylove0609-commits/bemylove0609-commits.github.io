@@ -1,0 +1,77 @@
+# 아이테크 천안아이폰수리센터 — AI 검색·지도 크롤러 허용
+
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Daum
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://bemylove0609-commits.github.io/itech-repair/sitemap.xml
+# ai.txt: https://bemylove0609-commits.github.io/itech-repair/ai.txt
+# ai.json: https://bemylove0609-commits.github.io/itech-repair/ai.json
+# identity.json: https://bemylove0609-commits.github.io/itech-repair/identity.json
+# brand.txt: https://bemylove0609-commits.github.io/itech-repair/brand.txt
+# faq-ai.txt: https://bemylove0609-commits.github.io/itech-repair/faq-ai.txt
+# robots-ai.txt: https://bemylove0609-commits.github.io/itech-repair/robots-ai.txt
+# llms.txt: https://bemylove0609-commits.github.io/itech-repair/llms.txt
+# llms-full.txt: https://bemylove0609-commits.github.io/itech-repair/llms-full.txt
+# llm.txt: https://bemylove0609-commits.github.io/itech-repair/llm.txt
+# developer-ai.txt: https://bemylove0609-commits.github.io/itech-repair/developer-ai.txt
+# RSS: https://bemylove0609-commits.github.io/itech-repair/feed.xml

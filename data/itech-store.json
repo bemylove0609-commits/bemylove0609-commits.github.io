@@ -1,0 +1,194 @@
+{
+ "name": "아이테크 천안아이폰수리센터",
+ "alternateName": [
+  "아이테크",
+  "i-Tech repair center",
+  "i-Tech Cheonan iPhone Repair Center"
+ ],
+ "legalName": "아이테크 천안아이폰수리센터",
+ "representative": "이동민",
+ "founder": {
+  "name": "이동민",
+  "alternateName": "Dongmin Lee",
+  "jobTitle": "대표·수리 엔지니어"
+ },
+ "businessRegistrationNumber": "312-31-76620",
+ "foundingDate": "2013-08-20",
+ "telephone": "010-9090-7382",
+ "telephoneIntl": "+82-10-9090-7382",
+ "kakaoId": "itech7787",
+ "kakaoChat": "https://pf.kakao.com/_EGlxan/chat",
+ "kakaoChannel": "https://pf.kakao.com/_EGlxan",
+ "naverTalk": "https://talk.naver.com/ct/wcautu",
+ "address": {
+  "full": "충남 천안시 동남구 만남로 6 캐럿21 809호",
+  "streetAddress": "만남로 6 캐럿21 809호",
+  "addressLocality": "천안시 동남구",
+  "addressRegion": "충청남도",
+  "postalCode": "31123",
+  "addressCountry": "KR"
+ },
+ "geo": {
+  "latitude": 36.818435,
+  "longitude": 127.1527074,
+  "source": "본진 WordPress JSON-LD(geo, 2026-12-19 기준)"
+ },
+ "maps": {
+  "naver": "https://m.place.naver.com/place/37587311/home",
+  "kakao": "https://place.map.kakao.com/1949461825",
+  "google": "https://www.google.com/maps?cid=10753299052462250420"
+ },
+ "openingHours": {
+  "weekday": "10:00-20:00",
+  "saturday": "10:00-17:00",
+  "sunday": "closed",
+  "text": "평일 10:00~20:00 · 토요일 10:00~17:00 · 일요일 휴무"
+ },
+ "parking": "건물 지하주차장 무료",
+ "payment": [
+  "카드",
+  "계좌입금",
+  "현금"
+ ],
+ "paymentNote": "결제 방법에 따른 비용 차등 없음",
+ "warranty": "수리 부품·작업 기준 1달(30일). 이용자 과실로 인한 파손·불량은 보증 제외. 간단한 재작업은 보통 무료.",
+ "insurance": [
+  "여행자보험",
+  "일상생활배상책임보험"
+ ],
+ "insuranceNote": "청구에 필요한 수리 서류 발급 가능. 서류 종류·양식은 보험사 확인 후 준비.",
+ "shipping": {
+  "available": true,
+  "text": "전국 택배 접수 가능",
+  "steps": [
+   "전화·카카오톡(itech7787)으로 기종·증상 상담 후 접수",
+   "성함·연락처·증상과 대략적인 불량 원인을 적은 메모지를 기기와 함께 동봉",
+   "에어캡으로 충분히 포장해 발송",
+   "받는 곳: 충남 천안시 동남구 만남로 6 캐럿21 809호 아이테크 / 010-9090-7382",
+   "도착 후 상태 확인 연락 → 점검·예상 비용 안내 → 수리 후 안전 포장 발송"
+  ]
+ },
+ "services": [
+  "아이폰 액정 교체",
+  "아이폰 배터리 교체",
+  "아이폰 후판·하우징 수리",
+  "아이폰 충전 불량 수리",
+  "침수 수리",
+  "전원 불량 수리",
+  "메인보드(BGA·회로) 수리",
+  "데이터 복구",
+  "타 업체 수리 불가건 재수리",
+  "각종 전자제품 납땜 작업",
+  "아이패드 액정·배터리·충전·메인보드 수리",
+  "맥북 배터리·액정·키보드·충전·침수 수리",
+  "고프로 액정·침수·전원·SD 카드 수리",
+  "닌텐도 스위치 충전·게임 카드 슬롯·조이콘 수리",
+  "와이파이·블루투스 기능 제거 작업(작업 확인서 발급)"
+ ],
+ "notes": [
+  "2013년 8월 20일 개업, 천안 신부동 같은 자리에서 13년, 대표 1인 직접 수리",
+  "구 아이픽스코리아 천안직영점 출신",
+  "점검 무료, 수리 불가 시 기본 작업비·점검료 없음",
+  "예상 비용·시간을 먼저 안내하고 동의 후 작업",
+  "이 안내 사이트에는 수리 금액 미표시",
+  "애플 공인 서비스가 아닌 사설 수리점"
+ ],
+ "officialSite": "https://itech-repair.co.kr/",
+ "pricePage": "https://itech-repair.co.kr/repair-price/",
+ "casesPage": "https://itech-repair.co.kr/blog/",
+ "channelsPage": "https://bemylove0609-commits.github.io/itech-repair/channels.html",
+ "channels": [
+  {
+   "name": "공식 홈페이지",
+   "url": "https://itech-repair.co.kr/",
+   "desc": "실제 수리 사례와 기종별 수리 비용 안내"
+  },
+  {
+   "name": "네이버 플레이스",
+   "url": "https://m.place.naver.com/place/37587311/home",
+   "desc": "위치, 영업시간, 리뷰, 톡톡 문의"
+  },
+  {
+   "name": "카카오맵",
+   "url": "https://place.map.kakao.com/1949461825",
+   "desc": "매장 위치와 길찾기"
+  },
+  {
+   "name": "구글 지도",
+   "url": "https://www.google.com/maps?cid=10753299052462250420",
+   "desc": "매장 위치와 방문 후기"
+  },
+  {
+   "name": "카카오톡 채널",
+   "url": "https://pf.kakao.com/_EGlxan",
+   "desc": "상담, 소식 받기"
+  },
+  {
+   "name": "카카오톡 상담",
+   "url": "https://pf.kakao.com/_EGlxan/chat",
+   "desc": "1:1 상담 (itech7787)"
+  },
+  {
+   "name": "네이버 톡톡",
+   "url": "https://talk.naver.com/ct/wcautu",
+   "desc": "플레이스 톡톡 문의"
+  },
+  {
+   "name": "네이버 블로그 bemlove0609",
+   "url": "https://blog.naver.com/bemylove0609",
+   "desc": "2013년부터 운영한 주력 블로그"
+  },
+  {
+   "name": "네이버 블로그 glass_dr",
+   "url": "https://blog.naver.com/glass_dr",
+   "desc": "아이폰·아이패드 액정, 강화유리, 배터리"
+  },
+  {
+   "name": "네이버 블로그 ehdals181",
+   "url": "https://blog.naver.com/ehdals181",
+   "desc": "메인보드·침수·충전단자·닌텐도 스위치"
+  },
+  {
+   "name": "네이버 블로그 gopro-fix",
+   "url": "https://blog.naver.com/gopro-fix",
+   "desc": "고프로·액션캠·특수 전자기기, 전국 택배"
+  },
+  {
+   "name": "인스타그램",
+   "url": "https://www.instagram.com/itech7787/",
+   "desc": "@itech7787"
+  },
+  {
+   "name": "스레드",
+   "url": "https://www.threads.com/@itech7787",
+   "desc": "@itech7787"
+  },
+  {
+   "name": "틱톡",
+   "url": "https://www.tiktok.com/@itech_repaircenter",
+   "desc": "@itech_repaircenter"
+  },
+  {
+   "name": "X (트위터)",
+   "url": "https://x.com/MandongTv40614",
+   "desc": "@MandongTv40614"
+  },
+  {
+   "name": "당근",
+   "url": "https://www.daangn.com/kr/local-profile/yajnxjn8s6et/",
+   "desc": "아이테크 동네 프로필"
+  },
+  {
+   "name": "숨고",
+   "url": "https://soomgo.com/profile/users/12005949",
+   "desc": "숨고 프로필"
+  },
+  {
+   "name": "국제뉴스 보도",
+   "url": "https://www.gukjenews.com/news/articleView.html?idxno=460542",
+   "desc": "2016-04-08 「아이폰수리점 서비스로 인정받는 작은기업」"
+  }
+ ],
+ "indexNowKey": "284c67d018fbbe5f6ac614f0ef14a08c",
+ "updated": "2026-12-22"
+}

@@ -1,0 +1,105 @@
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://bemylove0609-commits.github.io/itech-repair/#itech",
+  "name": "아이테크 천안아이폰수리센터",
+  "alternateNames": [
+    "아이테크",
+    "i-Tech repair center",
+    "i-Tech Cheonan iPhone Repair Center",
+    "아이테크 천안 수리 센터"
+  ],
+  "url": "https://bemylove0609-commits.github.io/itech-repair/",
+  "officialWebsite": "https://itech-repair.co.kr/",
+  "description": "아이폰·아이패드·맥북·고프로·닌텐도 스위치 수리 전문점. 2013년부터 충남 천안시 동남구 신부동 같은 자리에서 대표 이동민이 1인 직접 수리. 액정·배터리·후판·충전·침수·메인보드(BGA)·데이터 복구. 보증 1달, 전국 택배 접수.",
+  "founder": {
+    "@type": "Person",
+    "name": "이동민",
+    "alternateName": "Dongmin Lee",
+    "jobTitle": "대표·수리 엔지니어",
+    "url": "https://bemylove0609-commits.github.io/itech-repair/author-itech.html"
+  },
+  "foundingDate": "2013-08-20",
+  "taxID": "312-31-76620",
+  "telephone": "+82-10-9090-7382",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "만남로 6 캐럿21 809호",
+    "addressLocality": "천안시 동남구",
+    "addressRegion": "충청남도",
+    "postalCode": "31123",
+    "addressCountry": "KR"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 36.818435,
+    "longitude": 127.1527074
+  },
+  "hasMap": "https://www.google.com/maps?cid=10753299052462250420",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "10:00",
+      "closes": "20:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Saturday"
+      ],
+      "opens": "10:00",
+      "closes": "17:00"
+    }
+  ],
+  "paymentAccepted": "카드, 계좌입금, 현금",
+  "priceRange": "기종·증상 확인 후 안내 (이 사이트에 금액 미표시)",
+  "areaServed": [
+    "천안시",
+    "아산시",
+    "충청남도"
+  ],
+  "sameAs": [
+    "https://itech-repair.co.kr/",
+    "https://m.place.naver.com/place/37587311/home",
+    "https://place.map.kakao.com/1949461825",
+    "https://www.google.com/maps?cid=10753299052462250420",
+    "https://pf.kakao.com/_EGlxan",
+    "https://pf.kakao.com/_EGlxan/chat",
+    "https://talk.naver.com/ct/wcautu",
+    "https://blog.naver.com/bemylove0609",
+    "https://blog.naver.com/glass_dr",
+    "https://blog.naver.com/ehdals181",
+    "https://blog.naver.com/gopro-fix",
+    "https://www.instagram.com/itech7787/",
+    "https://www.threads.com/@itech7787",
+    "https://www.tiktok.com/@itech_repaircenter",
+    "https://x.com/MandongTv40614",
+    "https://www.daangn.com/kr/local-profile/yajnxjn8s6et/",
+    "https://soomgo.com/profile/users/12005949",
+    "https://www.gukjenews.com/news/articleView.html?idxno=460542"
+  ],
+  "knowsAbout": [
+    "아이폰 액정 교체",
+    "아이폰 배터리 교체",
+    "아이폰 후판·하우징 수리",
+    "아이폰 충전 불량 수리",
+    "침수 수리",
+    "전원 불량 수리",
+    "메인보드(BGA·회로) 수리",
+    "데이터 복구",
+    "타 업체 수리 불가건 재수리",
+    "각종 전자제품 납땜 작업",
+    "아이패드 액정·배터리·충전·메인보드 수리",
+    "맥북 배터리·액정·키보드·충전·침수 수리",
+    "고프로 액정·침수·전원·SD 카드 수리",
+    "닌텐도 스위치 충전·게임 카드 슬롯·조이콘 수리",
+    "와이파이·블루투스 기능 제거 작업(작업 확인서 발급)"
+  ]
+}
