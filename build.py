@@ -91,7 +91,7 @@ def add_utm(text, slug):
         keys = {k for k, _ in q}
         if "utm_source" in keys:
             return m.group(0)
-        q += [("utm_source", "official_site"), ("utm_medium", "referral"),
+        q += [("utm_source", "github_pages"), ("utm_medium", "referral"),
               ("utm_campaign", "itech-pages"), ("utm_content", content)]
         new = urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path,
                                        urllib.parse.urlencode(q), parts.fragment))
