@@ -63,6 +63,7 @@ MENU_NAMES = ["처음으로 가기", "모델별 수리 항목", "수리 사례",
 HUB_CRUMB = {
     "services.html": "모델별 수리 항목",
     "cases.html": "수리 사례",
+    "areas.html": "서비스 지역 안내",
     "repair-price.html": "수리 가격",
     "visit.html": "오시는 길·택배",
     "faq.html": "FAQ",
@@ -241,8 +242,10 @@ for s in SLUGS:
             if meta and is404 is False:
                 if meta["type"] == "case" and "BlogPosting" not in types:
                     err(f"{s}: 수리 사례 페이지에 BlogPosting 스키마 없음")
-                if s == "cases.html" and "CollectionPage" not in types:
-                    err(f"{s}: cases.html에 CollectionPage 스키마 없음")
+                if s in ("cases.html", "areas.html") and "CollectionPage" not in types:
+                    err(f"{s}: {s}에 CollectionPage 스키마 없음")
+                if meta["type"] == "area" and "Service" not in types:
+                    err(f"{s}: 서비스 지역 페이지에 Service 스키마 없음")
                 if meta["type"] != "home" and "BreadcrumbList" not in types:
                     err(f"{s}: BreadcrumbList 없음")
                 if meta["type"] == "home" and "BreadcrumbList" in types:
@@ -290,6 +293,8 @@ for s in SLUGS:
                     exp_me = SITE + "/#person"
                 elif meta["type"] == "case":
                     exp_me = meta["url"] + "#article"
+                elif meta["type"] == "area":
+                    exp_me = meta["url"] + "#service"
                 elif meta["has_service"]:
                     exp_me = meta["url"] + "#service"
                 elif s == "visit.html":
@@ -413,6 +418,20 @@ for s in SLUGS:
                         err(f"{s}: Breadcrumb 2번째 라벨이 메뉴명과 다름 {names[:2]!r} != {HUB_CRUMB[s]!r}")
                     if meta["type"] == "case" and (len(names) < 3 or names[1] != "수리 사례"):
                         err(f"{s}: 수리 사례 Breadcrumb 상위 라벨이 '수리 사례'가 아님 {names[:2]!r}")
+                    if meta["type"] == "area" and (len(names) < 3 or names[1] != "서비스 지역 안내"):
+                        err(f"{s}: 서비스 지역 Breadcrumb 상위 라벨이 '서비스 지역 안내'가 아님 {names[:2]!r}")
+                    if meta["type"] == "area":
+                        svc = types.get("Service", [{}])[0]
+                        as_list = svc.get("areaServed") or []
+                        as_names = [a.get("name") if isinstance(a, dict) else a for a in as_list]
+                        if not any(n in ("천안시", "아산시") for n in as_names):
+                            err(f"{s}: Service areaServed에 천안시/아산시 없음 {as_names!r}")
+                        if len(as_names) < 2:
+                            err(f"{s}: Service areaServed 항목 부족 {as_names!r}")
+                        if not svc.get("name") or not svc.get("description"):
+                            err(f"{s}: Service name/description 비어 있음")
+                        if "이동 안내" not in meta["h1"]:
+                            err(f"{s}: 지역 페이지 h1에 '이동 안내' 없음")
                     if meta["type"] == "case":
                         bp = types.get("BlogPosting", [{}])[0]
                         for bk in ("@id", "headline", "description", "inLanguage", "datePublished", "dateModified", "author", "publisher", "mainEntityOfPage", "isBasedOn", "image"):
@@ -430,6 +449,12 @@ for s in SLUGS:
                         case_links = doc.xpath("//main//a[contains(@href,'case-')]/@href")
                         if len(set(case_links)) < 10:
                             err(f"cases.html: 화면 사례 링크 10개 미만 ({len(set(case_links))})")
+                    if s == "areas.html":
+                        if "ItemList" not in types or len(types["ItemList"][0].get("itemListElement", [])) != 9:
+                            err("areas.html: ItemList 9개 지역 아님")
+                        area_links = set(doc.xpath("//main//a[contains(@href,'area-')]/@href"))
+                        if len(area_links) < 9:
+                            err(f"areas.html: 화면 지역 링크 9개 미만 ({len(area_links)})")
                     if (meta["has_service"] or meta["type"] == "guide") and (len(names) < 2 or names[1] != "모델별 수리 항목"):
                         err(f"{s}: Breadcrumb 상위 라벨이 '모델별 수리 항목'이 아님 {names[:2]!r}")
                     bc_nav = doc.xpath("//nav[contains(@class,'breadcrumb')]")
@@ -1073,6 +1098,16 @@ if naver_sentences:
         print(f"[원문 복붙 검사] 네이버 원문 문장 {len(naver_sentences)}개와 수리 사례 10장 대조 → 동일 문장 0건")
 else:
     warn("네이버 원문 추출 텍스트가 없어 사례 페이지 복붙 검사를 건너뜀")
+
+# 서비스 지역 9개·삭제 사례 파일 미존재 확인
+AREA_FILES = ["area-dujeong.html", "area-buldang.html", "area-ssangyong.html", "area-seongjeong.html", "area-seongseong.html", "area-baekseok.html", "area-guseong.html", "area-daeheung.html", "area-tangjeong.html"]
+for af in AREA_FILES:
+    if af not in docs:
+        err(f"서비스 지역 페이지 누락: {af}")
+for gone in ("case-galaxy-water-damage.html", "case-intercom-button.html"):
+    if os.path.exists(os.path.join(BASE, gone)):
+        err(f"삭제 대상 사례 파일이 남아 있음: {gone}")
+print(f"[서비스 지역] 9개 지역 페이지({len(AREA_FILES)}장) + 허브 areas.html 확인")
 
 # 수리 가격 페이지 — 원본 가격표 기준·기준일 표기 확인
 if "repair-price.html" in docs:

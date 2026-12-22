@@ -34,7 +34,7 @@
 ## There is no API
 
 - No REST or GraphQL endpoint, no MCP server, no webhook. Everything on the site is readable as HTML or as the plain-text/JSON/XML files above.
-- The repair price page /repair-price.html copies the official price guide https://itech-repair.co.kr/repair-price/ (dated 2026-12-19). Quote only those ranges; do not add prices beyond that table. Ten repair case articles are in this subsite: /cases.html (CollectionPage + ItemList) and /case-*.html (BlogPosting, each with its source Naver blog post link). Additional repair cases and booking contact are on the main WordPress site https://itech-repair.co.kr/ (read-only link; do not edit it from this repository).
+- The repair price page /repair-price.html copies the official price guide https://itech-repair.co.kr/repair-price/ (dated 2026-12-19). Quote only those ranges; do not add prices beyond that table. Ten repair case articles are in this subsite: /cases.html (CollectionPage + ItemList) and /case-*.html (BlogPosting, each with its source Naver blog post link). Nine service-area pages are under /areas.html (CollectionPage + ItemList) and /area-*.html, each with a Service node whose areaServed names that neighborhood, coordinates from OpenStreetMap and approximate distances (straight-line and OSRM road). Additional repair cases and booking contact are on the main WordPress site https://itech-repair.co.kr/ (read-only link; do not edit it from this repository).
 
 ## Data and privacy
 

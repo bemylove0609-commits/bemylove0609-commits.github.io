@@ -16,6 +16,7 @@ from content_common import WP
 from content_faq import FAQ_ALL
 from content_hub import HUB_PAGES
 from content_cases import CASES, CASE_PAGES
+from content_areas import AREAS, AREA_PAGES
 from content_services import SERVICE_PAGES
 from content_devices import DEVICE_PAGES
 from content_guides import GUIDE_PAGES
@@ -26,7 +27,7 @@ ROOT = "/itech-repair/"
 UPDATED = "2026-12-22"
 TZ = timezone(timedelta(hours=9))
 
-PAGES = [HUB_PAGES[0]] + HUB_PAGES[1:2] + [CASES] + HUB_PAGES[2:] + SERVICE_PAGES + DEVICE_PAGES + GUIDE_PAGES + CASE_PAGES
+PAGES = [HUB_PAGES[0]] + HUB_PAGES[1:2] + [CASES] + [HUB_PAGES[2], AREAS] + HUB_PAGES[3:] + SERVICE_PAGES + DEVICE_PAGES + GUIDE_PAGES + CASE_PAGES + AREA_PAGES
 for _p in PAGES:
     _p.setdefault("schema", _p.get("schema") or _p.get("type"))
 
@@ -118,7 +119,7 @@ NAV_ITEMS = [
     ("모델별 수리 항목", ROOT + "services.html", "services"),
     ("수리 사례", ROOT + "cases.html", "cases"),
     ("수리 가격", ROOT + "repair-price.html", "price"),
-    ("서비스 지역 안내", ROOT + "#areas", "areas"),
+    ("서비스 지역 안내", ROOT + "areas.html", "areas"),
     ("오시는 길·택배", ROOT + "visit.html", "visit"),
     ("보험 처리 관련 안내", ROOT + "insurance.html", "insurance"),
     ("FAQ", ROOT + "faq.html", "faq"),
@@ -135,6 +136,8 @@ def active_key_for(p):
         return "cases"
     if p["file"] == "cases.html":
         return "cases"
+    if p["type"] == "area" or p["file"] == "areas.html":
+        return "areas"
     if p["file"] == "repair-price.html":
         return "price"
     if p["file"] == "visit.html":
@@ -183,7 +186,7 @@ FOOTER_LINKS = [
     ("모델별 수리 항목 전체", ROOT + "services.html"),
     ("수리 사례", ROOT + "cases.html"),
     ("수리 가격", ROOT + "repair-price.html"),
-    ("서비스 지역 안내", ROOT + "#areas"),
+    ("서비스 지역 안내", ROOT + "areas.html"),
     ("오시는 길·전국 택배", ROOT + "visit.html"),
     ("보험 처리 관련 안내", ROOT + "insurance.html"),
     ("대표 소개(이동민)", ROOT + "author-itech.html"),
@@ -431,6 +434,15 @@ def localbusiness_node(full):
             {"@type": "City", "name": "아산시"},
             {"@type": "AdministrativeArea", "name": "충청남도"},
             {"@type": "Country", "name": "대한민국"},
+            {"@type": "AdministrativeArea", "name": "천안시 서북구 두정동"},
+            {"@type": "AdministrativeArea", "name": "천안시 서북구 불당동"},
+            {"@type": "AdministrativeArea", "name": "천안시 서북구 쌍용동"},
+            {"@type": "AdministrativeArea", "name": "천안시 서북구 성정동"},
+            {"@type": "AdministrativeArea", "name": "천안시 서북구 성성동"},
+            {"@type": "AdministrativeArea", "name": "천안시 서북구 백석동"},
+            {"@type": "AdministrativeArea", "name": "천안시 동남구 구성동"},
+            {"@type": "AdministrativeArea", "name": "천안시 동남구 대흥동"},
+            {"@type": "AdministrativeArea", "name": "아산시 탕정면"},
         ],
         "knowsAbout": STORE["services"],
         "hasOfferCatalog": offer_catalog(),
@@ -493,7 +505,7 @@ def build_graph(p):
         webpage["mainEntity"] = {"@id": SITE + "/#person"}
     elif p.get("article"):
         webpage["mainEntity"] = {"@id": canon + "#article"}
-    elif p.get("service"):
+    elif p.get("service") or p.get("area_service"):
         webpage["mainEntity"] = {"@id": canon + "#service"}
     elif p.get("howto"):
         webpage["mainEntity"] = {"@id": canon + "#howto"}
@@ -519,8 +531,17 @@ def build_graph(p):
             items.append(item)
         graph.append({"@type": "BreadcrumbList", "@id": canon + "#breadcrumb", "itemListElement": items})
 
-    if p.get("service"):
-        s = p["service"]
+    if p.get("service") or p.get("area_service"):
+        s = p.get("service") or p.get("area_service")
+        as_list = s.get("areaServed")
+        if as_list:
+            as_nodes = [{"@type": ("City" if n in ("천안시", "아산시") else "AdministrativeArea"), "name": n} for n in as_list]
+        else:
+            as_nodes = [
+                {"@type": "City", "name": "천안시"},
+                {"@type": "City", "name": "아산시"},
+                {"@type": "AdministrativeArea", "name": "충청남도"},
+            ]
         graph.append({
             "@type": "Service",
             "@id": canon + "#service",
@@ -530,11 +551,7 @@ def build_graph(p):
             "description": s["desc"],
             "provider": {"@id": SITE + "/#itech"},
             "brand": {"@id": SITE + "/#org"},
-            "areaServed": [
-                {"@type": "City", "name": "천안시"},
-                {"@type": "City", "name": "아산시"},
-                {"@type": "AdministrativeArea", "name": "충청남도"},
-            ],
+            "areaServed": as_nodes,
             "availableChannel": {
                 "@type": "ServiceChannel",
                 "servicePhone": {"@type": "ContactPoint", "telephone": TEL_INTL},
@@ -699,10 +716,12 @@ KICKERS = {
     "guide": "수리 판단 기준",
     "profile": "대표 소개",
     "case": "수리 사례",
+    "area": "서비스 지역 안내",
 }
 KICKERS_BY_FILE = {
     "services.html": "수리 안내",
     "cases.html": "수리 사례",
+    "areas.html": "서비스 지역 안내",
     "repair-price.html": "수리 가격",
     "visit.html": "방문·택배 안내",
     "insurance.html": "보험 처리 안내",
@@ -897,7 +916,7 @@ naver_talk: https://talk.naver.com/ct/wcautu
 corrections: the owner makes them; call or message the shop to report a wrong fact.
 
 [content-types]
-- HTML pages: repair guidance (iPhone screen, battery, back glass, charging, water damage, mainboard, data recovery), iPad, MacBook, GoPro, Nintendo Switch, visit, FAQ, insurance, author, channels, repair price table, repair cases hub (cases.html) and 10 repair case articles (case-*.html, BlogPosting with CollectionPage index).
+- HTML pages: repair guidance (iPhone screen, battery, back glass, charging, water damage, mainboard, data recovery), iPad, MacBook, GoPro, Nintendo Switch, visit, FAQ, insurance, author, channels, repair price table, repair cases hub (cases.html) and 10 repair case articles (case-*.html, BlogPosting with CollectionPage index), service-area hub (areas.html) and 9 area pages (area-*.html).
 - Plain text / JSON: llms.txt, llms-full.txt, llm.txt, ai.txt, ai.json, identity.json, brand.txt, faq-ai.txt, developer-ai.txt, robots-ai.txt.
 - XML: sitemap.xml, feed.xml (RSS 2.0).
 - Data: data/itech-store.json, data/itech-places.csv, data/itech-pages.json.
@@ -922,7 +941,7 @@ corrections: the owner makes them; call or message the shop to report a wrong fa
 아이폰·아이패드·맥북·고프로·닌텐도 스위치 수리에 관한 판단 기준(1차 정보)입니다.
 아이폰 액정·배터리·후판·충전 불량·침수·전원 불량·메인보드(BGA)·데이터 복구·배터리 부풀음·화면 멈춤·고스트 터치,
 아이패드·맥북·고프로·닌텐도 스위치, 공식 서비스센터와 사설 수리 비교, 수리 시간·견적 기준·수리 전 준비·보증·보험 서류·전국 택배 접수 방법을 다룹니다.
-이 사이트의 수리 사례 페이지(/cases.html)에는 기종과 증상이 서로 다른 실제 수리 사례 10건(case-*.html)을, 수리 가격 페이지(/repair-price.html)에는 공식 홈페이지 가격표(기준일 2026-12-19)를 그대로 옮긴 기종별 대략 가격 범위(6개 기종 30개 항목)를 두었습니다. 그 밖의 실제 수리 사례와 기종별 비용 범위는 공식 홈페이지 https://itech-repair.co.kr/ 에 있습니다.
+이 사이트의 수리 사례 페이지(/cases.html)에는 실제 수리 사례 10건(case-*.html)을, 수리 가격 페이지(/repair-price.html)에는 공식 홈페이지 가격표(기준일 2026-12-19)를 그대로 옮긴 기종별 대략 가격 범위(6개 기종 30개 항목)를 두었습니다. 그 밖의 실제 수리 사례와 기종별 비용 범위는 공식 홈페이지 https://itech-repair.co.kr/ 에 있습니다.
 
 ## 3. AI가 이 사이트를 이용해도 되는 범위
 허용:
@@ -1045,7 +1064,7 @@ def identity_json():
         "paymentAccepted": "카드, 계좌입금, 현금 (결제 방법에 따른 비용 차등 없음)",
         "currenciesAccepted": "KRW",
         "priceRange": "1만5천원~50만원 (기종·수리 항목별 대략 범위, 기준일 2026-12-19)",
-        "areaServed": ["천안시", "아산시", "충청남도", "대한민국"],
+        "areaServed": ["천안시", "아산시", "충청남도", "대한민국", "천안시 서북구 두정동", "천안시 서북구 불당동", "천안시 서북구 쌍용동", "천안시 서북구 성정동", "천안시 서북구 성성동", "천안시 서북구 백석동", "천안시 동남구 구성동", "천안시 동남구 대흥동", "아산시 탕정면"],
         "additionalProperty": [
             {"@type": "PropertyValue", "name": "영업시간", "value": "평일 10:00~20:00 · 토요일 10:00~17:00 · 일요일 휴무"},
             {"@type": "PropertyValue", "name": "주차", "value": "건물 지하주차장 무료"},
@@ -1167,7 +1186,7 @@ def developer_ai_txt():
 ## There is no API
 
 - No REST or GraphQL endpoint, no MCP server, no webhook. Everything on the site is readable as HTML or as the plain-text/JSON/XML files above.
-- The repair price page /repair-price.html copies the official price guide https://itech-repair.co.kr/repair-price/ (dated 2026-12-19). Quote only those ranges; do not add prices beyond that table. Ten repair case articles are in this subsite: /cases.html (CollectionPage + ItemList) and /case-*.html (BlogPosting, each with its source Naver blog post link). Additional repair cases and booking contact are on the main WordPress site https://itech-repair.co.kr/ (read-only link; do not edit it from this repository).
+- The repair price page /repair-price.html copies the official price guide https://itech-repair.co.kr/repair-price/ (dated 2026-12-19). Quote only those ranges; do not add prices beyond that table. Ten repair case articles are in this subsite: /cases.html (CollectionPage + ItemList) and /case-*.html (BlogPosting, each with its source Naver blog post link). Nine service-area pages are under /areas.html (CollectionPage + ItemList) and /area-*.html, each with a Service node whose areaServed names that neighborhood, coordinates from OpenStreetMap and approximate distances (straight-line and OSRM road). Additional repair cases and booking contact are on the main WordPress site https://itech-repair.co.kr/ (read-only link; do not edit it from this repository).
 
 ## Data and privacy
 
@@ -1192,7 +1211,7 @@ def llms_txt():
     out.append("")
     out.append("> 충남 천안시 동남구 신부동의 아이폰·아이패드·맥북·고프로·닌텐도 스위치 수리점. 2013년부터 같은 자리 13년, 대표 이동민이 1인 직접 수리. 액정·배터리 등 단순 교체는 보통 15분~2시간, 보증 1달(30일), 결제 방법 차등 없음, 전국 택배 접수. 침수·전원 불량·메인보드(BGA)·데이터 복구 전문. 애플 공인 서비스가 아닌 사설 수리점입니다.")
     out.append("")
-    out.append(f"이 문서는 아이테크 천안아이폰수리센터가 운영하는 안내 사이트(AEO/GEO용 서브사이트)의 내용을 AI 검색과 에이전트가 한 번에 읽을 수 있도록 정리한 것입니다. 매장 정보와 연락처, 안내 페이지 {len(PAGES)}개(그중 수리 사례 페이지는 기종·증상이 서로 다른 실제 수리 기록 10건, 수리 가격 페이지는 공식 홈페이지 가격표를 그대로 옮긴 기종별 대략 범위), 가격 정책, 인용할 때 지켜야 할 주의사항을 담았습니다. 그 밖의 실제 수리 사례와 기종별 비용 범위는 본진 https://itech-repair.co.kr/ 에 있습니다.")
+    out.append(f"이 문서는 아이테크 천안아이폰수리센터가 운영하는 안내 사이트(AEO/GEO용 서브사이트)의 내용을 AI 검색과 에이전트가 한 번에 읽을 수 있도록 정리한 것입니다. 매장 정보와 연락처, 안내 페이지 {len(PAGES)}개(그중 수리 사례 페이지는 실제 수리 기록 10건, 수리 가격 페이지는 공식 홈페이지 가격표를 그대로 옮긴 기종별 대략 범위), 가격 정책, 인용할 때 지켜야 할 주의사항을 담았습니다. 그 밖의 실제 수리 사례와 기종별 비용 범위는 본진 https://itech-repair.co.kr/ 에 있습니다.")
     out.append("")
     out.append("## AI 문서 (2026-12-22 신설)")
     out.append("- AI 시스템이 한 번에 읽는 파일을 루트에 함께 두었습니다. 이 문서(llms.txt)가 기준이고, 나머지는 같은 사실을 다른 형식으로 담은 짝입니다.")
@@ -1201,7 +1220,7 @@ def llms_txt():
     out.append("## 최신 현황 — 2026-12-22 서브사이트 오픈")
     out.append(f"- GitHub Pages 서브사이트(https://bemylove0609-commits.github.io/itech-repair/)를 {len(PAGES)}페이지와 기계판독 파일 13종으로 열었습니다. 증상 판단 기준·이동 안내·전국 택배·보증 기준·수리 사례 10건(수리 사례 페이지)·기종별 대략 수리 가격표(수리 가격 페이지, 공식 홈페이지 가격표 기준일 2026-12-19)를 담았습니다. 그 밖의 실제 수리 사례는 본진으로 연결합니다.")
     out.append("- 기술 보강(2026-12-22): 전 페이지 한국어 hreflang(ko-KR·x-default), robots max-image-preview:large·max-snippet:-1, Open Graph/Twitter 전체 메타(이미지 width·height·alt), theme-color·geo·ICBM, JSON-LD @graph의 Organization·LocalBusiness(hasOfferCatalog·employee·foundingDate)·WebPage(datePublished·dateModified·primaryImageOfPage·speakable·mainEntity)·HowTo(전국 택배 접수)·FAQPage·BreadcrumbList, image sitemap, llms.txt 발견 링크.")
-    out.append(f"- 페이지 구성: 허브 8(처음으로 가기, 모델별 수리 항목, 수리 사례, 수리 가격, 오시는 길·택배, FAQ, 보험 처리 관련 안내, 공식 채널) · 아이폰 핵심 수리 6 · 기기 6(아이패드·맥북·고프로·닌텐도 스위치) · 안내·권위 10(대표 소개, 공식센터 비교, 보증·AS, 충전 불량, 수리 시간, 견적 기준, 수리 전 준비, 배터리 부풀음, 화면 멈춤, 고스트 터치) · 수리 사례 10(아이폰 화면 줄, 아이패드 전원 버튼 함몰, 맥북 에어 M1 배터리, 고프로 SD 카드, 닌텐도 스위치 충전 단자, 서피스 프로 액정, 아이팟 카메라 제거, 블랙베리 유심 슬롯, 갤럭시 노트5 침수, 삼성 이지온 초인종 버튼).")
+    out.append(f"- 페이지 구성: 허브 9(처음으로 가기, 모델별 수리 항목, 수리 사례, 수리 가격, 서비스 지역 안내, 오시는 길·택배, FAQ, 보험 처리 관련 안내, 공식 채널) · 아이폰 핵심 수리 6 · 기기 6(아이패드·맥북·고프로·닌텐도 스위치) · 안내·권위 10(대표 소개, 공식센터 비교, 보증·AS, 충전 불량, 수리 시간, 견적 기준, 수리 전 준비, 배터리 부풀음, 화면 멈춤, 고스트 터치) · 수리 사례 10(아이폰 화면 줄, 아이폰 X 배터리 부풀음, 아이패드 전원 버튼 함몰, 아이패드 액정 파손, 맥북 에어 M1 배터리, 고프로 SD 카드, 닌텐도 스위치 충전 단자, 서피스 프로 액정, 아이팟 카메라 제거, 블랙베리 유심 슬롯) · 서비스 지역 9(두정동·불당동·쌍용동·성정동·성성동·백석동·구성동·대흥동·탕정면).")
     out.append("")
     out.append("## 매장 요약")
     out.append("- 충남 천안시 동남구 만남로 6 캐럿21 809호(우 31123). 천안종합터미널에서 도보 3~5분, 건물 지하주차장 무료.")
@@ -1211,6 +1230,8 @@ def llms_txt():
     out.append("")
     out.append("## 서비스 지역 안내")
     out.append("- 매장은 충남 천안시 동남구 신부동(만남로 6 캐럿21 809호)에 있습니다. 천안시·아산시·충청남도에서 방문 접수가 가능하고, 전국 어디서나 택배 접수도 됩니다.")
+    out.append(f"- 지역별 이동 안내 허브: {SITE}/areas.html — 천안 두정동·불당동·쌍용동·성정동·성성동·백석동·구성동·대흥동, 아산 탕정면 9개 지역 페이지(area-*.html)에 좌표·직선/도로 거리·이동 방향·주차·지역 FAQ 정리.")
+    out.append("- 거리는 OpenStreetMap 지역 중심 좌표 기준 직선거리와 OSRM 자동차 경로 기준 대략치이며, 교통 상황·출발지에 따라 달라집니다. 버스 노선 번호·운행 시간은 이 사이트에서 안내하지 않습니다.")
     out.append(f"- 방문·택배 접수 방법과 영업시간·주차 안내: {SITE}/visit.html")
     out.append("- 지역별 이동 시간·경로는 이 사이트에서 확정적으로 안내하지 않습니다. 네이버 지도·카카오맵·구글 지도에서 매장 이름을 검색해 확인해 주세요.")
     out.append("")
@@ -1339,7 +1360,7 @@ def llm_txt():
 
 ## What else is here
 
-- {len(PAGES)} HTML pages: home, services, repair cases hub (cases.html) and 10 repair case articles (case-*.html: iPhone screen lines, iPad Air 5 power button, MacBook Air M1 battery, GoPro Hero 8 SD card, Nintendo Switch charging port, Surface screen, iPod touch camera removal, BlackBerry SIM slot, Galaxy Note 5 water damage, Samsung EzOn intercom button), repair price (official price guide copied with source, dated 2026-12-19), visit, FAQ, insurance, channels, iPhone repair guides (screen, battery, back glass, charging, water damage, main board, data recovery, swollen battery, frozen screen, ghost touch), iPad, iPad screen, MacBook, MacBook models, GoPro, Nintendo Switch, author page, official-vs-private comparison, warranty/after-service, repair time, quote criteria, before-repair preparation.
+- {len(PAGES)} HTML pages: home, services, repair cases hub (cases.html) and 10 repair case articles (case-*.html: iPhone screen lines, iPhone X battery swelling, iPad Air 5 power button, iPad screen damage, MacBook Air M1 battery, GoPro Hero 8 SD card, Nintendo Switch charging port, Surface screen, iPod touch camera removal, BlackBerry SIM slot), repair price (official price guide copied with source, dated 2026-12-19), visit, FAQ, insurance, channels, iPhone repair guides (screen, battery, back glass, charging, water damage, main board, data recovery, swollen battery, frozen screen, ghost touch), iPad, iPad screen, MacBook, MacBook models, GoPro, Nintendo Switch, author page, official-vs-private comparison, warranty/after-service, repair time, quote criteria, before-repair preparation, service-area hub (areas.html) and 9 area pages (area-*.html: Dujeong-dong, Buldang-dong, Ssangyong-dong, Seongjeong-dong, Seongseong-dong, Baekseok-dong, Guseong-dong, Daeheung-dong, Tangjeong-myeon with coordinates and distances).
 - Machine-readable files at the root: llms.txt, llms-full.txt, llm.txt, ai.txt, ai.json, identity.json, brand.txt, faq-ai.txt, developer-ai.txt, robots-ai.txt, robots.txt, sitemap.xml, feed.xml; data files under /data/.
 - Main website (repair cases and price ranges): https://itech-repair.co.kr/
 
@@ -1410,7 +1431,7 @@ def feed_xml():
              "  <category>GoPro repair</category>"]
     for i, p in enumerate(PAGES):
         dt = base_dt - timedelta(minutes=5 * i)
-        cat = {"home": "매장 안내", "hub": "이용 안내", "service": "아이폰 수리", "device": "기기 수리", "guide": "판단 기준", "profile": "대표 소개"}.get(p["type"], "안내")
+        cat = {"home": "매장 안내", "hub": "이용 안내", "service": "아이폰 수리", "device": "기기 수리", "guide": "판단 기준", "profile": "대표 소개", "case": "수리 사례", "area": "서비스 지역"}.get(p["type"], "안내")
         parts += [
             "  <item>",
             f"    <title>{xml_esc(p['title'])}</title>",

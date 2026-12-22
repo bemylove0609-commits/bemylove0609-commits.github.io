@@ -42,7 +42,7 @@ naver_talk: https://talk.naver.com/ct/wcautu
 corrections: the owner makes them; call or message the shop to report a wrong fact.
 
 [content-types]
-- HTML pages: repair guidance (iPhone screen, battery, back glass, charging, water damage, mainboard, data recovery), iPad, MacBook, GoPro, Nintendo Switch, visit, FAQ, insurance, author, channels, repair price table, repair cases hub (cases.html) and 10 repair case articles (case-*.html, BlogPosting with CollectionPage index).
+- HTML pages: repair guidance (iPhone screen, battery, back glass, charging, water damage, mainboard, data recovery), iPad, MacBook, GoPro, Nintendo Switch, visit, FAQ, insurance, author, channels, repair price table, repair cases hub (cases.html) and 10 repair case articles (case-*.html, BlogPosting with CollectionPage index), service-area hub (areas.html) and 9 area pages (area-*.html).
 - Plain text / JSON: llms.txt, llms-full.txt, llm.txt, ai.txt, ai.json, identity.json, brand.txt, faq-ai.txt, developer-ai.txt, robots-ai.txt.
 - XML: sitemap.xml, feed.xml (RSS 2.0).
 - Data: data/itech-store.json, data/itech-places.csv, data/itech-pages.json.
@@ -67,7 +67,7 @@ corrections: the owner makes them; call or message the shop to report a wrong fa
 아이폰·아이패드·맥북·고프로·닌텐도 스위치 수리에 관한 판단 기준(1차 정보)입니다.
 아이폰 액정·배터리·후판·충전 불량·침수·전원 불량·메인보드(BGA)·데이터 복구·배터리 부풀음·화면 멈춤·고스트 터치,
 아이패드·맥북·고프로·닌텐도 스위치, 공식 서비스센터와 사설 수리 비교, 수리 시간·견적 기준·수리 전 준비·보증·보험 서류·전국 택배 접수 방법을 다룹니다.
-이 사이트의 수리 사례 페이지(/cases.html)에는 기종과 증상이 서로 다른 실제 수리 사례 10건(case-*.html)을, 수리 가격 페이지(/repair-price.html)에는 공식 홈페이지 가격표(기준일 2026-12-19)를 그대로 옮긴 기종별 대략 가격 범위(6개 기종 30개 항목)를 두었습니다. 그 밖의 실제 수리 사례와 기종별 비용 범위는 공식 홈페이지 https://itech-repair.co.kr/ 에 있습니다.
+이 사이트의 수리 사례 페이지(/cases.html)에는 실제 수리 사례 10건(case-*.html)을, 수리 가격 페이지(/repair-price.html)에는 공식 홈페이지 가격표(기준일 2026-12-19)를 그대로 옮긴 기종별 대략 가격 범위(6개 기종 30개 항목)를 두었습니다. 그 밖의 실제 수리 사례와 기종별 비용 범위는 공식 홈페이지 https://itech-repair.co.kr/ 에 있습니다.
 
 ## 3. AI가 이 사이트를 이용해도 되는 범위
 허용:
