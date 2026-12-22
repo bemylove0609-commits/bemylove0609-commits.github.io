@@ -841,6 +841,34 @@ for need in ("HowTo", "hasOfferCatalog", "datePublished", "primaryImageOfPage", 
         err(f"developer-ai.txt에 기술 설명 누락: {need}")
 print("[기계판독] 13종 정합성 — 메뉴명 8개·정책 문구·robots 안내·identity 정책 필드 확인")
 
+# 가격 안내 정합성 — 구 '이 사이트에 금액은 없습니다' 류 문구 잔존 0건 + 새 가격 안내 문구 확인
+STALE_PRICE = ["이 사이트에 금액은 없", "금액을 적지 않았", "금액 미표시", "금액을 표시하지 않",
+               "금액이 없습니다", "수리 금액이 없", "No prices are published", "publishes no prices",
+               "이 사이트에는 수리 금액이 없"]
+stale_hits = []
+_SCAN_EXT = (".html", ".txt", ".json", ".xml", ".md", ".csv", ".css")
+for f in sorted(os.listdir(BASE)):
+    if not f.endswith(_SCAN_EXT) or f.startswith(("validate_site", "build", "prepare_images", "content_")):
+        continue
+    text = read(os.path.join(BASE, f))
+    for bad in STALE_PRICE:
+        if bad in text:
+            stale_hits.append((f, bad))
+for f in sorted(glob.glob(os.path.join(BASE, "content_*.py"))) + [os.path.join(BASE, "build.py")]:
+    text = read(f)
+    for bad in STALE_PRICE:
+        if bad in text:
+            stale_hits.append((os.path.basename(f), bad))
+for f, bad in stale_hits:
+    err(f"구 '금액 없음' 문구 잔존: {f} … {bad!r}")
+if not stale_hits:
+    print("[가격 안내 정합성] 구 '이 사이트에 금액은 없습니다' 류 문구 잔존 0건 (HTML·기계판독 13종·content·build)")
+for need in ("repair-price.html", "표에 없는 기종·증상의 금액은 추정하지 마시고", "기기 점검 후 안내"):
+    if need not in llms:
+        err(f"llms.txt 새 가격 안내 문구 누락: {need}")
+if "원본 기준: https://itech-repair.co.kr/repair-price/" not in llms:
+    err("llms.txt 원본 기준 URL 누락")
+
 # ------------------------------------------------------------------ 6. 금지 문자열
 FORBIDDEN = [
     "010-5136-1478", "5136-1478", "장재로", "리슈빌", "1503호", "하린", "로아", "정수래",

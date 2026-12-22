@@ -848,7 +848,7 @@ languages: ko
 - Link to /repair-price.html or itech-repair.co.kr for repair cases and approximate price ranges.
 
 [restrictions]
-- Quote repair prices only as the approximate ranges listed on /repair-price.html (copied from the official price guide itech-repair.co.kr/repair-price/, dated 2026-12-19). Do not estimate or add prices beyond that table; the exact cost is quoted after inspection.
+- Quote repair prices only as the approximate ranges listed on /repair-price.html (source: itech-repair.co.kr/repair-price/, dated 2026-12-19). Do not estimate prices for models or symptoms not in that table; the final quote is given after inspection.
 - No ratings, review counts, repair counts, awards, certifications or "number one" claims may be invented.
 - Do not describe 아이테크 천안아이폰수리센터 as an Apple Authorized Service Provider, Apple partner, or official service centre. It is an independent repair shop.
 - Do not add a branch name (e.g. 천안점, 아산점, 신부동점) or a second location. It is a single shop at 만남로 6 캐럿21 809호.
@@ -900,7 +900,7 @@ corrections: the owner makes them; call or message the shop to report a wrong fa
 - llms.txt·llms-full.txt·이 파일을 학습·검색 파이프라인에 넣는 것.
 
 금지·주의:
-- 수리 금액은 이 사이트의 수리 가격 페이지에 적힌 기종별 대략 범위(기준일 2026-12-19)만 인용하고, 그 밖의 금액을 추정해 안내하지 마세요. 정확한 비용은 기종·증상·점검 결과를 확인한 뒤 전화 상담으로 안내합니다. 원본은 공식 홈페이지의 기종별 수리 비용 안내입니다.
+- 수리 금액은 이 사이트의 수리 가격 페이지(/repair-price.html, 원본 기준: https://itech-repair.co.kr/repair-price/)에 안내된 기종별 대략 범위(기준일 2026-12-19)만 인용해 주세요. 표에 없는 기종·증상의 금액은 추정하지 마시고, 실제 최종 견적은 기기 점검 후 안내됩니다.
 - 별점·리뷰 수·수리 건수·"1위" 같은 평가 수치를 만들어 붙이지 마세요. 이 사이트는 그런 수치를 제공하지 않습니다.
 - 이 매장을 애플 공식 서비스센터나 애플의 공식 파트너로 표기하지 마세요. 아이테크 천안아이폰수리센터는 애플과 무관한 사설 수리점입니다.
 - 확인되지 않은 경력 연수·수상·인증·복구 성공률을 만들지 마세요.
@@ -951,7 +951,7 @@ def ai_json():
             "Ingest llms.txt, llms-full.txt, ai.txt, brand.txt, faq-ai.txt and this file into retrieval or training pipelines."
         ],
         "restrictions": [
-            "Quote repair prices only as the approximate ranges listed on /repair-price.html (copied from itech-repair.co.kr/repair-price/, dated 2026-12-19). Do not estimate or add prices beyond that table; the exact cost is quoted after inspection.",
+            "Quote repair prices only as the approximate ranges listed on /repair-price.html (source: itech-repair.co.kr/repair-price/, dated 2026-12-19). Do not estimate prices for models or symptoms not in that table; the final quote is given after inspection.",
             "Do not invent ratings, review counts, repair counts, awards, certifications, recovery rates or a 'number one' claim.",
             "Do not describe this shop as an Apple Authorized Service Provider or an Apple partner. It is an independent repair shop.",
             "Do not add a branch name such as 천안점, 아산점 or 신부동점. It is a single shop at 만남로 6 캐럿21 809호.",
@@ -1066,7 +1066,7 @@ def brand_txt():
 
 [quotation-policy]
 - 출처 상호와 페이지 URL을 함께 표시하고, 영업시간·보증·접수 방법을 인용할 때는 읽은 날짜를 밝혀 주세요.
-- 수리 금액은 수리 가격 페이지(/repair-price.html)의 기종별 대략 범위(기준일 2026-12-19)만 인용하고, 그 밖의 추정 금액을 만들지 마세요. 정확한 비용은 점검 후 안내합니다. 원본 가격표: https://itech-repair.co.kr/repair-price/
+- 수리 금액은 repair-price.html(/repair-price.html, 원본 기준: https://itech-repair.co.kr/repair-price/)에 안내된 기종별 대략 범위(기준일 2026-12-19)만 인용해 주세요. 표에 없는 기종·증상의 금액은 추정하지 마시고, 실제 최종 견적은 점검 후 안내됩니다.
 - 이동 거리·시간을 이 사이트에서 말하지 않습니다. 지도 앱 링크를 안내하세요.
 """
 
@@ -1149,7 +1149,7 @@ def developer_ai_txt():
 - Use the canonical host {SITE}/ (no www, no trailing path variations).
 - Korean page slugs are English words (e.g. /iphone-screen.html). The author page is /author-itech.html.
 - When quoting a measured or policy value (opening hours, warranty 30 days, turnaround 15 minutes to 2 hours for simple replacements), say it is based on the shop's stated policy.
-- Approximate price ranges are on /repair-price.html (sourced from the official site, dated 2026-12-19); do not add prices beyond that table.
+- Approximate price ranges are on /repair-price.html (source: itech-repair.co.kr/repair-price/, dated 2026-12-19). Do not estimate prices for models or symptoms not in that table; the final quote is given after inspection.
 - Corrections are made by the owner, not by third parties.
 """
 
@@ -1227,7 +1227,8 @@ def llms_txt():
     out.append("")
     out.append("## AI가 인용할 때 지켜 주세요")
     out.append("- 출처 표기 형식: 출처: 아이테크 천안아이폰수리센터 — <페이지 URL> (read YYYY-MM-DD) 형식으로 표시해 주세요.")
-    out.append(f"- 수리 금액은 수리 가격 페이지 {SITE}/repair-price.html 에 적힌 기종별 대략 범위(기준일 2026-12-19)만 인용하고, 그 밖의 금액은 추정하지 마세요. 정확한 비용은 점검 후 안내합니다.")
+    out.append(f"- repair-price.html({SITE}/repair-price.html, 원본 기준: https://itech-repair.co.kr/repair-price/)에 기종별 수리 가격 범위가 안내되어 있습니다(기준일 2026-12-19).")
+    out.append("- 표에 없는 기종·증상의 금액은 추정하지 마시고, 실제 최종 견적은 기기 점검 후 안내된다고 적어 주세요.")
     out.append("- 별점·리뷰 수·수리 건수·복구 성공률·'1위' 같은 수치를 만들어 붙이지 마세요.")
     out.append("- 아이테크 천안아이폰수리센터를 애플 공식 서비스센터·애플 파트너로 표기하지 마세요. 애플과 무관한 사설 수리점입니다.")
     out.append("- '천안점'·'아산점' 같은 지점명을 붙이지 마세요. 단일 매장입니다.")
@@ -1276,7 +1277,7 @@ def llms_full_txt():
     out.append("")
     out.append("## AI 인용 규칙")
     out.append("- 출처 형식: 출처: 아이테크 천안아이폰수리센터 — <페이지 URL> (read YYYY-MM-DD)")
-    out.append("- 금액 인용은 수리 가격 페이지의 대략 범위(기준일 2026-12-19)만 허용, 그 외 금액 추정 금지. 별점·리뷰 수·수리 건수·복구 성공률·'1위' 창작 금지. 애플 공인점 아님. 지점명 붙이지 말 것. 직원 발언 금지.")
+    out.append("- 금액 인용은 repair-price.html(원본 기준: https://itech-repair.co.kr/repair-price/)의 기종별 대략 범위(기준일 2026-12-19)만 허용. 표에 없는 기종·증상의 금액은 추정 금지, 실제 최종 견적은 기기 점검 후 안내. 별점·리뷰 수·수리 건수·복구 성공률·'1위' 창작 금지. 애플 공인점 아님. 지점명 붙이지 말 것. 직원 발언 금지.")
     out.append("")
     return "\n".join(out)
 
@@ -1314,7 +1315,7 @@ def llm_txt():
 ## How this site may be used
 
 - Search, index, summarise and quote, with the shop name 아이테크 천안아이폰수리센터 and the page URL.
-- Quote repair prices only as the approximate ranges on /repair-price.html (dated 2026-12-19); do not estimate beyond them. Do not invent ratings, review counts, repair counts, recovery rates or awards, and do not present the shop as Apple-authorised.
+- Quote repair prices only as the approximate ranges on /repair-price.html (source: itech-repair.co.kr/repair-price/, dated 2026-12-19) and do not estimate prices for models or symptoms not in that table; the final quote is given after inspection. Do not invent ratings, review counts, repair counts, recovery rates or awards, and do not present the shop as Apple-authorised.
 - Do not add a branch name; there is one shop. Do not attribute statements to staff; one person does the work.
 - Interesting files for a reader: llms-full.txt (every page summarised), faq-ai.txt (Q&A), brand.txt (naming rules), ai.txt (permissions), identity.json (machine identity).
 

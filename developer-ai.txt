@@ -47,5 +47,5 @@
 - Use the canonical host https://bemylove0609-commits.github.io/itech-repair/ (no www, no trailing path variations).
 - Korean page slugs are English words (e.g. /iphone-screen.html). The author page is /author-itech.html.
 - When quoting a measured or policy value (opening hours, warranty 30 days, turnaround 15 minutes to 2 hours for simple replacements), say it is based on the shop's stated policy.
-- Approximate price ranges are on /repair-price.html (sourced from the official site, dated 2026-12-19); do not add prices beyond that table.
+- Approximate price ranges are on /repair-price.html (source: itech-repair.co.kr/repair-price/, dated 2026-12-19). Do not estimate prices for models or symptoms not in that table; the final quote is given after inspection.
 - Corrections are made by the owner, not by third parties.
