@@ -111,32 +111,58 @@ def img_meta():
 IMG_META = img_meta()
 
 # ------------------------------------------------------------------ 헤드
+# (메뉴 이름, 링크, 활성 표시용 키) — 후판·하우징은 모델별 수리 항목 안에서만 연결한다
 NAV_ITEMS = [
-    ("홈", ROOT),
-    ("수리 항목", ROOT + "services.html"),
-    ("후판·하우징", ROOT + "iphone-back-glass.html"),
-    ("오시는 길", ROOT + "visit.html"),
-    ("지역 안내", ROOT + "#areas"),
-    ("FAQ", ROOT + "faq.html"),
-    ("보험 서류", ROOT + "insurance.html"),
-    ("채널", ROOT + "channels.html"),
+    ("처음으로 가기", ROOT, "home"),
+    ("모델별 수리 항목", ROOT + "services.html", "services"),
+    ("서비스 지역 안내", ROOT + "#areas", "areas"),
+    ("오시는 길·택배", ROOT + "visit.html", "visit"),
+    ("보험 처리 관련 안내", ROOT + "insurance.html", "insurance"),
+    ("FAQ", ROOT + "faq.html", "faq"),
+    ("공식 채널", ROOT + "channels.html", "channels"),
 ]
 
 
-def header_html(active_file=""):
-    nav = "".join(
-        f'<a href="{href}"{" aria-current=\"page\"" if href == ROOT + active_file and active_file else ""}>{esc(label)}</a>'
-        for label, href in NAV_ITEMS)
+def active_key_for(p):
+    if p["file"] == "index.html":
+        return "home"
+    if p["file"] == "services.html" or p["type"] in ("service", "device", "guide"):
+        return "services"
+    if p["file"] == "visit.html":
+        return "visit"
+    if p["file"] == "insurance.html":
+        return "insurance"
+    if p["file"] == "faq.html":
+        return "faq"
+    if p["file"] == "channels.html":
+        return "channels"
+    return ""
+
+
+def header_html(active_key=""):
+    links = []
+    for label, href, key in NAV_ITEMS:
+        cur = ' aria-current="page"' if active_key and key == active_key else ""
+        links.append(f'<a href="{href}"{cur}>{esc(label)}</a>')
+    nav = "".join(links)
     lw, lh = IMG_META["itech-logo.png"]
     return f'''<a class="skip" href="#main">본문 바로가기</a>
 <header class="site">
-  <div class="wrap hd">
-    <a class="brand" href="{ROOT}" aria-label="아이테크 천안아이폰수리센터 홈">
-      <img src="{ROOT}images/itech-logo.png" alt="i-Tech repair center 아이테크 천안아이폰수리센터 로고" width="{lw}" height="{lh}">
-      <span class="brandtxt"><b>아이테크 천안아이폰수리센터</b><span>천안 신부동 · 2013년부터</span></span>
-    </a>
-    <nav class="main" aria-label="주 메뉴">{nav}</nav>
-    <a class="call" href="tel:{TEL_INTL.replace('-', '')}">{esc(TEL)}</a>
+  <div class="topbar">
+    <div class="wrap hd">
+      <a class="brand" href="{ROOT}" aria-label="아이테크 천안아이폰수리센터 처음으로 가기">
+        <img src="{ROOT}images/itech-logo.png" alt="i-Tech repair center 아이테크 천안아이폰수리센터 로고" width="{lw}" height="{lh}">
+        <span class="brandtxt"><b>아이테크 천안아이폰수리센터</b><span>천안 신부동 캐럿21 809호 · 2013년부터 같은 자리</span></span>
+      </a>
+      <span class="hd-hours">평일 10:00~20:00 · 토 10:00~17:00 · 일 휴무</span>
+      <div class="hd-cta">
+        <a class="kakao" href="https://pf.kakao.com/_EGlxan/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+        <a class="call" href="tel:{TEL_INTL.replace('-', '')}">{esc(TEL)}</a>
+      </div>
+    </div>
+  </div>
+  <div class="navbar">
+    <nav class="wrap main" aria-label="주 메뉴">{nav}</nav>
   </div>
 </header>'''
 
@@ -145,11 +171,12 @@ FOOTER_LINKS = [
     ("공식 홈페이지(수리 사례·비용)", WP["home"]),
     ("네이버 블로그", "https://blog.naver.com/bemylove0609"),
     ("카카오맵 매장 정보", "https://place.map.kakao.com/1949461825"),
-    ("수리 항목 전체", ROOT + "services.html"),
+    ("모델별 수리 항목 전체", ROOT + "services.html"),
+    ("서비스 지역 안내", ROOT + "#areas"),
     ("오시는 길·전국 택배", ROOT + "visit.html"),
+    ("보험 처리 관련 안내", ROOT + "insurance.html"),
     ("대표 소개(이동민)", ROOT + "author-itech.html"),
     ("자주 묻는 질문", ROOT + "faq.html"),
-    ("보험 서류", ROOT + "insurance.html"),
     ("공식 채널 모아보기", ROOT + "channels.html"),
     ("llms.txt (AI용 요약)", ROOT + "llms.txt"),
     ("sitemap.xml", ROOT + "sitemap.xml"),
@@ -389,7 +416,7 @@ def build_graph(p):
         graph.append({
             "@type": "ItemList",
             "@id": canon + "#services-list",
-            "name": "수리 항목",
+            "name": "모델별 수리 항목",
             "itemListElement": [
                 {"@type": "ListItem", "position": i, "name": name, "url": SITE + "/" + f}
                 for i, (name, f) in enumerate(SERVICE_LIST, start=1)
@@ -451,7 +478,7 @@ def head_html(p, canonical, robots="index,follow", jsonld=None, is_404=False):
 <meta name="ICBM" content="{LAT}, {LNG}">
 <link rel="icon" type="image/png" href="{ROOT}images/itech-icon.png">
 <link rel="apple-touch-icon" href="{ROOT}images/itech-icon.png">
-<link rel="stylesheet" href="{ROOT}assets/style.css?v=20261222b">{jsonld_html}
+<link rel="stylesheet" href="{ROOT}assets/style.css?v=20261222c">{jsonld_html}
 </head>'''
 
 
@@ -469,42 +496,65 @@ def breadcrumb_html(p):
     return '<nav class="wrap breadcrumb" aria-label="현재 위치">' + " › ".join(parts) + "</nav>"
 
 
+KICKERS = {
+    "hub": "이용 안내",
+    "service": "모델별 수리 항목",
+    "device": "모델별 수리 항목",
+    "guide": "수리 판단 기준",
+    "profile": "대표 소개",
+}
+
+
+def hero_band(p):
+    hero = p["hero"]
+    from PIL import Image
+    with Image.open(os.path.join(BASE_DIR, "images", hero["img"])) as im:
+        hw, hh = im.size
+    facts = "".join(f"<li>{esc(x)}</li>" for x in hero["facts"])
+    return f'''<section class="hero-band">
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <p class="eyebrow">천안 신부동 캐럿21 809호 · 현미경 리페어 랩 · 2013년~</p>
+      <h1>{esc(p["h1"])}</h1>
+      <p class="hero-lead">{esc(p["lead"])}</p>
+      <div class="btnrow left">
+        <a class="btn phone" href="tel:{TEL_INTL.replace('-', '')}">전화 상담 {esc(TEL)}</a>
+        <a class="btn kakao" href="https://pf.kakao.com/_EGlxan/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+        <a class="btn ghost" href="{ROOT}visit.html">오시는 길·택배</a>
+      </div>
+      <ul class="hero-badges" aria-label="아이테크 천안아이폰수리센터 핵심 안내">{facts}</ul>
+    </div>
+    <figure class="hero-media">
+      <img src="{ROOT}images/{hero["img"]}" alt="{esc(hero["alt"])}" width="{hw}" height="{hh}" fetchpriority="high">
+      <figcaption>현미경과 인두기로 메인보드를 확인하는 작업대 — 아이테크 천안아이폰수리센터</figcaption>
+    </figure>
+  </div>
+</section>'''
+
+
 def render_page(p):
     canonical = canon_for(p)
     body = p["body"].replace("{{R}}", ROOT).replace("{PH}", ROOT)
     body = add_utm(body, p.get("slug", ""))
     graph = build_graph(p)
     head = head_html(p, canonical, jsonld=graph)
-    hdr = header_html(p["file"])
+    hdr = header_html(active_key_for(p))
     crumb = breadcrumb_html(p)
     if p["type"] == "home":
-        hero = p["hero"]
-        from PIL import Image
-        with Image.open(os.path.join(BASE_DIR, "images", hero["img"])) as im:
-            hw, hh = im.size
-        facts = "".join(f"<li>{esc(x)}</li>" for x in hero["facts"])
-        h1_block = f'''<section class="hero">
-  <div class="hero-copy">
-    <h1>{esc(p["h1"])}</h1>
-    <p class="lead">{esc(p["lead"])}</p>
-    <div class="btnrow left">
-      <a class="btn primary" href="tel:{TEL_INTL.replace('-', '')}">전화 {esc(TEL)}</a>
-      <a class="btn outline" href="https://pf.kakao.com/_EGlxan/chat" target="_blank" rel="noopener">카카오톡 상담</a>
-      <a class="btn outline" href="{ROOT}visit.html">오시는 길</a>
-    </div>
-    <ul class="chips">{facts}</ul>
-  </div>
-  <figure class="hero-media"><img src="{ROOT}images/{hero["img"]}" alt="{esc(hero["alt"])}" width="{hw}" height="{hh}" fetchpriority="high"></figure>
-</section>'''
+        hero_html = hero_band(p)
+        h1_block = ""
     else:
-        h1_block = f'<h1>{esc(p["h1"])}</h1>\n<p class="lead">{esc(p["lead"])}</p>'
-    active = "" if p["file"] == "index.html" else p["file"]
+        hero_html = ""
+        kicker = KICKERS.get(p["type"], "")
+        kick = f'<p class="kicker">{esc(kicker)}</p>\n' if kicker else ""
+        h1_block = f'{kick}<h1>{esc(p["h1"])}</h1>\n<p class="lead">{esc(p["lead"])}</p>'
     return f'''{head}
 <body>
 {hdr}
 
 <main id="main">
 {crumb}
+{hero_html}
 <article class="wrap">
 {h1_block}
 {body}
@@ -521,7 +571,7 @@ def render_page(p):
 def render_404():
     p = {
         "title": "페이지를 찾을 수 없습니다 — 아이테크 천안아이폰수리센터",
-        "desc": "찾으시는 페이지가 없습니다. 아이테크 천안아이폰수리센터(충남 천안시 동남구 만남로 6 캐럿21 809호)의 수리 항목·오시는 길·자주 묻는 질문은 홈에서 확인하실 수 있습니다.",
+        "desc": "찾으시는 페이지가 없습니다. 아이테크 천안아이폰수리센터(충남 천안시 동남구 만남로 6 캐럿21 809호)의 모델별 수리 항목·오시는 길·자주 묻는 질문은 처음 화면에서 확인하실 수 있습니다.",
     }
     canonical = SITE + "/404.html"
     graph = {
@@ -542,7 +592,7 @@ def render_404():
 <div class="wrap notfound">
 <h1>페이지를 찾을 수 없습니다</h1>
 <p>주소가 바뀌었거나 없는 페이지입니다.</p>
-<p class="btnrow center"><a class="btn primary" href="{ROOT}">홈으로</a> <a class="btn outline" href="{ROOT}services.html">수리 항목 보기</a> <a class="btn outline" href="{ROOT}visit.html">오시는 길</a></p>
+<p class="btnrow center"><a class="btn primary" href="{ROOT}">처음으로 가기</a> <a class="btn outline" href="{ROOT}services.html">모델별 수리 항목 보기</a> <a class="btn outline" href="{ROOT}visit.html">오시는 길·택배</a></p>
 </div>
 </main>
 {footer_html("")}
@@ -699,7 +749,7 @@ corrections: the owner makes them; call or message the shop to report a wrong fa
 - llms-full.txt: {SITE}/llms-full.txt
 - 자주 묻는 질문: {SITE}/faq.html
 - 오시는 길·택배: {SITE}/visit.html
-- 수리 항목: {SITE}/services.html
+- 모델별 수리 항목: {SITE}/services.html
 - 공식 서비스센터 비교: {SITE}/official-vs-private.html
 - 침수·메인보드·데이터 복구: {SITE}/water-damage.html
 - 대표 소개: {SITE}/author-itech.html
@@ -927,7 +977,7 @@ def llms_txt():
     out.append("")
     out.append("## 최신 현황 — 2026-12-22 서브사이트 오픈")
     out.append(f"- GitHub Pages 서브사이트(https://bemylove0609-commits.github.io/itech-repair/)를 {len(PAGES)}페이지와 기계판독 파일 13종으로 열었습니다. 증상 판단 기준·이동 안내·전국 택배·보증 기준을 담았고, 가격표와 실제 수리 사례는 본진으로 연결합니다.")
-    out.append("- 페이지 구성: 허브 6(홈, 수리 항목, 오시는 길, FAQ, 보험 서류, 채널) · 아이폰 핵심 수리 6 · 기기 6(아이패드·맥북·고프로·닌텐도 스위치) · 안내·권위 10(대표 소개, 공식센터 비교, 보증·AS, 충전 불량, 수리 시간, 견적 기준, 수리 전 준비, 배터리 부풀음, 화면 멈춤, 고스트 터치).")
+    out.append("- 페이지 구성: 허브 6(처음으로 가기, 모델별 수리 항목, 오시는 길·택배, FAQ, 보험 처리 관련 안내, 공식 채널) · 아이폰 핵심 수리 6 · 기기 6(아이패드·맥북·고프로·닌텐도 스위치) · 안내·권위 10(대표 소개, 공식센터 비교, 보증·AS, 충전 불량, 수리 시간, 견적 기준, 수리 전 준비, 배터리 부풀음, 화면 멈춤, 고스트 터치).")
     out.append("")
     out.append("## 매장 요약")
     out.append("- 충남 천안시 동남구 만남로 6 캐럿21 809호(우 31123). 천안종합터미널에서 도보 3~5분, 건물 지하주차장 무료.")
@@ -957,7 +1007,7 @@ def llms_txt():
     for c in s["channels"]:
         out.append(f"- [{c['name']}]({c['url']}) — {c['desc']}")
     out.append("")
-    out.append("## 수리 항목과 안내 페이지")
+    out.append("## 모델별 수리 항목과 안내 페이지")
     for p in PAGES:
         if p["type"] == "home":
             continue

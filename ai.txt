@@ -99,7 +99,7 @@ corrections: the owner makes them; call or message the shop to report a wrong fa
 - llms-full.txt: https://bemylove0609-commits.github.io/itech-repair/llms-full.txt
 - 자주 묻는 질문: https://bemylove0609-commits.github.io/itech-repair/faq.html
 - 오시는 길·택배: https://bemylove0609-commits.github.io/itech-repair/visit.html
-- 수리 항목: https://bemylove0609-commits.github.io/itech-repair/services.html
+- 모델별 수리 항목: https://bemylove0609-commits.github.io/itech-repair/services.html
 - 공식 서비스센터 비교: https://bemylove0609-commits.github.io/itech-repair/official-vs-private.html
 - 침수·메인보드·데이터 복구: https://bemylove0609-commits.github.io/itech-repair/water-damage.html
 - 대표 소개: https://bemylove0609-commits.github.io/itech-repair/author-itech.html

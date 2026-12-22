@@ -64,6 +64,13 @@ def note(html):
     return f'<div class="note">{html}</div>'
 
 
+def quickfind(items, label="증상으로 빠른 찾기"):
+    """items: list of (label, href). 증상별 빠른 찾기 칩 묶음."""
+    links = "".join(f'<a href="{PH}{href}">{text}</a>' for text, href in items)
+    return (f'<div class="qf"><span class="qf-label">{label}</span>'
+            f'<div class="qf-links">{links}</div></div>')
+
+
 def cards(items):
     """items: list of dict(title, text, href=None, soon=False)"""
     out = ['<div class="cards">']
@@ -93,7 +100,7 @@ def cta(title="기종과 증상을 알려주시면 먼저 확인해 드립니다
 </div>'''
 
 
-def back(href="services.html", label="수리 항목 전체 보기"):
+def back(href="services.html", label="모델별 수리 항목 전체 보기"):
     return f'<p class="backlink"><a href="{PH}{href}">← {label}</a></p>'
 
 

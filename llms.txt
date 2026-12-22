@@ -10,7 +10,7 @@
 
 ## 최신 현황 — 2026-12-22 서브사이트 오픈
 - GitHub Pages 서브사이트(https://bemylove0609-commits.github.io/itech-repair/)를 28페이지와 기계판독 파일 13종으로 열었습니다. 증상 판단 기준·이동 안내·전국 택배·보증 기준을 담았고, 가격표와 실제 수리 사례는 본진으로 연결합니다.
-- 페이지 구성: 허브 6(홈, 수리 항목, 오시는 길, FAQ, 보험 서류, 채널) · 아이폰 핵심 수리 6 · 기기 6(아이패드·맥북·고프로·닌텐도 스위치) · 안내·권위 10(대표 소개, 공식센터 비교, 보증·AS, 충전 불량, 수리 시간, 견적 기준, 수리 전 준비, 배터리 부풀음, 화면 멈춤, 고스트 터치).
+- 페이지 구성: 허브 6(처음으로 가기, 모델별 수리 항목, 오시는 길·택배, FAQ, 보험 처리 관련 안내, 공식 채널) · 아이폰 핵심 수리 6 · 기기 6(아이패드·맥북·고프로·닌텐도 스위치) · 안내·권위 10(대표 소개, 공식센터 비교, 보증·AS, 충전 불량, 수리 시간, 견적 기준, 수리 전 준비, 배터리 부풀음, 화면 멈춤, 고스트 터치).
 
 ## 매장 요약
 - 충남 천안시 동남구 만남로 6 캐럿21 809호(우 31123). 천안종합터미널에서 도보 3~5분, 건물 지하주차장 무료.
@@ -56,8 +56,8 @@
 - [숨고](https://soomgo.com/profile/users/12005949) — 숨고 프로필
 - [국제뉴스 보도](https://www.gukjenews.com/news/articleView.html?idxno=460542) — 2016-04-08 「아이폰수리점 서비스로 인정받는 작은기업」
 
-## 수리 항목과 안내 페이지
-- [수리 항목](https://bemylove0609-commits.github.io/itech-repair/services.html) — 수리 항목 허브. 증상으로 찾기 표와 기기별 안내 페이지 목록, 취급 기기·작업 범위, 비용 안내 원칙.
+## 모델별 수리 항목과 안내 페이지
+- [모델별 수리 항목](https://bemylove0609-commits.github.io/itech-repair/services.html) — 모델별 수리 항목 허브. 증상으로 찾기 표와 기기별 안내 페이지 목록, 취급 기기·작업 범위, 비용 안내 원칙.
 - [오시는 길 · 주차 · 영업시간](https://bemylove0609-commits.github.io/itech-repair/visit.html) — 오시는 길·주차·영업시간·전국 택배 접수 방법. 주소, 전화, 지도 링크.
 - [자주 묻는 질문](https://bemylove0609-commits.github.io/itech-repair/faq.html) — 자주 묻는 질문 22개 (영업시간·주차·택배·수리 시간·비용·보증·결제·데이터·보험·공식센터 비교·고프로·닌텐도).
 - [여행자보험·일상생활배상책임보험 수리 서류](https://bemylove0609-commits.github.io/itech-repair/insurance.html) — 여행자보험·일상생활배상책임보험 청구용 수리 서류 발급 안내.
@@ -109,7 +109,7 @@
 
 ## 페이지
 - [아이테크 천안아이폰수리센터 · 천안 신부동 아이폰·아이패드·맥북·고프로 수리 13년](https://bemylove0609-commits.github.io/itech-repair/)
-- [수리 항목 · 아이폰·아이패드·맥북·고프로·닌텐도 스위치 — 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/services.html)
+- [모델별 수리 항목 · 아이폰·아이패드·맥북·고프로·닌텐도 스위치 — 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/services.html)
 - [오시는 길·주차·영업시간 · 천안 신부동 캐럿21 809호 — 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/visit.html)
 - [자주 묻는 질문 · 영업시간·택배·보증·수리비 — 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/faq.html)
 - [여행자보험·일상생활배상책임보험 수리 서류 · 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/insurance.html)

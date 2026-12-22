@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""허브 6페이지: 홈, 수리 항목, 오시는 길, FAQ, 보험 서류, 채널."""
-from content_common import (PH, WP, img, tbl, faqs, kv, steps, notes, note, cards, cta, back)
+"""허브 6페이지: 처음으로 가기, 모델별 수리 항목, 오시는 길, FAQ, 보험 처리 관련 안내, 채널."""
+from content_common import (PH, WP, img, tbl, faqs, kv, steps, notes, note, cards, cta, back, quickfind)
 from content_faq import FAQ_ALL
 
 UPDATED = "2026-12-22"
@@ -14,6 +14,24 @@ F_HOME = qs(0, 3, 5, 6, 8)
 F_SERVICES = qs(3, 4, 5, 15)
 F_VISIT = qs(1, 2, 3, 4, 5)
 F_INSURANCE = qs(11, 6, 9, 8)
+
+# 증상별 빠른 찾기 칩 (처음으로 가기·모델별 수리 항목에서 공용)
+QUICK_FIND = [
+    ("액정 깨짐", "iphone-screen.html"),
+    ("배터리 광탈", "iphone-battery.html"),
+    ("뒷유리 파손", "iphone-back-glass.html"),
+    ("충전 불량", "iphone-charging.html"),
+    ("침수", "water-damage.html"),
+    ("전원 안 켜짐", "mainboard-power-short.html"),
+    ("데이터 복구", "data-recovery.html"),
+    ("배터리 부풀음", "iphone-swollen-battery.html"),
+    ("화면 멈춤", "iphone-frozen-screen.html"),
+    ("고스트 터치", "iphone-ghost-touch.html"),
+    ("아이패드 액정", "ipad-screen-repair.html"),
+    ("맥북 배터리", "macbook.html"),
+    ("고프로", "gopro.html"),
+    ("닌텐도 스위치", "nintendo-switch.html"),
+]
 
 INDEX = {
     "slug": "",
@@ -32,15 +50,18 @@ INDEX = {
         "facts": ["2013년 개업 · 같은 자리 13년", "단순 교체 15분~2시간", "보증 1달(30일)", "전국 택배 접수"],
     },
     "body": f"""
-<div class="strip">
-  <div><b>13년</b><span>2013년부터 신부동 같은 자리</span></div>
-  <div><b>15분~2시간</b><span>액정·배터리 등 단순 교체</span></div>
-  <div><b>1달</b><span>수리 부품·작업 보증</span></div>
+<div class="strip" aria-label="아이테크 천안아이폰수리센터 신뢰 지표">
+  <div><b>2013년~</b><span>신부동 같은 자리 개업</span></div>
+  <div><b>13년차</b><span>대표 1인 직접 수리</span></div>
+  <div><b>15분~2시간</b><span>액정·배터리 단순 교체</span></div>
+  <div><b>무료 점검</b><span>수리 불가 시 비용 없음</span></div>
+  <div><b>30일 보증</b><span>부품·작업 1달 기준</span></div>
   <div><b>전국 택배</b><span>방문이 어렵다면 택배로</span></div>
 </div>
 
-<h2 id="services">수리 항목</h2>
+<h2 id="services">모델별 수리 항목</h2>
 <p>증상만으로는 어느 항목인지 헷갈릴 수 있습니다. 아래 카드에서 가까운 증상을 골라 보시면, 그 페이지에서 무엇을 먼저 확인하는지 차근차근 설명드립니다.</p>
+{quickfind(QUICK_FIND)}
 {cards([
     {"title": "아이폰 액정 교체", "text": "유리만 깨진 건지 패널까지 간 건지부터 확인합니다. 화면 줄·번짐·터치 불량도 같은 항목입니다.", "href": "iphone-screen.html"},
     {"title": "아이폰 배터리 교체", "text": "성능 저하, 갑자기 꺼짐, 충전이 느려질 때. 배터리 성능 상태 보는 법도 같이 안내합니다.", "href": "iphone-battery.html"},
@@ -107,7 +128,7 @@ INDEX = {
   <a class="btn ghost" href="{PH}visit.html">오시는 길 자세히</a>
 </div>
 
-<h2 id="areas">지역별 안내</h2>
+<h2 id="areas">서비스 지역 안내</h2>
 <p>매장은 천안 신부동 캐럿21 상가 8층에 있습니다. 천안터미널 바로 앞이라 시외버스나 시내버스로 오시기 편하고, 지하주차장을 무료로 이용하실수 있습니다. 길이 헷갈릴수 있으면 전화로 먼저 물어보셔도 됩니다. 지도 앱에서 위치는 확인할수 있습니다. 다른 동네에서 오시는 길은 아래 표와 오시는 길 페이지를 참고해 주세요.</p>
 {cards([
     {"title": "천안 신부동·터미널", "text": "천안종합터미널에서 도보 3~5분. 1층 상무초밥·유디치과·KBS 아트비전 건물 809호입니다.", "href": "visit.html"},
@@ -125,7 +146,7 @@ INDEX = {
 <p class="backlink"><a href="{PH}author-itech.html">대표 소개 보기</a> · <a href="{PH}repair-warranty-as.html">보증·AS 기준</a> · <a href="{PH}official-vs-private.html">공식 서비스센터와 비교</a> · <a href="{PH}channels.html">공식 채널 모아보기</a></p>
 """,
     "faq": F_HOME,
-    "llms_line": "아이테크 천안아이폰수리센터 안내 홈. 매장 기본 정보, 수리 항목, 진행 순서, 오시는 길, 지역 안내.",
+    "llms_line": "아이테크 천안아이폰수리센터 안내 처음 화면. 매장 기본 정보, 모델별 수리 항목, 진행 순서, 오시는 길, 서비스 지역 안내.",
     "llms_bullets": [
         "아이테크 천안아이폰수리센터 공식 안내 사이트의 홈입니다. 실제 수리 사례·비용 범위는 본진 itech-repair.co.kr에 있습니다.",
         "2013년 8월 20일 개업, 천안 신부동 캐럿21 809호, 대표 이동민 1인 수리.",
@@ -141,13 +162,15 @@ SERVICES = {
     "priority": "0.9",
     "changefreq": "weekly",
     "updated": UPDATED,
-    "crumbs": [("홈", ""), ("수리 항목", None)],
-    "title": "수리 항목 · 아이폰·아이패드·맥북·고프로·닌텐도 스위치 — 아이테크 천안아이폰수리센터",
-    "desc": "아이테크 천안아이폰수리센터 수리 항목 안내. 아이폰 액정·배터리·후판·충전, 침수·메인보드·전원 불량·데이터 복구, 아이패드·맥북·고프로·닌텐도 스위치를 증상별로 정리했습니다. 전국 택배 접수.",
-    "h1": "수리 항목",
+    "crumbs": [("처음으로 가기", ""), ("모델별 수리 항목", None)],
+    "title": "모델별 수리 항목 · 아이폰·아이패드·맥북·고프로·닌텐도 스위치 — 아이테크 천안아이폰수리센터",
+    "desc": "아이테크 천안아이폰수리센터 모델별 수리 항목 안내. 아이폰·아이패드·맥북·고프로·닌텐도 스위치의 액정·배터리·후판·충전, 침수·메인보드·전원 불량·데이터 복구를 증상별로 정리했습니다. 전국 택배 접수.",
+    "h1": "모델별 수리 항목",
     "lead": "아이테크 천안아이폰수리센터입니다. 같은 증상도 기종과 손상 범위에 따라 작업이 달라집니다. 아래 표에서 증상을 먼저 찾아보시고, 해당 항목 페이지에서 무엇을 확인하는지 보시면 됩니다. 어느 항목인지 헷갈리면 기종과 증상만 알려주셔도 됩니다.",
     "body": f"""
 {img("gopro-batch.jpg", "아이테크 천안아이폰수리센터 작업대에 올려진 고프로 액션캠 여러 대 — 고프로 수리 접수분", priority=True, caption="고프로 액션캠 수리 접수분. 액정·침수·전원·SD 카드·와이파이 제거까지 봅니다.")}
+
+{quickfind(QUICK_FIND)}
 
 <h2>증상으로 찾기</h2>
 {tbl(["증상", "먼저 확인할 것", "안내 페이지"], [
@@ -168,7 +191,7 @@ SERVICES = {
     ["닌텐도 스위치가 충전되지 않는다", "충전 단자, 게임 카드 슬롯, 조이콘", '<a href="' + PH + 'nintendo-switch.html">닌텐도 스위치 수리</a>'],
 ])}
 
-<h2>수리 항목 한눈에</h2>
+<h2>모델별 수리 항목 한눈에</h2>
 {cards([
     {"title": "아이폰 액정 교체", "text": "유리·패널·보드 중 어디가 문제인지부터 나눠 봅니다.", "href": "iphone-screen.html"},
     {"title": "아이폰 배터리 교체", "text": "성능 저하·부풀음·갑자기 꺼짐. 배터리 성능 상태 확인법 포함.", "href": "iphone-battery.html"},
@@ -204,7 +227,7 @@ SERVICES = {
 <p>이 안내 사이트에는 금액을 적지 않았습니다. 수리비는 기종, 출시 연도, 손상 부위, 부품 수급에 따라 차이가 크기 때문에 점검을 마친 뒤에 예상 비용을 먼저 말씀드리지요. 대략적인 범위는 <a href="{WP['price']}" target="_blank" rel="noopener">공식 홈페이지의 기종별 수리 비용 안내</a>에서 보실 수 있습니다. 부품 수급에 따라 시간이 더 걸릴 수 있어요. 점검은 무료이고, 수리가 불가능한 기기는 기본 작업비나 점검료를 받지 않습니다.</p>
 {kv([("무료 점검", "수리 불가 시 비용 없음"), ("15분~2시간", "단순 교체 기준"), ("보증 1달", "부품·작업 기준 30일"), ("결제 3종", "카드·계좌입금·현금 동일")])}
 
-<h2>지역별 안내</h2>
+<h2>서비스 지역 안내</h2>
 {tbl(["지역", "안내"], [
     ["천안 신부동·터미널", "매장 소재지. 천안종합터미널 도보 3~5분, 지하주차장 무료"],
     ["천안역 방면", "대중교통 경로는 네이버 지도·카카오맵에서 매장 검색"],
@@ -216,7 +239,7 @@ SERVICES = {
 {faqs(F_SERVICES)}
 
 {cta("어떤 수리가 필요한지 헷갈리신다면")}
-{back("index.html", "홈으로 돌아가기")}
+{back("index.html", "처음으로 가기")}
 """,
     "faq": F_SERVICES,
     "items": [
@@ -228,7 +251,7 @@ SERVICES = {
         ("맥북 기종별 수리", "macbook-repair.html"), ("고프로 수리", "gopro.html"),
         ("닌텐도 스위치 수리", "nintendo-switch.html"),
     ],
-    "llms_line": "수리 항목 허브. 증상으로 찾기 표와 기기별 안내 페이지 목록, 취급 기기·작업 범위, 비용 안내 원칙.",
+    "llms_line": "모델별 수리 항목 허브. 증상으로 찾기 표와 기기별 안내 페이지 목록, 취급 기기·작업 범위, 비용 안내 원칙.",
     "llms_bullets": [
         "증상으로 찾기 표(화면 파손, 줄·번짐, 배터리, 부풀음, 후판, 충전, 침수, 전원, 무한사과, 멈춤, 고스트 터치, 아이패드, 맥북, 고프로, 닌텐도).",
         "취급 기기: 아이폰·아이패드·맥북·고프로·닌텐도 스위치·서피스·블랙베리·디지털 카메라·각종 전자 제품 납땜.",
@@ -243,7 +266,7 @@ VISIT = {
     "priority": "0.9",
     "changefreq": "monthly",
     "updated": UPDATED,
-    "crumbs": [("홈", ""), ("오시는 길", None)],
+    "crumbs": [("처음으로 가기", ""), ("오시는 길", None)],
     "title": "오시는 길·주차·영업시간 · 천안 신부동 캐럿21 809호 — 아이테크 천안아이폰수리센터",
     "desc": "충남 천안시 동남구 만남로 6 캐럿21 809호 아이테크 천안아이폰수리센터. 천안터미널 도보 3~5분, 지하주차장 무료. 평일 10:00~20:00, 토요일 10:00~17:00, 일요일 휴무. 방문 접수와 전국 택배 접수 방법을 안내합니다.",
     "h1": "오시는 길 · 주차 · 영업시간",
@@ -337,7 +360,7 @@ VISIT = {
 {faqs(F_VISIT, intro="택배와 방문에 대해 자주 받는 질문입니다.")}
 
 {cta("방문이 어려우시면 택배로 보내 주세요")}
-{back("index.html", "홈으로 돌아가기")}
+{back("index.html", "처음으로 가기")}
 """,
     "faq": F_VISIT,
     "llms_line": "오시는 길·주차·영업시간·전국 택배 접수 방법. 주소, 전화, 지도 링크.",
@@ -356,7 +379,7 @@ FAQ = {
     "priority": "0.8",
     "changefreq": "monthly",
     "updated": UPDATED,
-    "crumbs": [("홈", ""), ("자주 묻는 질문", None)],
+    "crumbs": [("처음으로 가기", ""), ("자주 묻는 질문", None)],
     "title": "자주 묻는 질문 · 영업시간·택배·보증·수리비 — 아이테크 천안아이폰수리센터",
     "desc": "아이테크 천안아이폰수리센터 자주 묻는 질문 22개. 영업시간, 주차, 전국 택배 접수, 수리 시간, 보증 1달, 결제수단, 데이터 보존, 보험 서류, 공식 서비스센터와의 차이까지 정리했습니다.",
     "h1": "자주 묻는 질문",
@@ -367,7 +390,7 @@ FAQ = {
 <h2>더 궁금한 점은 전화로</h2>
 <p>상황이 조금 다른 경우도 많습니다. 위 질문에 딱 맞지 않으면 기종과 증상만 알려주시고 물어보세요. 점검 없이 외워서 답하기 어려운 부분은 솔직하게 '봐야 안다'고 말씀드립니다.</p>
 {cta("답이 안 나오는 부분은 직접 여쭤보세요")}
-{back("index.html", "홈으로 돌아가기")}
+{back("index.html", "처음으로 가기")}
 """,
     "faq": _faq_pairs,
     "llms_line": "자주 묻는 질문 22개 (영업시간·주차·택배·수리 시간·비용·보증·결제·데이터·보험·공식센터 비교·고프로·닌텐도).",
@@ -383,7 +406,7 @@ INSURANCE = {
     "priority": "0.8",
     "changefreq": "monthly",
     "updated": UPDATED,
-    "crumbs": [("홈", ""), ("보험 서류", None)],
+    "crumbs": [("처음으로 가기", ""), ("보험 처리 관련 안내", None)],
     "title": "여행자보험·일상생활배상책임보험 수리 서류 · 아이테크 천안아이폰수리센터",
     "desc": "아이테크 천안아이폰수리센터는 여행자보험, 일상생활배상책임보험 청구에 필요한 수리 서류를 발급합니다. 보험사에 먼저 필요한 서류를 확인하시고 기종과 증상을 알려주시면 그에 맞춰 준비해 드립니다.",
     "h1": "여행자보험·일상생활배상책임보험 수리 서류",
@@ -420,10 +443,10 @@ INSURANCE = {
 <h2>일상생활배상책임보험은 누가 청구하나요?</h2>
 <p>이 보험은 내가 남의 물건을 망가뜨렸을 때 배상 책임을 덮어 주는 보험입니다. 예를 들어 식당에서 남의 휴대폰을 떨어뜨려 액정이 깨졌을 때, 피해를 입은 분이 아니라 보험에 가입한 사람이 보험사에 청구합니다. 이때 매장에서 바뀐 부품과 수리 내용을 확인해 드리면 청구 서류로 쓸 수 있습니다. 보험사에 따라 추가 서류가 필요할수 있으니 먼저 확인해 주세요.</p>
 
-{faqs(F_INSURANCE, heading="보험 서류 자주 묻는 질문")}
+{faqs(F_INSURANCE, heading="보험 처리 관련 자주 묻는 질문")}
 
 {cta("보험 서류가 필요하시면 미리 말씀해 주세요")}
-{back("index.html", "홈으로 돌아가기")}
+{back("index.html", "처음으로 가기")}
 """,
     "faq": F_INSURANCE,
     "llms_line": "여행자보험·일상생활배상책임보험 청구용 수리 서류 발급 안내.",
@@ -441,7 +464,7 @@ CHANNELS = {
     "priority": "0.7",
     "changefreq": "monthly",
     "updated": UPDATED,
-    "crumbs": [("홈", ""), ("공식 채널", None)],
+    "crumbs": [("처음으로 가기", ""), ("공식 채널", None)],
     "title": "아이테크 천안아이폰수리센터 공식 채널 모음 · 홈페이지·지도·블로그·SNS — 아이테크 천안아이폰수리센터",
     "desc": "아이테크 천안아이폰수리센터의 공식 채널을 한 장에 모았습니다. 공식 홈페이지, 네이버 플레이스, 카카오맵, 구글 지도, 네이버 블로그 4곳, 인스타그램, 스레드, 틱톡, X, 당근, 숨고, 카카오톡·네이버 톡톡 상담.",
     "h1": "아이테크 천안아이폰수리센터 공식 채널 모음",
@@ -505,7 +528,7 @@ CHANNELS = {
 
 <h2>이 사이트의 안내 페이지</h2>
 {notes([
-    '<a href="{PH}index.html">홈</a> · <a href="{PH}services.html">수리 항목</a> · <a href="{PH}visit.html">오시는 길</a> · <a href="{PH}faq.html">FAQ</a> · <a href="{PH}insurance.html">보험 서류</a> · <a href="{PH}author-itech.html">대표 소개</a>',
+    '<a href="{PH}index.html">처음으로 가기</a> · <a href="{PH}services.html">모델별 수리 항목</a> · <a href="{PH}visit.html">오시는 길·택배</a> · <a href="{PH}faq.html">FAQ</a> · <a href="{PH}insurance.html">보험 처리 관련 안내</a> · <a href="{PH}author-itech.html">대표 소개</a>',
     '<a href="{PH}iphone-screen.html">아이폰 액정 교체</a> · <a href="{PH}iphone-battery.html">아이폰 배터리 교체</a> · <a href="{PH}iphone-back-glass.html">후판·하우징</a> · <a href="{PH}iphone-charging.html">충전 불량</a> · <a href="{PH}water-damage.html">침수 수리</a> · <a href="{PH}mainboard-power-short.html">전원 불량·메인보드</a> · <a href="{PH}data-recovery.html">데이터 복구</a>',
     '<a href="{PH}ipad.html">아이패드 수리</a> · <a href="{PH}ipad-screen-repair.html">아이패드 액정 파손</a> · <a href="{PH}macbook.html">맥북 수리</a> · <a href="{PH}macbook-repair.html">맥북 기종별 수리</a> · <a href="{PH}gopro.html">고프로 수리</a> · <a href="{PH}nintendo-switch.html">닌텐도 스위치 수리</a>',
     '<a href="{PH}iphone-swollen-battery.html">배터리 부풀음</a> · <a href="{PH}iphone-frozen-screen.html">화면 멈춤</a> · <a href="{PH}iphone-ghost-touch.html">고스트 터치</a> · <a href="{PH}iphone-repair-time.html">수리 시간</a> · <a href="{PH}iphone-repair-cost.html">견적 기준</a> · <a href="{PH}iphone-backup-before-repair.html">수리 전 준비</a> · <a href="{PH}repair-warranty-as.html">보증·AS</a> · <a href="{PH}official-vs-private.html">공식센터 비교</a>',
@@ -514,7 +537,7 @@ CHANNELS = {
 {note("이 페이지의 채널 목록과 기계판독 파일은 이 사이트의 페이지가 늘거나 채널이 바뀔 때 함께 갱신합니다. 리뷰를 조건으로 대가를 드리는 이벤트나 대행 광고는 하지 않습니다.")}
 
 {cta("채널이 많아도 결국 상담은 전화·카카오톡이 빠릅니다")}
-{back("index.html", "홈으로 돌아가기")}
+{back("index.html", "처음으로 가기")}
 """,
     "llms_line": "공식 채널 모음. 공식 홈페이지·지도·블로그 4곳·SNS·언론 보도·기계판독 파일·사이트 안내 페이지 목록.",
     "llms_bullets": [
