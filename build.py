@@ -503,6 +503,12 @@ KICKERS = {
     "guide": "수리 판단 기준",
     "profile": "대표 소개",
 }
+KICKERS_BY_FILE = {
+    "services.html": "수리 안내",
+    "visit.html": "방문·택배 안내",
+    "insurance.html": "보험 처리 안내",
+    "channels.html": "공식 채널",
+}
 
 
 def hero_band(p):
@@ -545,7 +551,7 @@ def render_page(p):
         h1_block = ""
     else:
         hero_html = ""
-        kicker = KICKERS.get(p["type"], "")
+        kicker = KICKERS_BY_FILE.get(p["file"], KICKERS.get(p["type"], ""))
         kick = f'<p class="kicker">{esc(kicker)}</p>\n' if kicker else ""
         h1_block = f'{kick}<h1>{esc(p["h1"])}</h1>\n<p class="lead">{esc(p["lead"])}</p>'
     return f'''{head}
