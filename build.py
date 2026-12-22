@@ -27,6 +27,7 @@ SITE = "https://bemylove0609-commits.github.io"
 BIZ_URL = "https://itech-repair.co.kr/"
 BIZ_ID = BIZ_URL + "#localbusiness"
 ORG_ID = BIZ_URL + "#schema-publishing-organization"
+AUTHOR_URL = BIZ_URL + "author/dongmin/"  # 본진 저자 페이지(HTTP 200 확인, 2026-12-22)
 ROOT = "/"
 UPDATED = "2026-12-22"
 TZ = timezone(timedelta(hours=9))
@@ -267,6 +268,7 @@ def person_node(full=False):
         "@id": SITE + "/#person",
         "name": "이동민",
         "url": SITE + "/author-itech.html",
+        "sameAs": _dedupe([AUTHOR_URL]),
     }
     if full:
         node.update({
@@ -482,7 +484,7 @@ def website_node():
         "url": SITE + "/",
         "name": "아이테크 천안아이폰수리센터 안내",
         "inLanguage": "ko-KR",
-        "publisher": {"@id": BIZ_ID},
+        "publisher": {"@id": ORG_ID},
     }
 
 
@@ -1077,7 +1079,8 @@ def identity_json():
             "name": "이동민",
             "alternateName": "Dongmin Lee",
             "jobTitle": "대표·수리 엔지니어",
-            "url": SITE + "/author-itech.html"
+            "url": SITE + "/author-itech.html",
+            "sameAs": _dedupe([AUTHOR_URL])
         },
         "employee": {"@id": SITE + "/#person"},
         "foundingDate": "2013-08-20",

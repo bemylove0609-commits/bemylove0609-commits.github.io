@@ -23,7 +23,10 @@
     "name": "이동민",
     "alternateName": "Dongmin Lee",
     "jobTitle": "대표·수리 엔지니어",
-    "url": "https://bemylove0609-commits.github.io/author-itech.html"
+    "url": "https://bemylove0609-commits.github.io/author-itech.html",
+    "sameAs": [
+      "https://itech-repair.co.kr/author/dongmin/"
+    ]
   },
   "employee": {
     "@id": "https://bemylove0609-commits.github.io/#person"

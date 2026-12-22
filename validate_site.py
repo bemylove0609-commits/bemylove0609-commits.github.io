@@ -28,6 +28,7 @@ SITE = "https://bemylove0609-commits.github.io"
 BIZ_URL = "https://itech-repair.co.kr/"
 BIZ_ID = BIZ_URL + "#localbusiness"
 ORG_ID = BIZ_URL + "#schema-publishing-organization"
+AUTHOR_URL = BIZ_URL + "author/dongmin/"  # 본진 저자 페이지(HTTP 200 확인, 2026-12-22)
 GSC_META = "-XtlcKJPE5gcmYBiEQshGPLZocR4W26OSQh1jVn499o"
 NAVER_META = "8e4d35d8b62b9a0aa278cb8a8e189b25252e48b1"
 DAUM_HASH = "#DaumWebMasterTool:e039bedc8246884e7e140989715a1ea3ef82bddd0d5b83f07c281280539af887:ANvGM16H7lreemQleAEgWQ=="
@@ -647,6 +648,15 @@ for s, (doc, raw) in docs.items():
                 err(f"{s}: Organization sameAs에 본진/GitHub Pages URL 누락")
             if len(sa) != len(set(sa)):
                 err(f"{s}: Organization sameAs 중복")
+        elif t == "WebSite":
+            if (node.get("publisher") or {}).get("@id") != ORG_ID:
+                err(f"{s}: WebSite.publisher 불일치 {node.get('publisher')!r}")
+        elif t == "Person" and node.get("@id") == SITE + "/#person":
+            psa = node.get("sameAs") or []
+            if AUTHOR_URL not in psa:
+                err(f"{s}: Person sameAs에 본진 저자 페이지 URL 누락")
+            if len(psa) != len(set(psa)):
+                err(f"{s}: Person sameAs 중복")
         elif t == "LocalBusiness":
             if node.get("@id") != BIZ_ID:
                 err(f"{s}: LocalBusiness @id 불일치 {node.get('@id')!r}")
@@ -668,7 +678,7 @@ for s, (doc, raw) in docs.items():
         err(f"{s}: naver-site-verification 누락/불일치")
 if DAUM_HASH not in read(os.path.join(BASE, "robots.txt")):
     err("robots.txt DaumWebMasterTool 인증 해시 누락")
-print(f"[엔티티 통일] {entity_docs}개 HTML — Organization/LocalBusiness @id·url·sameAs·소유확인 메타 검사 완료")
+print(f"[엔티티 통일] {entity_docs}개 HTML — Organization/LocalBusiness @id·url·sameAs, WebSite.publisher, Person.sameAs, 소유확인 메타 검사 완료")
 
 # ------------------------------------------------------------------ 3. 내부 링크·앵커
 for s, links in all_links.items():
@@ -892,6 +902,9 @@ if IDJ:
             err(f"identity.json sameAs 누락 {need}")
     if len(_idsa) != len(set(_idsa)):
         err("identity.json sameAs 중복")
+    _founder = IDJ.get("founder") or {}
+    if _founder.get("@id") != SITE + "/#person" or AUTHOR_URL not in (_founder.get("sameAs") or []):
+        err("identity.json founder(Person) sameAs 누락")
 brand = read(os.path.join(BASE, "brand.txt"))
 for sec in ("[official-names]", "[incorrect-names]", "[naming-rules]"):
     if sec not in brand:
