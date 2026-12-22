@@ -25,6 +25,12 @@ from PIL import Image
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://bemylove0609-commits.github.io"
+BIZ_URL = "https://itech-repair.co.kr/"
+BIZ_ID = BIZ_URL + "#localbusiness"
+ORG_ID = BIZ_URL + "#schema-publishing-organization"
+GSC_META = "-XtlcKJPE5gcmYBiEQshGPLZocR4W26OSQh1jVn499o"
+NAVER_META = "8e4d35d8b62b9a0aa278cb8a8e189b25252e48b1"
+DAUM_HASH = "#DaumWebMasterTool:e039bedc8246884e7e140989715a1ea3ef82bddd0d5b83f07c281280539af887:ANvGM16H7lreemQleAEgWQ=="
 ROOT = "/"
 WXR = "/workspace/work/wp-backup-2026-12-19/wxr/WordPress.2026-12-19-3.xml"
 
@@ -304,7 +310,7 @@ for s in SLUGS:
                 elif meta["type"] == "hub" and "ItemList" in types:
                     exp_me = meta["url"] + "#itemlist"
                 else:
-                    exp_me = SITE + "/#itech"
+                    exp_me = BIZ_ID
                 if (wp.get("mainEntity") or {}).get("@id") != exp_me:
                     err(f"{s}: WebPage mainEntity 불일치 {(wp.get('mainEntity') or {}).get('@id')!r} != {exp_me!r}")
                 # Organization 심화
@@ -314,7 +320,7 @@ for s in SLUGS:
                         err(f"{s}: Organization {ok} 비어 있음")
                 # LocalBusiness 심화 — 전체본(홈·허브·대표 소개)에서 검사, 축약본은 핵심 연결만
                 lb = types["LocalBusiness"][0]
-                if (lb.get("parentOrganization") or {}).get("@id") != SITE + "/#org":
+                if (lb.get("parentOrganization") or {}).get("@id") != ORG_ID:
                     err(f"{s}: parentOrganization 미연결")
                 if meta["type"] in ("home", "hub", "profile"):
                     for lk in ("legalName", "geo", "hasMap", "openingHoursSpecification", "foundingDate", "priceRange", "currenciesAccepted", "paymentAccepted", "areaServed", "sameAs", "founder"):
@@ -510,8 +516,8 @@ for s in SLUGS:
             def check_refs(obj):
                 if isinstance(obj, dict):
                     for k, v in obj.items():
-                        if k == "@id" and isinstance(v, str) and v.startswith(SITE) and "#" in v:
-                            if v not in ids and v not in (SITE + "/#org", SITE + "/#itech", SITE + "/#website", SITE + "/#person"):
+                        if k == "@id" and isinstance(v, str) and "#" in v and (v.startswith(SITE) or v.startswith(BIZ_URL)):
+                            if v not in ids and v not in (ORG_ID, BIZ_ID, SITE + "/#website", SITE + "/#person"):
                                 # 다른 페이지 앵커 참조는 허용하지 않는다
                                 err(f"{s}: @id 참조 대상 없음 {v}")
                         else:
@@ -612,6 +618,57 @@ for s in SLUGS:
     # 링크 수집
     links = doc.xpath("//a/@href")
     all_links[s] = links
+
+# ------------------------------------------------------------------ 2b. 엔티티(@id·url) 본진 워드프레스 통일 검사
+OLD_ENTITY_IDS = (SITE + "/#itech", SITE + "/#org")
+EXPECTED_SAMEAS = [c["url"] for c in STORE["channels"]] + [SITE + "/"]
+entity_docs = 0
+for s, (doc, raw) in docs.items():
+    scripts = doc.xpath("//script[@type='application/ld+json']/text()")
+    if not scripts:
+        continue
+    try:
+        data = json.loads(scripts[0])
+    except Exception:
+        continue
+    entity_docs += 1
+    for old in OLD_ENTITY_IDS:
+        if old in scripts[0]:
+            err(f"{s}: 구 엔티티 @id 잔존 {old}")
+    for node in data.get("@graph", []):
+        t = node.get("@type")
+        if t == "Organization":
+            if node.get("@id") != ORG_ID:
+                err(f"{s}: Organization @id 불일치 {node.get('@id')!r}")
+            if node.get("url") != BIZ_URL:
+                err(f"{s}: Organization url 불일치 {node.get('url')!r}")
+            sa = node.get("sameAs") or []
+            if BIZ_URL not in sa or SITE + "/" not in sa:
+                err(f"{s}: Organization sameAs에 본진/GitHub Pages URL 누락")
+            if len(sa) != len(set(sa)):
+                err(f"{s}: Organization sameAs 중복")
+        elif t == "LocalBusiness":
+            if node.get("@id") != BIZ_ID:
+                err(f"{s}: LocalBusiness @id 불일치 {node.get('@id')!r}")
+            if node.get("url") != BIZ_URL:
+                err(f"{s}: LocalBusiness url 불일치 {node.get('url')!r}")
+            if node.get("name") != STORE["name"]:
+                err(f"{s}: LocalBusiness name 불일치 {node.get('name')!r}")
+            sa = node.get("sameAs")
+            if sa is not None:
+                for need in EXPECTED_SAMEAS + [BIZ_URL]:
+                    if need not in sa:
+                        err(f"{s}: LocalBusiness sameAs 누락 {need}")
+                if len(sa) != len(set(sa)):
+                    err(f"{s}: LocalBusiness sameAs 중복")
+    # 소유확인 메타태그 보존 (전 페이지 + 404)
+    if doc.xpath("string(//meta[@name='google-site-verification']/@content)") != GSC_META:
+        err(f"{s}: google-site-verification 누락/불일치")
+    if doc.xpath("string(//meta[@name='naver-site-verification']/@content)") != NAVER_META:
+        err(f"{s}: naver-site-verification 누락/불일치")
+if DAUM_HASH not in read(os.path.join(BASE, "robots.txt")):
+    err("robots.txt DaumWebMasterTool 인증 해시 누락")
+print(f"[엔티티 통일] {entity_docs}개 HTML — Organization/LocalBusiness @id·url·sameAs·소유확인 메타 검사 완료")
 
 # ------------------------------------------------------------------ 3. 내부 링크·앵커
 for s, links in all_links.items():
@@ -825,6 +882,16 @@ if IDJ:
         err("identity.json geo 불일치")
     if len(IDJ.get("sameAs", [])) < 10:
         err("identity.json sameAs 부족")
+    if IDJ.get("@id") != BIZ_ID:
+        err(f"identity.json @id 불일치 {IDJ.get('@id')!r}")
+    if IDJ.get("url") != BIZ_URL:
+        err(f"identity.json url 불일치 {IDJ.get('url')!r}")
+    _idsa = IDJ.get("sameAs", [])
+    for need in EXPECTED_SAMEAS + [BIZ_URL]:
+        if need not in _idsa:
+            err(f"identity.json sameAs 누락 {need}")
+    if len(_idsa) != len(set(_idsa)):
+        err("identity.json sameAs 중복")
 brand = read(os.path.join(BASE, "brand.txt"))
 for sec in ("[official-names]", "[incorrect-names]", "[naming-rules]"):
     if sec not in brand:

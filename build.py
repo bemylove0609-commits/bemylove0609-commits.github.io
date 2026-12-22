@@ -23,6 +23,10 @@ from content_guides import GUIDE_PAGES
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://bemylove0609-commits.github.io"
+# 엔티티 식별자 — 본진 워드프레스(itech-repair.co.kr) 라이브 JSON-LD와 통일
+BIZ_URL = "https://itech-repair.co.kr/"
+BIZ_ID = BIZ_URL + "#localbusiness"
+ORG_ID = BIZ_URL + "#schema-publishing-organization"
 ROOT = "/"
 UPDATED = "2026-12-22"
 TZ = timezone(timedelta(hours=9))
@@ -49,7 +53,19 @@ TEL_INTL = STORE["telephoneIntl"]
 ADDR_FULL = STORE["address"]["full"]
 LAT = STORE["geo"]["latitude"]
 LNG = STORE["geo"]["longitude"]
-SAMEAS = [c["url"] for c in STORE["channels"]]
+
+
+def _dedupe(seq):
+    seen, out = set(), []
+    for x in seq:
+        if x not in seen:
+            seen.add(x)
+            out.append(x)
+    return out
+
+
+# 기존 공식 채널 18개 + 이 GitHub Pages 서브사이트(양방향 sameAs 유지, 중복 제거)
+SAMEAS = _dedupe([c["url"] for c in STORE["channels"]] + [SITE + "/"])
 
 UTM_HOSTS = (
     "itech-repair.co.kr", "blog.naver.com", "m.place.naver.com", "place.map.kakao.com",
@@ -257,7 +273,7 @@ def person_node(full=False):
             "alternateName": "Dongmin Lee",
             "jobTitle": "대표·수리 엔지니어",
             "description": "아이테크 천안아이폰수리센터 대표·수리 엔지니어. 2013년 8월 20일 개업해 천안 신부동 캐럿21 809호에서 1인 직접 수리합니다. 구 아이픽스코리아 천안직영점 출신.",
-            "worksFor": {"@id": SITE + "/#itech"},
+            "worksFor": {"@id": BIZ_ID},
             "knowsAbout": STORE["services"],
         })
     return node
@@ -266,13 +282,13 @@ def person_node(full=False):
 def org_node():
     return {
         "@type": "Organization",
-        "@id": SITE + "/#org",
+        "@id": ORG_ID,
         "name": STORE["name"],
         "legalName": STORE.get("legalName", STORE["name"]),
         "alternateName": ["i-Tech repair center", "i-Tech Cheonan iPhone Repair Center"],
         "brand": {"@type": "Brand", "name": "i-Tech repair center", "alternateName": STORE["name"]},
         "description": "아이테크 천안아이폰수리센터. 2013년부터 충남 천안시 동남구 신부동에서 아이폰·아이패드·맥북·고프로·닌텐도 스위치를 수리하는 1인 사설 수리점.",
-        "url": SITE + "/",
+        "url": BIZ_URL,
         "logo": SITE + "/images/itech-logo.png",
         "image": SITE + "/images/" + OG_IMAGE,
         "foundingDate": STORE["foundingDate"],
@@ -335,7 +351,7 @@ def offer_catalog():
                 "serviceType": s["type"],
                 "description": s["desc"],
                 "url": canon_for(pp),
-                "provider": {"@id": SITE + "/#itech"},
+                "provider": {"@id": BIZ_ID},
             },
         })
     return {"@type": "OfferCatalog", "name": "모델별 수리 항목", "itemListElement": items}
@@ -365,7 +381,7 @@ def price_catalog_node(p):
                     "@type": "Service",
                     "name": name,
                     "serviceType": cat,
-                    "provider": {"@id": SITE + "/#itech"},
+                    "provider": {"@id": BIZ_ID},
                 },
                 "url": canon,
             })
@@ -384,11 +400,11 @@ def price_catalog_node(p):
 def localbusiness_node(full):
     node = {
         "@type": "LocalBusiness",
-        "@id": SITE + "/#itech",
+        "@id": BIZ_ID,
         "name": STORE["name"],
         "legalName": STORE.get("legalName", STORE["name"]),
         "alternateName": STORE["alternateName"],
-        "url": SITE + "/",
+        "url": BIZ_URL,
         "telephone": TEL_INTL,
         "address": {
             "@type": "PostalAddress",
@@ -398,7 +414,7 @@ def localbusiness_node(full):
             "postalCode": STORE["address"]["postalCode"],
             "addressCountry": "KR",
         },
-        "parentOrganization": {"@id": SITE + "/#org"},
+        "parentOrganization": {"@id": ORG_ID},
     }
     if not full:
         return node
@@ -466,7 +482,7 @@ def website_node():
         "url": SITE + "/",
         "name": "아이테크 천안아이폰수리센터 안내",
         "inLanguage": "ko-KR",
-        "publisher": {"@id": SITE + "/#itech"},
+        "publisher": {"@id": BIZ_ID},
     }
 
 
@@ -497,7 +513,7 @@ def build_graph(p):
         "author": {"@id": SITE + "/#person"},
         "datePublished": PAGE_PUBLISHED,
         "dateModified": p["updated"],
-        "about": {"@id": SITE + "/#itech"},
+        "about": {"@id": BIZ_ID},
         "primaryImageOfPage": image_object(prim_fn, prim_alt),
         "speakable": {"@type": "SpeakableSpecification", "cssSelector": speak},
     }
@@ -514,7 +530,7 @@ def build_graph(p):
     elif p.get("items"):
         webpage["mainEntity"] = {"@id": canon + "#itemlist"}
     else:
-        webpage["mainEntity"] = {"@id": SITE + "/#itech"}
+        webpage["mainEntity"] = {"@id": BIZ_ID}
     crumbs = p.get("crumbs")
     if crumbs:
         webpage["breadcrumb"] = {"@id": canon + "#breadcrumb"}
@@ -549,8 +565,8 @@ def build_graph(p):
             "serviceType": s["type"],
             "category": "수리 서비스 (RepairService)",
             "description": s["desc"],
-            "provider": {"@id": SITE + "/#itech"},
-            "brand": {"@id": SITE + "/#org"},
+            "provider": {"@id": BIZ_ID},
+            "brand": {"@id": ORG_ID},
             "areaServed": as_nodes,
             "availableChannel": {
                 "@type": "ServiceChannel",
@@ -593,9 +609,9 @@ def build_graph(p):
             "datePublished": PAGE_PUBLISHED,
             "dateModified": p["updated"],
             "author": {"@id": SITE + "/#person"},
-            "publisher": {"@id": SITE + "/#org"},
+            "publisher": {"@id": ORG_ID},
             "mainEntityOfPage": {"@id": canon + "#webpage"},
-            "about": {"@id": SITE + "/#itech"},
+            "about": {"@id": BIZ_ID},
             "isBasedOn": a["source_url"],
             "image": [image_object(fn, alt) for fn, alt in a["images"]],
             "keywords": a.get("keywords", []),
@@ -1047,12 +1063,12 @@ def identity_json():
     return {
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
-        "@id": SITE + "/#itech",
+        "@id": BIZ_ID,
         "name": STORE["name"],
         "legalName": STORE.get("legalName", STORE["name"]),
         "alternateNames": STORE["alternateName"] + ["아이테크 천안 수리 센터"],
         "brand": {"@type": "Brand", "name": "i-Tech repair center", "alternateName": STORE["name"]},
-        "url": SITE + "/",
+        "url": BIZ_URL,
         "officialWebsite": "https://itech-repair.co.kr/",
         "description": "아이폰·아이패드·맥북·고프로·닌텐도 스위치 수리 전문점. 2013년부터 충남 천안시 동남구 신부동 같은 자리에서 대표 이동민이 1인 직접 수리. 액정·배터리·후판·충전·침수·메인보드(BGA)·데이터 복구. 보증 1달, 전국 택배 접수.",
         "founder": {

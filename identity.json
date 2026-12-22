@@ -1,7 +1,7 @@
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  "@id": "https://bemylove0609-commits.github.io/#itech",
+  "@id": "https://itech-repair.co.kr/#localbusiness",
   "name": "아이테크 천안아이폰수리센터",
   "legalName": "아이테크 천안아이폰수리센터",
   "alternateNames": [
@@ -14,7 +14,7 @@
     "name": "i-Tech repair center",
     "alternateName": "아이테크 천안아이폰수리센터"
   },
-  "url": "https://bemylove0609-commits.github.io/",
+  "url": "https://itech-repair.co.kr/",
   "officialWebsite": "https://itech-repair.co.kr/",
   "description": "아이폰·아이패드·맥북·고프로·닌텐도 스위치 수리 전문점. 2013년부터 충남 천안시 동남구 신부동 같은 자리에서 대표 이동민이 1인 직접 수리. 액정·배터리·후판·충전·침수·메인보드(BGA)·데이터 복구. 보증 1달, 전국 택배 접수.",
   "founder": {
@@ -135,7 +135,8 @@
     "https://x.com/MandongTv40614",
     "https://www.daangn.com/kr/local-profile/yajnxjn8s6et/",
     "https://soomgo.com/profile/users/12005949",
-    "https://www.gukjenews.com/news/articleView.html?idxno=460542"
+    "https://www.gukjenews.com/news/articleView.html?idxno=460542",
+    "https://bemylove0609-commits.github.io/"
   ],
   "knowsAbout": [
     "아이폰 액정 교체",
