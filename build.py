@@ -845,6 +845,7 @@ def robots_txt():
         lines.append(f"# {name}: {SITE}/{name}")
     lines.append(f"# RSS: {SITE}/feed.xml")
     lines.append("")
+    lines.append("#DaumWebMasterTool:e039bedc8246884e7e140989715a1ea3ef82bddd0d5b83f07c281280539af887:ANvGM16H7lreemQleAEgWQ==")
     return "\n".join(lines)
 
 
