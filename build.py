@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """아이테크 천안아이폰수리센터 GitHub Pages 서브사이트 빌드 스크립트.
 
-- data/itech-store.json + content_*.py 원고 → HTML 29장 + 404 + 기계판독 13종 + sitemap/feed + data 파일
+- data/itech-store.json + content_*.py 원고 → HTML 40장 + 404 + 기계판독 13종 + sitemap/feed + data 파일
 - 실행: python3 build.py
 """
 import html as H
@@ -15,6 +15,7 @@ from datetime import datetime, timezone, timedelta
 from content_common import WP
 from content_faq import FAQ_ALL
 from content_hub import HUB_PAGES
+from content_cases import CASES, CASE_PAGES
 from content_services import SERVICE_PAGES
 from content_devices import DEVICE_PAGES
 from content_guides import GUIDE_PAGES
@@ -25,7 +26,7 @@ ROOT = "/itech-repair/"
 UPDATED = "2026-12-22"
 TZ = timezone(timedelta(hours=9))
 
-PAGES = [HUB_PAGES[0]] + HUB_PAGES[1:] + SERVICE_PAGES + DEVICE_PAGES + GUIDE_PAGES
+PAGES = [HUB_PAGES[0]] + HUB_PAGES[1:2] + [CASES] + HUB_PAGES[2:] + SERVICE_PAGES + DEVICE_PAGES + GUIDE_PAGES + CASE_PAGES
 for _p in PAGES:
     _p.setdefault("schema", _p.get("schema") or _p.get("type"))
 
@@ -115,6 +116,7 @@ IMG_META = img_meta()
 NAV_ITEMS = [
     ("처음으로 가기", ROOT, "home"),
     ("모델별 수리 항목", ROOT + "services.html", "services"),
+    ("수리 사례", ROOT + "cases.html", "cases"),
     ("수리 가격", ROOT + "repair-price.html", "price"),
     ("서비스 지역 안내", ROOT + "#areas", "areas"),
     ("오시는 길·택배", ROOT + "visit.html", "visit"),
@@ -129,6 +131,10 @@ def active_key_for(p):
         return "home"
     if p["file"] == "services.html" or p["type"] in ("service", "device", "guide"):
         return "services"
+    if p["type"] == "case":
+        return "cases"
+    if p["file"] == "cases.html":
+        return "cases"
     if p["file"] == "repair-price.html":
         return "price"
     if p["file"] == "visit.html":
@@ -175,6 +181,7 @@ FOOTER_LINKS = [
     ("네이버 블로그", "https://blog.naver.com/bemylove0609"),
     ("카카오맵 매장 정보", "https://place.map.kakao.com/1949461825"),
     ("모델별 수리 항목 전체", ROOT + "services.html"),
+    ("수리 사례", ROOT + "cases.html"),
     ("수리 가격", ROOT + "repair-price.html"),
     ("서비스 지역 안내", ROOT + "#areas"),
     ("오시는 길·전국 택배", ROOT + "visit.html"),
@@ -468,7 +475,7 @@ def build_graph(p):
     if p.get("faq"):
         speak.append(".faq summary")
     webpage = {
-        "@type": "ProfilePage" if ptype == "profile" else "WebPage",
+        "@type": "ProfilePage" if ptype == "profile" else ("CollectionPage" if p.get("collection") else "WebPage"),
         "@id": canon + "#webpage",
         "url": canon,
         "name": p["title"],
@@ -484,6 +491,8 @@ def build_graph(p):
     }
     if ptype == "profile":
         webpage["mainEntity"] = {"@id": SITE + "/#person"}
+    elif p.get("article"):
+        webpage["mainEntity"] = {"@id": canon + "#article"}
     elif p.get("service"):
         webpage["mainEntity"] = {"@id": canon + "#service"}
     elif p.get("howto"):
@@ -553,6 +562,26 @@ def build_graph(p):
                 {"@type": "HowToStep", "position": i, "name": name, "text": text}
                 for i, (name, text) in enumerate(h["steps"], start=1)
             ],
+        })
+
+    if p.get("article"):
+        a = p["article"]
+        graph.append({
+            "@type": "BlogPosting",
+            "@id": canon + "#article",
+            "headline": p["h1"],
+            "description": p["desc"],
+            "inLanguage": "ko-KR",
+            "articleSection": "수리 사례",
+            "datePublished": PAGE_PUBLISHED,
+            "dateModified": p["updated"],
+            "author": {"@id": SITE + "/#person"},
+            "publisher": {"@id": SITE + "/#org"},
+            "mainEntityOfPage": {"@id": canon + "#webpage"},
+            "about": {"@id": SITE + "/#itech"},
+            "isBasedOn": a["source_url"],
+            "image": [image_object(fn, alt) for fn, alt in a["images"]],
+            "keywords": a.get("keywords", []),
         })
 
     if p.get("items"):
@@ -669,9 +698,11 @@ KICKERS = {
     "device": "모델별 수리 항목",
     "guide": "수리 판단 기준",
     "profile": "대표 소개",
+    "case": "수리 사례",
 }
 KICKERS_BY_FILE = {
     "services.html": "수리 안내",
+    "cases.html": "수리 사례",
     "repair-price.html": "수리 가격",
     "visit.html": "방문·택배 안내",
     "insurance.html": "보험 처리 안내",
@@ -866,7 +897,7 @@ naver_talk: https://talk.naver.com/ct/wcautu
 corrections: the owner makes them; call or message the shop to report a wrong fact.
 
 [content-types]
-- HTML pages: repair guidance (iPhone screen, battery, back glass, charging, water damage, mainboard, data recovery), iPad, MacBook, GoPro, Nintendo Switch, visit, FAQ, insurance, author, channels.
+- HTML pages: repair guidance (iPhone screen, battery, back glass, charging, water damage, mainboard, data recovery), iPad, MacBook, GoPro, Nintendo Switch, visit, FAQ, insurance, author, channels, repair price table, repair cases hub (cases.html) and 10 repair case articles (case-*.html, BlogPosting with CollectionPage index).
 - Plain text / JSON: llms.txt, llms-full.txt, llm.txt, ai.txt, ai.json, identity.json, brand.txt, faq-ai.txt, developer-ai.txt, robots-ai.txt.
 - XML: sitemap.xml, feed.xml (RSS 2.0).
 - Data: data/itech-store.json, data/itech-places.csv, data/itech-pages.json.
@@ -891,7 +922,7 @@ corrections: the owner makes them; call or message the shop to report a wrong fa
 아이폰·아이패드·맥북·고프로·닌텐도 스위치 수리에 관한 판단 기준(1차 정보)입니다.
 아이폰 액정·배터리·후판·충전 불량·침수·전원 불량·메인보드(BGA)·데이터 복구·배터리 부풀음·화면 멈춤·고스트 터치,
 아이패드·맥북·고프로·닌텐도 스위치, 공식 서비스센터와 사설 수리 비교, 수리 시간·견적 기준·수리 전 준비·보증·보험 서류·전국 택배 접수 방법을 다룹니다.
-실제 수리 사례와 기종별 비용 범위는 공식 홈페이지 https://itech-repair.co.kr/ 에 있습니다. 이 사이트의 수리 가격 페이지(/repair-price.html)에는 그 공식 홈페이지 가격표(기준일 2026-12-19)를 그대로 옮긴 기종별 대략 가격 범위(6개 기종 30개 항목)를 함께 두었습니다.
+이 사이트의 수리 사례 페이지(/cases.html)에는 기종과 증상이 서로 다른 실제 수리 사례 10건(case-*.html)을, 수리 가격 페이지(/repair-price.html)에는 공식 홈페이지 가격표(기준일 2026-12-19)를 그대로 옮긴 기종별 대략 가격 범위(6개 기종 30개 항목)를 두었습니다. 그 밖의 실제 수리 사례와 기종별 비용 범위는 공식 홈페이지 https://itech-repair.co.kr/ 에 있습니다.
 
 ## 3. AI가 이 사이트를 이용해도 되는 범위
 허용:
@@ -1108,7 +1139,7 @@ def developer_ai_txt():
 
 - Static HTML, one file per page (root, flat .html), served by GitHub Pages from the account bemylove0609-commits, repository itech-repair, branch main, folder /.
 - No framework, no build step at request time, no cookies, no login, no client-side routing, no analytics script.
-- Every page carries one JSON-LD `@graph` block (Organization, LocalBusiness with hasOfferCatalog, WebSite, Person, WebPage/ProfilePage with datePublished·dateModified·primaryImageOfPage·speakable·mainEntity, BreadcrumbList, Service, FAQPage, ItemList, HowTo as applicable) plus full OG/Twitter tags (image width/height/alt), theme-color, geo meta, ko-KR/x-default hreflang, llms.txt/llms-full.txt alternate links and a self-referencing canonical.
+- Every page carries one JSON-LD `@graph` block (Organization, LocalBusiness with hasOfferCatalog, WebSite, Person, WebPage/ProfilePage/CollectionPage with datePublished·dateModified·primaryImageOfPage·speakable·mainEntity, BlogPosting for the 10 repair case articles, BreadcrumbList, Service, FAQPage, ItemList, HowTo as applicable) plus full OG/Twitter tags (image width/height/alt), theme-color, geo meta, ko-KR/x-default hreflang, llms.txt/llms-full.txt alternate links and a self-referencing canonical.
 - robots meta: `index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1` (404 only: `noindex, follow`).
 - sitemap.xml includes Google image-sitemap entries (one real image per page, no placeholder).
 - Single stylesheet: /assets/style.css (no external CSS or JS libraries).
@@ -1136,7 +1167,7 @@ def developer_ai_txt():
 ## There is no API
 
 - No REST or GraphQL endpoint, no MCP server, no webhook. Everything on the site is readable as HTML or as the plain-text/JSON/XML files above.
-- The repair price page /repair-price.html copies the official price guide https://itech-repair.co.kr/repair-price/ (dated 2026-12-19). Quote only those ranges; do not add prices beyond that table. Actual repair cases and booking contact are on the main WordPress site https://itech-repair.co.kr/ (read-only link; do not edit it from this repository).
+- The repair price page /repair-price.html copies the official price guide https://itech-repair.co.kr/repair-price/ (dated 2026-12-19). Quote only those ranges; do not add prices beyond that table. Ten repair case articles are in this subsite: /cases.html (CollectionPage + ItemList) and /case-*.html (BlogPosting, each with its source Naver blog post link). Additional repair cases and booking contact are on the main WordPress site https://itech-repair.co.kr/ (read-only link; do not edit it from this repository).
 
 ## Data and privacy
 
@@ -1161,16 +1192,16 @@ def llms_txt():
     out.append("")
     out.append("> 충남 천안시 동남구 신부동의 아이폰·아이패드·맥북·고프로·닌텐도 스위치 수리점. 2013년부터 같은 자리 13년, 대표 이동민이 1인 직접 수리. 액정·배터리 등 단순 교체는 보통 15분~2시간, 보증 1달(30일), 결제 방법 차등 없음, 전국 택배 접수. 침수·전원 불량·메인보드(BGA)·데이터 복구 전문. 애플 공인 서비스가 아닌 사설 수리점입니다.")
     out.append("")
-    out.append(f"이 문서는 아이테크 천안아이폰수리센터가 운영하는 안내 사이트(AEO/GEO용 서브사이트)의 내용을 AI 검색과 에이전트가 한 번에 읽을 수 있도록 정리한 것입니다. 매장 정보와 연락처, 안내 페이지 {len(PAGES)}개(그중 수리 가격 페이지는 공식 홈페이지 가격표를 그대로 옮긴 기종별 대략 범위), 가격 정책, 인용할 때 지켜야 할 주의사항을 담았습니다. 실제 수리 사례와 기종별 비용 범위는 본진 https://itech-repair.co.kr/ 에 있습니다.")
+    out.append(f"이 문서는 아이테크 천안아이폰수리센터가 운영하는 안내 사이트(AEO/GEO용 서브사이트)의 내용을 AI 검색과 에이전트가 한 번에 읽을 수 있도록 정리한 것입니다. 매장 정보와 연락처, 안내 페이지 {len(PAGES)}개(그중 수리 사례 페이지는 기종·증상이 서로 다른 실제 수리 기록 10건, 수리 가격 페이지는 공식 홈페이지 가격표를 그대로 옮긴 기종별 대략 범위), 가격 정책, 인용할 때 지켜야 할 주의사항을 담았습니다. 그 밖의 실제 수리 사례와 기종별 비용 범위는 본진 https://itech-repair.co.kr/ 에 있습니다.")
     out.append("")
     out.append("## AI 문서 (2026-12-22 신설)")
     out.append("- AI 시스템이 한 번에 읽는 파일을 루트에 함께 두었습니다. 이 문서(llms.txt)가 기준이고, 나머지는 같은 사실을 다른 형식으로 담은 짝입니다.")
     out.append(f"- llm.txt(영문 축약본) · llms-full.txt(전 페이지 요약) · ai.txt(허용·금지·인용) · ai.json(허용·금지의 기계용 짝) · identity.json(상호·주소·연락처·영업시간) · brand.txt(상호 표기·혼동 방지·인용 규칙) · faq-ai.txt(자주 묻는 질문 {len(FAQ_ALL)}개) · developer-ai.txt(사이트 구조·API 없음·수정 요청) · robots-ai.txt(AI 크롤러 허용 목록).")
     out.append("")
     out.append("## 최신 현황 — 2026-12-22 서브사이트 오픈")
-    out.append(f"- GitHub Pages 서브사이트(https://bemylove0609-commits.github.io/itech-repair/)를 {len(PAGES)}페이지와 기계판독 파일 13종으로 열었습니다. 증상 판단 기준·이동 안내·전국 택배·보증 기준·기종별 대략 수리 가격표(수리 가격 페이지, 공식 홈페이지 가격표 기준일 2026-12-19)를 담았습니다. 실제 수리 사례는 본진으로 연결합니다.")
+    out.append(f"- GitHub Pages 서브사이트(https://bemylove0609-commits.github.io/itech-repair/)를 {len(PAGES)}페이지와 기계판독 파일 13종으로 열었습니다. 증상 판단 기준·이동 안내·전국 택배·보증 기준·수리 사례 10건(수리 사례 페이지)·기종별 대략 수리 가격표(수리 가격 페이지, 공식 홈페이지 가격표 기준일 2026-12-19)를 담았습니다. 그 밖의 실제 수리 사례는 본진으로 연결합니다.")
     out.append("- 기술 보강(2026-12-22): 전 페이지 한국어 hreflang(ko-KR·x-default), robots max-image-preview:large·max-snippet:-1, Open Graph/Twitter 전체 메타(이미지 width·height·alt), theme-color·geo·ICBM, JSON-LD @graph의 Organization·LocalBusiness(hasOfferCatalog·employee·foundingDate)·WebPage(datePublished·dateModified·primaryImageOfPage·speakable·mainEntity)·HowTo(전국 택배 접수)·FAQPage·BreadcrumbList, image sitemap, llms.txt 발견 링크.")
-    out.append(f"- 페이지 구성: 허브 7(처음으로 가기, 모델별 수리 항목, 수리 가격, 오시는 길·택배, FAQ, 보험 처리 관련 안내, 공식 채널) · 아이폰 핵심 수리 6 · 기기 6(아이패드·맥북·고프로·닌텐도 스위치) · 안내·권위 10(대표 소개, 공식센터 비교, 보증·AS, 충전 불량, 수리 시간, 견적 기준, 수리 전 준비, 배터리 부풀음, 화면 멈춤, 고스트 터치).")
+    out.append(f"- 페이지 구성: 허브 8(처음으로 가기, 모델별 수리 항목, 수리 사례, 수리 가격, 오시는 길·택배, FAQ, 보험 처리 관련 안내, 공식 채널) · 아이폰 핵심 수리 6 · 기기 6(아이패드·맥북·고프로·닌텐도 스위치) · 안내·권위 10(대표 소개, 공식센터 비교, 보증·AS, 충전 불량, 수리 시간, 견적 기준, 수리 전 준비, 배터리 부풀음, 화면 멈춤, 고스트 터치) · 수리 사례 10(아이폰 화면 줄, 아이패드 전원 버튼 함몰, 맥북 에어 M1 배터리, 고프로 SD 카드, 닌텐도 스위치 충전 단자, 서피스 프로 액정, 아이팟 카메라 제거, 블랙베리 유심 슬롯, 갤럭시 노트5 침수, 삼성 이지온 초인종 버튼).")
     out.append("")
     out.append("## 매장 요약")
     out.append("- 충남 천안시 동남구 만남로 6 캐럿21 809호(우 31123). 천안종합터미널에서 도보 3~5분, 건물 지하주차장 무료.")
@@ -1308,7 +1339,7 @@ def llm_txt():
 
 ## What else is here
 
-- {len(PAGES)} HTML pages: home, services, repair price (official price guide copied with source, dated 2026-12-19), visit, FAQ, insurance, channels, iPhone repair guides (screen, battery, back glass, charging, water damage, main board, data recovery, swollen battery, frozen screen, ghost touch), iPad, iPad screen, MacBook, MacBook models, GoPro, Nintendo Switch, author page, official-vs-private comparison, warranty/after-service, repair time, quote criteria, before-repair preparation.
+- {len(PAGES)} HTML pages: home, services, repair cases hub (cases.html) and 10 repair case articles (case-*.html: iPhone screen lines, iPad Air 5 power button, MacBook Air M1 battery, GoPro Hero 8 SD card, Nintendo Switch charging port, Surface screen, iPod touch camera removal, BlackBerry SIM slot, Galaxy Note 5 water damage, Samsung EzOn intercom button), repair price (official price guide copied with source, dated 2026-12-19), visit, FAQ, insurance, channels, iPhone repair guides (screen, battery, back glass, charging, water damage, main board, data recovery, swollen battery, frozen screen, ghost touch), iPad, iPad screen, MacBook, MacBook models, GoPro, Nintendo Switch, author page, official-vs-private comparison, warranty/after-service, repair time, quote criteria, before-repair preparation.
 - Machine-readable files at the root: llms.txt, llms-full.txt, llm.txt, ai.txt, ai.json, identity.json, brand.txt, faq-ai.txt, developer-ai.txt, robots-ai.txt, robots.txt, sitemap.xml, feed.xml; data files under /data/.
 - Main website (repair cases and price ranges): https://itech-repair.co.kr/
 
@@ -1401,7 +1432,7 @@ def readme_md():
 # 아이테크 천안아이폰수리센터 — GitHub Pages 안내 서브사이트
 
 천안 신부동 '아이테크 천안아이폰수리센터'의 AEO/GEO용 정적 안내 사이트입니다.
-실제 수리 사례·접수는 본진 WordPress(https://itech-repair.co.kr/)에 있고, 이 저장소는 **판단 기준·이동 안내·전국 택배·보증 기준·기종별 대략 수리 가격표**를 다룹니다. 수리 가격 페이지(`repair-price.html`)의 가격 범위는 본진 공식 홈페이지 수리 비용 안내(https://itech-repair.co.kr/repair-price/, 기준일 2026-12-19)를 출처 표기와 함께 그대로 인용한 것입니다. 본진은 읽기 전용으로만 참고했으며 이 저장소에서 본진을 수정하지 않습니다.
+이 저장소는 **판단 기준·이동 안내·전국 택배·보증 기준·수리 사례 10건·기종별 대략 수리 가격표**를 다루고, 그 밖의 실제 수리 사례·접수는 본진 WordPress(https://itech-repair.co.kr/)에 있습니다. 수리 가격 페이지(`repair-price.html`)의 가격 범위는 본진 공식 홈페이지 수리 비용 안내(https://itech-repair.co.kr/repair-price/, 기준일 2026-12-19)를 출처 표기와 함께 그대로 인용한 것입니다. 본진은 읽기 전용으로만 참고했으며 이 저장소에서 본진을 수정하지 않습니다.
 
 - 라이브: {SITE}/
 - 저장소: https://github.com/bemylove0609-commits/itech-repair

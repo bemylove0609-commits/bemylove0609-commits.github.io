@@ -2,16 +2,16 @@
 
 > 충남 천안시 동남구 신부동의 아이폰·아이패드·맥북·고프로·닌텐도 스위치 수리점. 2013년부터 같은 자리 13년, 대표 이동민이 1인 직접 수리. 액정·배터리 등 단순 교체는 보통 15분~2시간, 보증 1달(30일), 결제 방법 차등 없음, 전국 택배 접수. 침수·전원 불량·메인보드(BGA)·데이터 복구 전문. 애플 공인 서비스가 아닌 사설 수리점입니다.
 
-이 문서는 아이테크 천안아이폰수리센터가 운영하는 안내 사이트(AEO/GEO용 서브사이트)의 내용을 AI 검색과 에이전트가 한 번에 읽을 수 있도록 정리한 것입니다. 매장 정보와 연락처, 안내 페이지 29개(그중 수리 가격 페이지는 공식 홈페이지 가격표를 그대로 옮긴 기종별 대략 범위), 가격 정책, 인용할 때 지켜야 할 주의사항을 담았습니다. 실제 수리 사례와 기종별 비용 범위는 본진 https://itech-repair.co.kr/ 에 있습니다.
+이 문서는 아이테크 천안아이폰수리센터가 운영하는 안내 사이트(AEO/GEO용 서브사이트)의 내용을 AI 검색과 에이전트가 한 번에 읽을 수 있도록 정리한 것입니다. 매장 정보와 연락처, 안내 페이지 40개(그중 수리 사례 페이지는 기종·증상이 서로 다른 실제 수리 기록 10건, 수리 가격 페이지는 공식 홈페이지 가격표를 그대로 옮긴 기종별 대략 범위), 가격 정책, 인용할 때 지켜야 할 주의사항을 담았습니다. 그 밖의 실제 수리 사례와 기종별 비용 범위는 본진 https://itech-repair.co.kr/ 에 있습니다.
 
 ## AI 문서 (2026-12-22 신설)
 - AI 시스템이 한 번에 읽는 파일을 루트에 함께 두었습니다. 이 문서(llms.txt)가 기준이고, 나머지는 같은 사실을 다른 형식으로 담은 짝입니다.
 - llm.txt(영문 축약본) · llms-full.txt(전 페이지 요약) · ai.txt(허용·금지·인용) · ai.json(허용·금지의 기계용 짝) · identity.json(상호·주소·연락처·영업시간) · brand.txt(상호 표기·혼동 방지·인용 규칙) · faq-ai.txt(자주 묻는 질문 22개) · developer-ai.txt(사이트 구조·API 없음·수정 요청) · robots-ai.txt(AI 크롤러 허용 목록).
 
 ## 최신 현황 — 2026-12-22 서브사이트 오픈
-- GitHub Pages 서브사이트(https://bemylove0609-commits.github.io/itech-repair/)를 29페이지와 기계판독 파일 13종으로 열었습니다. 증상 판단 기준·이동 안내·전국 택배·보증 기준·기종별 대략 수리 가격표(수리 가격 페이지, 공식 홈페이지 가격표 기준일 2026-12-19)를 담았습니다. 실제 수리 사례는 본진으로 연결합니다.
+- GitHub Pages 서브사이트(https://bemylove0609-commits.github.io/itech-repair/)를 40페이지와 기계판독 파일 13종으로 열었습니다. 증상 판단 기준·이동 안내·전국 택배·보증 기준·수리 사례 10건(수리 사례 페이지)·기종별 대략 수리 가격표(수리 가격 페이지, 공식 홈페이지 가격표 기준일 2026-12-19)를 담았습니다. 그 밖의 실제 수리 사례는 본진으로 연결합니다.
 - 기술 보강(2026-12-22): 전 페이지 한국어 hreflang(ko-KR·x-default), robots max-image-preview:large·max-snippet:-1, Open Graph/Twitter 전체 메타(이미지 width·height·alt), theme-color·geo·ICBM, JSON-LD @graph의 Organization·LocalBusiness(hasOfferCatalog·employee·foundingDate)·WebPage(datePublished·dateModified·primaryImageOfPage·speakable·mainEntity)·HowTo(전국 택배 접수)·FAQPage·BreadcrumbList, image sitemap, llms.txt 발견 링크.
-- 페이지 구성: 허브 7(처음으로 가기, 모델별 수리 항목, 수리 가격, 오시는 길·택배, FAQ, 보험 처리 관련 안내, 공식 채널) · 아이폰 핵심 수리 6 · 기기 6(아이패드·맥북·고프로·닌텐도 스위치) · 안내·권위 10(대표 소개, 공식센터 비교, 보증·AS, 충전 불량, 수리 시간, 견적 기준, 수리 전 준비, 배터리 부풀음, 화면 멈춤, 고스트 터치).
+- 페이지 구성: 허브 8(처음으로 가기, 모델별 수리 항목, 수리 사례, 수리 가격, 오시는 길·택배, FAQ, 보험 처리 관련 안내, 공식 채널) · 아이폰 핵심 수리 6 · 기기 6(아이패드·맥북·고프로·닌텐도 스위치) · 안내·권위 10(대표 소개, 공식센터 비교, 보증·AS, 충전 불량, 수리 시간, 견적 기준, 수리 전 준비, 배터리 부풀음, 화면 멈춤, 고스트 터치) · 수리 사례 10(아이폰 화면 줄, 아이패드 전원 버튼 함몰, 맥북 에어 M1 배터리, 고프로 SD 카드, 닌텐도 스위치 충전 단자, 서피스 프로 액정, 아이팟 카메라 제거, 블랙베리 유심 슬롯, 갤럭시 노트5 침수, 삼성 이지온 초인종 버튼).
 
 ## 매장 요약
 - 충남 천안시 동남구 만남로 6 캐럿21 809호(우 31123). 천안종합터미널에서 도보 3~5분, 건물 지하주차장 무료.
@@ -64,6 +64,7 @@
 
 ## 모델별 수리 항목과 안내 페이지
 - [모델별 수리 항목](https://bemylove0609-commits.github.io/itech-repair/services.html) — 모델별 수리 항목 허브. 증상으로 찾기 표와 기기별 안내 페이지 목록, 취급 기기·작업 범위, 비용 안내 원칙.
+- [수리 사례](https://bemylove0609-commits.github.io/itech-repair/cases.html) — 수리 사례 10건 목록. 아이폰 화면 줄, 아이패드 전원 버튼 함몰, 맥북 에어 M1 배터리, 고프로 SD 카드, 스위치 충전 단자, 서피스 프로 액정, 아이팟 카메라 제거, 블랙베리 유심 슬롯, 갤럭시 노트5 침수, 삼성 이지온 초인종.
 - [수리 가격 · 기종별 수리 비용 안내](https://bemylove0609-commits.github.io/itech-repair/repair-price.html) — 수리 가격. 기종별 대략 수리 비용 범위 6개 기종(아이폰·아이패드·맥북·고프로·닌텐도 스위치·서피스 프로) 30개 항목. 공식 홈페이지 수리 비용 안내(기준일 2026-12-19)를 그대로 옮김. 무료 점검, 보증 1달, 결제 차등 없음.
 - [오시는 길 · 주차 · 영업시간](https://bemylove0609-commits.github.io/itech-repair/visit.html) — 오시는 길·주차·영업시간·전국 택배 접수 방법. 주소, 전화, 지도 링크.
 - [자주 묻는 질문](https://bemylove0609-commits.github.io/itech-repair/faq.html) — 자주 묻는 질문 22개 (영업시간·주차·택배·수리 시간·비용·보증·결제·데이터·보험·공식센터 비교·고프로·닌텐도).
@@ -91,6 +92,16 @@
 - [아이폰 배터리 부풀음·화면 들뜸](https://bemylove0609-commits.github.io/itech-repair/iphone-swollen-battery.html) — 아이폰 배터리 부풀음(스웰링)·화면 들뜸. 지금 해야 할 일(충전 중지·누르지 않기·바로 방문), 원인, 방치 시 위험, 배터리 교체.
 - [아이폰 화면 멈춤·먹통·검은 화면](https://bemylove0609-commits.github.io/itech-repair/iphone-frozen-screen.html) — 아이폰 화면 멈춤·검은 화면. 기종별 강제 재시동(아이폰 8 이후, 7, 6s 이전), 매장 점검 순서, 바로 방문할 경우, 데이터, 전국 택배.
 - [아이폰 고스트 터치·터치 불량](https://bemylove0609-commits.github.io/itech-repair/iphone-ghost-touch.html) — 아이폰 고스트 터치·터치 불량. 원인(필름 이물질·패널·플렉스 접촉·침수·보드), 집에서 해볼 것, 매장 점검 순서, 패널 교체 판단.
+- [아이폰 액정 화면 줄·깜빡임 교체 수리 사례](https://bemylove0609-commits.github.io/itech-repair/case-iphone-screen-lines.html) — 아이폰 화면 오른쪽 흰색 세로 줄·깜빡임 증상을 액정 교체로 수리한 사례. 패널 손상 원인, 트루톤 이식, 가조립 테스트.
+- [아이패드 에어 5 전원 버튼 함몰 수리 사례](https://bemylove0609-commits.github.io/itech-repair/case-ipad-power-button.html) — 아이패드 에어 5(A2588) 전원 버튼 함몰로 늘 눌린 상태가 된 기기를 분해해 버튼 걸림 부위를 교정한 사례.
+- [맥북 에어 M1(A2337) 배터리 교체 수리 사례](https://bemylove0609-commits.github.io/itech-repair/case-macbook-air-battery.html) — 맥북 에어 M1(A2337)에서 충전기를 빼면 꺼지고 배터리가 1% 이상 오르지 않던 증상을 배터리 교체로 수리한 사례. 20분 안팎 소요.
+- [고프로 히어로 8 SD 카드 인식 불량 수리 사례](https://bemylove0609-commits.github.io/itech-repair/case-gopro-sd-card.html) — 고프로 히어로 8 블랙 SD 카드 인식 불량·카드가 빠져나오는 증상을 메인보드 납땜형 SD 슬롯 교체로 수리한 사례. 수리 후 방수 불가 안내.
+- [닌텐도 스위치 충전 단자 불량 교체 수리 사례](https://bemylove0609-commits.github.io/itech-repair/case-switch-charging-port.html) — 닌텐도 스위치 USB-C 충전 단자 핀 휨·구겨짐으로 충전이 안 되던 증상을 메인보드 납땜형 충전 포트 교체로 수리한 사례.
+- [서피스 프로 액정 파손 교체 수리 사례](https://bemylove0609-commits.github.io/itech-repair/case-surface-screen.html) — 서피스 프로 모서리 충격으로 파손된 액정을 열을 가해 분리하고 잔여물 정리 후 교체한 사례. 과도한 열 주의.
+- [아이팟 터치 6세대(A2178) 카메라 제거·가림 작업 사례](https://bemylove0609-commits.github.io/itech-repair/case-ipod-camera-removal.html) — 아이팟 터치 6세대(A2178)를 군부대 반입용으로 카메라 가림·제거 작업한 사례. 내부에서 렌즈를 가려 원복에 유리.
+- [블랙베리 립 클래식 유심 인식 불량 수리 사례](https://bemylove0609-commits.github.io/itech-repair/case-blackberry-sim-slot.html) — 블랙베리 립 클래식(포르쉐 디자인)의 유심 인식 불량('SIM이 감지되지 않음')을 메인보드 유심 슬롯 교체로 수리한 사례.
+- [갤럭시 노트5 침수 전원 불량 메인보드 수리 사례](https://bemylove0609-commits.github.io/itech-repair/case-galaxy-water-damage.html) — 갤럭시 노트5 침수 후 전원 불량을 세척과 메인보드 회로 수리로 살린 사례. 메인보드 교체 판정 후 데이터 때문에 방문.
+- [삼성 이지온 초인종(SHT-CN510K) 버튼 고장 수리 사례](https://bemylove0609-commits.github.io/itech-repair/case-intercom-button.html) — 삼성 이지온 초인종(SHT-CN510K) 버튼 미동작을 내부 택트 스위치 부식 확인 후 교체로 수리한 사례.
 
 ## 주요 특징
 - 2013년부터 천안 신부동 같은 자리에서 13년. 대표 1인 직접 수리.
@@ -118,6 +129,7 @@
 ## 페이지
 - [아이테크 천안아이폰수리센터 · 천안 신부동 아이폰·아이패드·맥북·고프로 수리 13년](https://bemylove0609-commits.github.io/itech-repair/)
 - [모델별 수리 항목 · 아이폰·아이패드·맥북·고프로·닌텐도 스위치 — 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/services.html)
+- [수리 사례 · 기종별 실제 작업 기록 10건 — 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/cases.html)
 - [수리 가격 · 기종별 수리 비용 안내 — 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/repair-price.html)
 - [오시는 길·주차·영업시간 · 천안 신부동 캐럿21 809호 — 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/visit.html)
 - [자주 묻는 질문 · 영업시간·택배·보증·수리비 — 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/faq.html)
@@ -145,3 +157,13 @@
 - [아이폰 배터리 부풀음(스웰링)·화면 들뜸 | 지금 해야 할 일 — 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/iphone-swollen-battery.html)
 - [아이폰 화면 멈춤·먹통·검은 화면 | 기종별 강제 재시동과 점검 순서 — 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/iphone-frozen-screen.html)
 - [아이폰 고스트 터치·터치 불량 | 원인 구분과 교체 판단 — 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/iphone-ghost-touch.html)
+- [아이폰 액정 화면 줄·깜빡임 교체 수리 사례 | 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/case-iphone-screen-lines.html)
+- [아이패드 에어 5 전원 버튼 함몰 작동 불량 수리 사례 | 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/case-ipad-power-button.html)
+- [맥북 에어 M1(A2337) 배터리 교체 수리 사례 | 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/case-macbook-air-battery.html)
+- [고프로 히어로 8 SD 카드 인식 불량·슬롯 교체 수리 사례 | 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/case-gopro-sd-card.html)
+- [닌텐도 스위치 충전 단자 불량 교체 수리 사례 | 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/case-switch-charging-port.html)
+- [서피스 프로 액정 파손 교체 수리 사례 | 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/case-surface-screen.html)
+- [아이팟 터치 6세대(A2178) 카메라 제거·가림 작업 사례 | 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/case-ipod-camera-removal.html)
+- [블랙베리 립 클래식 유심 인식 불량·슬롯 교체 수리 사례 | 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/case-blackberry-sim-slot.html)
+- [갤럭시 노트5 침수 전원 불량 메인보드 수리 사례 | 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/case-galaxy-water-damage.html)
+- [삼성 이지온 초인종(SHT-CN510K) 버튼 고장 수리 사례 | 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/itech-repair/case-intercom-button.html)

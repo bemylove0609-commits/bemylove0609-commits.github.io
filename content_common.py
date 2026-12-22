@@ -94,7 +94,7 @@ def cards(items):
     return "\n".join(out)
 
 
-def cta(title="기종과 증상을 알려주시면 먼저 확인해 드립니다",
+def cta(title="기종·증상 상담 접수 안내",
         text="충남 천안시 동남구 만남로 6 캐럿21 809호 · 평일 10:00~20:00 · 토요일 10:00~17:00 · 일요일 휴무 · 지하주차장 이용 가능"):
     return f'''<div class="cta">
 <h2>{title}</h2>

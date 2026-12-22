@@ -59,9 +59,10 @@ SLUGS = [m["file"] for m in META]
 CANON = {m["file"]: m["url"] for m in META}
 
 RICH_ROBOTS = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-MENU_NAMES = ["처음으로 가기", "모델별 수리 항목", "수리 가격", "서비스 지역 안내", "오시는 길·택배", "보험 처리 관련 안내", "FAQ", "공식 채널"]
+MENU_NAMES = ["처음으로 가기", "모델별 수리 항목", "수리 사례", "수리 가격", "서비스 지역 안내", "오시는 길·택배", "보험 처리 관련 안내", "FAQ", "공식 채널"]
 HUB_CRUMB = {
     "services.html": "모델별 수리 항목",
+    "cases.html": "수리 사례",
     "repair-price.html": "수리 가격",
     "visit.html": "오시는 길·택배",
     "faq.html": "FAQ",
@@ -235,9 +236,13 @@ for s in SLUGS:
             for need in ("Organization", "LocalBusiness", "WebSite"):
                 if need not in types:
                     err(f"{s}: @graph에 {need} 없음")
-            if "WebPage" not in types and "ProfilePage" not in types:
-                err(f"{s}: @graph에 WebPage/ProfilePage 없음")
+            if not any(t in types for t in ("WebPage", "ProfilePage", "CollectionPage")):
+                err(f"{s}: @graph에 WebPage/ProfilePage/CollectionPage 없음")
             if meta and is404 is False:
+                if meta["type"] == "case" and "BlogPosting" not in types:
+                    err(f"{s}: 수리 사례 페이지에 BlogPosting 스키마 없음")
+                if s == "cases.html" and "CollectionPage" not in types:
+                    err(f"{s}: cases.html에 CollectionPage 스키마 없음")
                 if meta["type"] != "home" and "BreadcrumbList" not in types:
                     err(f"{s}: BreadcrumbList 없음")
                 if meta["type"] == "home" and "BreadcrumbList" in types:
@@ -262,7 +267,7 @@ for s in SLUGS:
                 if meta["faq_count"] == 0 and "FAQPage" in types:
                     warn(f"{s}: FAQPage 스키마가 있으나 본문 FAQ 없음")
                 # WebPage 심화 필드
-                wp = (types.get("WebPage") or types.get("ProfilePage"))[0]
+                wp = (types.get("WebPage") or types.get("ProfilePage") or types.get("CollectionPage"))[0]
                 for wk in ("datePublished", "dateModified", "inLanguage", "isPartOf", "about", "mainEntity", "primaryImageOfPage", "speakable"):
                     if not wp.get(wk):
                         err(f"{s}: WebPage {wk} 비어 있음")
@@ -283,6 +288,8 @@ for s in SLUGS:
                 # 예상 mainEntity @id
                 if meta["type"] == "profile":
                     exp_me = SITE + "/#person"
+                elif meta["type"] == "case":
+                    exp_me = meta["url"] + "#article"
                 elif meta["has_service"]:
                     exp_me = meta["url"] + "#service"
                 elif s == "visit.html":
@@ -404,6 +411,25 @@ for s in SLUGS:
                         err(f"{s}: Breadcrumb 첫 항목이 '처음으로 가기'가 아님 {names[:1]!r}")
                     if s in HUB_CRUMB and (len(names) < 2 or names[1] != HUB_CRUMB[s]):
                         err(f"{s}: Breadcrumb 2번째 라벨이 메뉴명과 다름 {names[:2]!r} != {HUB_CRUMB[s]!r}")
+                    if meta["type"] == "case" and (len(names) < 3 or names[1] != "수리 사례"):
+                        err(f"{s}: 수리 사례 Breadcrumb 상위 라벨이 '수리 사례'가 아님 {names[:2]!r}")
+                    if meta["type"] == "case":
+                        bp = types.get("BlogPosting", [{}])[0]
+                        for bk in ("@id", "headline", "description", "inLanguage", "datePublished", "dateModified", "author", "publisher", "mainEntityOfPage", "isBasedOn", "image"):
+                            if not bp.get(bk):
+                                err(f"{s}: BlogPosting {bk} 비어 있음")
+                        if not str(bp.get("@id", "")).endswith("#article"):
+                            err(f"{s}: BlogPosting @id 오류")
+                        if not isinstance(bp.get("image"), list) or len(bp.get("image", [])) < 3:
+                            err(f"{s}: BlogPosting image 3장 미만")
+                        if not str(bp.get("isBasedOn", "")).startswith("https://blog.naver.com/"):
+                            err(f"{s}: BlogPosting isBasedOn 원본 블로그 URL 아님")
+                    if s == "cases.html":
+                        if "ItemList" not in types or len(types["ItemList"][0].get("itemListElement", [])) != 10:
+                            err("cases.html: ItemList 10개 사례 아님")
+                        case_links = doc.xpath("//main//a[contains(@href,'case-')]/@href")
+                        if len(set(case_links)) < 10:
+                            err(f"cases.html: 화면 사례 링크 10개 미만 ({len(set(case_links))})")
                     if (meta["has_service"] or meta["type"] == "guide") and (len(names) < 2 or names[1] != "모델별 수리 항목"):
                         err(f"{s}: Breadcrumb 상위 라벨이 '모델별 수리 항목'이 아님 {names[:2]!r}")
                     bc_nav = doc.xpath("//nav[contains(@class,'breadcrumb')]")
@@ -839,7 +865,7 @@ if IDJ:
 for need in ("HowTo", "hasOfferCatalog", "datePublished", "primaryImageOfPage", "speakable", "image-sitemap"):
     if need not in dev:
         err(f"developer-ai.txt에 기술 설명 누락: {need}")
-print("[기계판독] 13종 정합성 — 메뉴명 8개·정책 문구·robots 안내·identity 정책 필드 확인")
+print("[기계판독] 13종 정합성 — 메뉴명 9개·정책 문구·robots 안내·identity 정책 필드 확인")
 
 # 가격 안내 정합성 — 구 '이 사이트에 금액은 없습니다' 류 문구 잔존 0건 + 새 가격 안내 문구 확인
 STALE_PRICE = ["이 사이트에 금액은 없", "금액을 적지 않았", "금액 미표시", "금액을 표시하지 않",
@@ -1018,6 +1044,36 @@ if wp_sentences:
     else:
         print(f"[원문 복붙 검사] 본진 워드프레스 문장 {len(wp_sentences)}개와 대조 → 동일 문장 0건 (수리 가격 페이지만 원문 인용 예외)")
 
+# 네이버 블로그 원문(수리 사례 10건) 복붙 검사
+NAVER_RAW_DIR = "/workspace/work/cases-2026-12-22/raw"
+naver_sentences = set()
+if os.path.isdir(NAVER_RAW_DIR):
+    for tf in sorted(glob.glob(os.path.join(NAVER_RAW_DIR, "text_*.txt"))):
+        for sent in re.split(r"[\n.!?。]+", read(tf)):
+            ns = norm_sent(sent)
+            if len(ns) >= 20:
+                naver_sentences.add(ns)
+if naver_sentences:
+    nhits = []
+    for s, (doc, raw) in docs.items():
+        if not s.startswith("case-"):
+            continue
+        for el in doc.xpath("//p | //li | //td | //summary | //figcaption | //h2 | //h3"):
+            t = " ".join(el.text_content().split())
+            for sent in re.split(r"[.!?。]+", t):
+                ns = norm_sent(sent)
+                if len(ns) >= 20 and ns in naver_sentences:
+                    nhits.append((s, sent.strip()[:80]))
+    if nhits:
+        for h in nhits[:20]:
+            err(f"네이버 원문과 동일 문장: {h[0]} — {h[1]!r}")
+        if len(nhits) > 20:
+            err(f"네이버 원문과 동일 문장 총 {len(nhits)}건")
+    else:
+        print(f"[원문 복붙 검사] 네이버 원문 문장 {len(naver_sentences)}개와 수리 사례 10장 대조 → 동일 문장 0건")
+else:
+    warn("네이버 원문 추출 텍스트가 없어 사례 페이지 복붙 검사를 건너뜀")
+
 # 수리 가격 페이지 — 원본 가격표 기준·기준일 표기 확인
 if "repair-price.html" in docs:
     pr_raw = docs["repair-price.html"][1]
@@ -1095,6 +1151,27 @@ for s in SLUGS:
     elif attach_hits > 4:
         warn(f"{s}: 붙여쓰기 {attach_hits}곳 (2~3곳 권장)")
     style_report.append((s, len(art.text_content()), maxrun, attach_hits))
+
+# ------------------------------------------------------------------ 에디토리얼 QA — UI 문어체 검사
+UI_COLLOQUIAL = re.compile(r"(봐 주세요|해 주세요|해주세요|보세요|여쭤보세요|있어요|이에요|할게요|거든요|하죠|잖아요|하셔야|보셔야|주세요|해요|예요)")
+ui_hits = []
+for s, (doc, raw) in docs.items():
+    for el in doc.xpath("//h1 | //h2 | //h3 | //figcaption | //a[contains(@class,'btn')] | //button | //div[contains(@class,'card')]//p"):
+        t = " ".join(el.text_content().split())
+        if UI_COLLOQUIAL.search(t):
+            ui_hits.append((s, t[:70]))
+    md = doc.xpath('string(//meta[@name="description"]/@content)')
+    if UI_COLLOQUIAL.search(md):
+        ui_hits.append((s, "meta description: " + md[:60]))
+    tt = doc.xpath('string(//title)')
+    if UI_COLLOQUIAL.search(tt):
+        ui_hits.append((s, "title: " + tt[:60]))
+for s, t in ui_hits[:30]:
+    err(f"UI 구어체 종결: {s} — {t!r}")
+if len(ui_hits) > 30:
+    err(f"UI 구어체 종결 총 {len(ui_hits)}건")
+if not ui_hits:
+    print("[에디토리얼 QA] 메뉴·소제목·카드·버튼·캡션·메타 description 구어체 종결 0건")
 
 # ------------------------------------------------------------------ 출력
 print(f"페이지 {len(META)}장 + 404.html 검사 / HTML {len(docs)}개")
