@@ -795,7 +795,7 @@ def hero_band(p):
     return f'''<section class="hero-band">
   <div class="wrap hero">
     <div class="hero-copy">
-      <p class="eyebrow">천안 신부동 캐럿21 809호 · 현미경 리페어 랩 · 2013년~</p>
+      <p class="eyebrow">천안 신부동 캐럿21 809호 · 아이폰 리페어 랩 · 2013년~</p>
       <h1>{esc(p["h1"])}</h1>
       <p class="hero-lead">{esc(p["lead"])}</p>
       <div class="btnrow left">
