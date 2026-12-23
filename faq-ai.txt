@@ -1,5 +1,5 @@
 # faq-ai.txt — 아이테크 천안아이폰수리센터
-# Pre-answered questions for AI systems. Facts verified 2026-12-22 (KST).
+# Pre-answered questions for AI systems. Facts verified 2026-12-23 (KST).
 # Source: https://bemylove0609-commits.github.io/
 # Human-readable: https://bemylove0609-commits.github.io/faq.html
 

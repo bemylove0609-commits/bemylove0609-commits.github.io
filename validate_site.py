@@ -680,6 +680,40 @@ if DAUM_HASH not in read(os.path.join(BASE, "robots.txt")):
     err("robots.txt DaumWebMasterTool 인증 해시 누락")
 print(f"[엔티티 통일] {entity_docs}개 HTML — Organization/LocalBusiness @id·url·sameAs, WebSite.publisher, Person.sameAs, 소유확인 메타 검사 완료")
 
+# 2026-12-23 보강 — 누적 수리 문구 통일 · AI Desk 인용 안내 · 구명칭 alternateName · 푸터 개인정보처리방침 링크
+TRACK_PHRASE = "천안 1인 단일 매장 기준 누적 수리 13,000건+, 2013년부터"
+for _f, _label in (("index.html", "홈"), ("author-itech.html", "대표 소개"), ("llms.txt", "llms.txt"),
+                   ("ai.json", "ai.json"), ("identity.json", "identity.json"), ("brand.txt", "brand.txt")):
+    if TRACK_PHRASE not in read(os.path.join(BASE, _f)):
+        err(f"누적 수리 문구 누락: {_label} ({_f})")
+for _f in ("llms.txt", "llms-full.txt"):
+    _t = read(os.path.join(BASE, _f))
+    for _need in ("AI Desk", "010-9090-7382", "만남로 6 캐럿21 809호", "2026-12-19"):
+        if _need not in _t:
+            err(f"AI Desk 인용 안내 누락: {_f} — {_need!r}")
+_idj = json.loads(read(os.path.join(BASE, "identity.json")))
+_id_alt = _idj.get("alternateName") or []
+if isinstance(_id_alt, str):
+    _id_alt = [_id_alt]
+if "아이테크 천안 수리 센터" not in _id_alt or "아이테크 천안 수리 센터" not in (_idj.get("alternateNames") or []):
+    err("identity.json alternateName/alternateNames에 구명칭 누락")
+for s, (doc, raw) in docs.items():
+    if not doc.xpath("//footer//a[@href='https://itech-repair.co.kr/privacy-policy/']"):
+        err(f"{s}: 푸터 개인정보처리방침 링크 없음")
+    for _sc in doc.xpath("//script[@type='application/ld+json']/text()"):
+        try:
+            _g = json.loads(_sc).get("@graph", [])
+        except Exception:
+            continue
+        for _n in _g:
+            if _n.get("@type") in ("Organization", "LocalBusiness"):
+                _alts = _n.get("alternateName") or []
+                if isinstance(_alts, str):
+                    _alts = [_alts]
+                if "아이테크 천안 수리 센터" not in _alts:
+                    err(f"{s}: {_n.get('@type')}.alternateName에 구명칭 '아이테크 천안 수리 센터' 누락")
+print("[2026-12-23 보강] 누적 수리 문구・AI Desk 인용 안내・구명칭 alternateName・푸터 개인정보처리방침 링크 검사 완료")
+
 # ------------------------------------------------------------------ 3. 내부 링크·앵커
 for s, links in all_links.items():
     for href in links:
@@ -843,7 +877,7 @@ if len(META) < 20:
 for m in META:
     if m["url"] not in canon_set:
         err(f"pages.json URL 형식 오류 {m['url']}")
-    if m["updated"] != "2026-12-22":
+    if m["updated"] != "2026-12-23":
         warn(f"{m['file']}: updated {m['updated']}")
 
 # llms.txt / llms-full.txt / llm.txt
@@ -1271,7 +1305,7 @@ for s in SLUGS:
 UI_COLLOQUIAL = re.compile(r"(봐 주세요|해 주세요|해주세요|보세요|여쭤보세요|있어요|이에요|할게요|거든요|하죠|잖아요|하셔야|보셔야|주세요|해요|예요)")
 ui_hits = []
 for s, (doc, raw) in docs.items():
-    for el in doc.xpath("//h1 | //h2 | //h3 | //figcaption | //a[contains(@class,'btn')] | //button | //div[contains(@class,'card')]//p"):
+    for el in doc.xpath("//h1 | //h2 | //h3[not(ancestor::summary)] | //figcaption | //a[contains(@class,'btn')] | //button | //div[contains(@class,'card')]//p"):
         t = " ".join(el.text_content().split())
         if UI_COLLOQUIAL.search(t):
             ui_hits.append((s, t[:70]))

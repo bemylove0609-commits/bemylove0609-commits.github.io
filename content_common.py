@@ -48,7 +48,7 @@ def faqs(items, heading="자주 묻는 질문", intro=""):
     if intro:
         out.append(f'<p>{intro}</p>')
     for q, a in items:
-        out.append(f"<details><summary>{q}</summary><p>{a}</p></details>")
+        out.append(f"<details><summary><h3>{q}</h3></summary><p>{a}</p></details>")
     out.append("</div>")
     return "\n".join(out)
 

@@ -2,7 +2,7 @@
 """핵심 수리 안내 6페이지: 액정, 배터리, 후판, 침수, 메인보드 전원, 데이터 복구."""
 from content_common import (PH, WP, img, tbl, faqs, kv, steps, notes, note, cards, cta, back)
 
-UPDATED = "2026-12-22"
+UPDATED = "2026-12-23"
 
 
 def lnk(slug, text):

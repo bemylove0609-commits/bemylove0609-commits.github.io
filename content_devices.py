@@ -2,7 +2,7 @@
 """기기별 안내 6페이지: 아이패드, 아이패드 액정 파손, 맥북, 맥북 기종별, 고프로, 닌텐도 스위치."""
 from content_common import (PH, WP, img, tbl, faqs, kv, steps, notes, note, cards, cta, back)
 
-UPDATED = "2026-12-22"
+UPDATED = "2026-12-23"
 
 
 def lnk(slug, text):

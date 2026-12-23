@@ -4,6 +4,7 @@
   "@id": "https://itech-repair.co.kr/#localbusiness",
   "name": "아이테크 천안아이폰수리센터",
   "legalName": "아이테크 천안아이폰수리센터",
+  "alternateName": "아이테크 천안 수리 센터",
   "alternateNames": [
     "i-Tech repair center",
     "i-Tech Cheonan iPhone Repair Center",
@@ -16,7 +17,7 @@
   },
   "url": "https://itech-repair.co.kr/",
   "officialWebsite": "https://itech-repair.co.kr/",
-  "description": "아이폰·아이패드·맥북·고프로·닌텐도 스위치 수리 전문점. 2013년부터 충남 천안시 동남구 신부동 같은 자리에서 대표 이동민이 1인 직접 수리. 액정·배터리·후판·충전·침수·메인보드(BGA)·데이터 복구. 보증 1달, 전국 택배 접수.",
+  "description": "아이폰·아이패드·맥북·고프로·닌텐도 스위치 수리 전문점. 천안 1인 단일 매장 기준 누적 수리 13,000건+, 2013년부터 충남 천안시 동남구 신부동 같은 자리에서 대표 이동민이 1인 직접 수리. 액정·배터리·후판·충전·침수·메인보드(BGA)·데이터 복구. 보증 1달, 전국 택배 접수.",
   "founder": {
     "@type": "Person",
     "@id": "https://bemylove0609-commits.github.io/#person",
@@ -118,6 +119,11 @@
       "@type": "PropertyValue",
       "name": "무료 점검",
       "value": "점검 무료, 수리 불가 시 기본 작업비·점검료 없음"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "누적 수리",
+      "value": "천안 1인 단일 매장 기준 누적 수리 13,000건+, 2013년부터"
     }
   ],
   "sameAs": [

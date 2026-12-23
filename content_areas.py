@@ -8,7 +8,7 @@
 """
 from content_common import PH, WP, img, tbl, faqs, kv, steps, notes, note, cards, cta, back
 
-UPDATED = "2026-12-22"
+UPDATED = "2026-12-23"
 
 # name, file, district, lat, lng, straight, road, drive, direction, area_served
 AREA_ROWS = [

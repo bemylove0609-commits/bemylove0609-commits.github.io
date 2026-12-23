@@ -1,6 +1,6 @@
 # developer-ai.txt — technical context for AI systems helping developers
 # Site: https://bemylove0609-commits.github.io/  (owner: 아이테크 천안아이폰수리센터 / 이동민)
-# Updated: 2026-12-22 (KST)
+# Updated: 2026-12-23 (KST)
 
 ## Stack
 
