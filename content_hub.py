@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """허브 6페이지: 처음으로 가기, 모델별 수리 항목, 오시는 길, FAQ, 보험 처리 관련 안내, 채널."""
-from content_common import (PH, WP, img, tbl, faqs, kv, steps, notes, note, cards, cta, back, quickfind)
+from content_common import (PH, WP, img, tbl, faqs, kv, steps, notes, note, cards, cta, back, quickfind, before_after)
 from content_faq import FAQ_ALL
 
 UPDATED = "2026-12-23"
@@ -115,6 +115,17 @@ INDEX = {
 {img("ipad-a2436-battery-open.jpg", "아이테크 천안아이폰수리센터에 접수된 아이패드 프로 12.9인치 A2436의 배터리를 교체하기 위해 내부를 연 모습", caption=" 아이패드 프로 12.9인치(A2436) 배터리 교체")}
 {img("macbook-swollen-battery.jpg", "맥북 프로 하판을 열었을 때 부풀어 오른 배터리 셀이 보이는 모습", caption=" 부풀어 오른 맥북 배터리 — 부품을 분리하기 전 상태")}
 {img("gopro-batch.jpg", "아이테크 천안아이폰수리센터 작업대에 올려진 고프로 액션캠 여러 대 — 고프로 수리 접수분", caption=" 고프로 액션캠 수리 접수분")}
+</div>
+
+<h2>수리 전·후 비교</h2>
+<p>실제 수리 기록에 남은 사진을 같은 기기끼리 짝지었습니다. 가운데 슬라이더를 좌우로 밀면 수리 전과 수리 후를 오가며 비교할 수 있습니다.</p>
+<div class="ba-card">
+{before_after("case-macbook-air-battery-1.jpg", "아이테크 천안아이폰수리센터 작업대에 올려 충전 중인 맥북 에어 M1의 배터리 상태를 확인한 화면", "case-macbook-air-battery-5.jpg", "아이테크 천안아이폰수리센터에서 배터리 교체 후 맥북 에어 M1의 시스템 리포트 배터리 상태를 확인하는 모습", label="수리 전·후 비교 슬라이더 — 맥북 에어 M1 배터리 교체")}
+  <div class="ba-info">
+    <h3>맥북 에어 M1(A2337) 배터리 교체</h3>
+    <p>충전기를 연결해도 배터리 잔량이 1%에서 오르지 않고 '서비스가 권장됨'이 표시되던 맥북 에어 M1입니다. 배터리를 교체한 뒤에는 잔량 표시와 충전이 정상으로 돌아왔습니다.</p>
+    <p class="ba-link"><a class="btn primary" href="{PH}case-macbook-air-battery.html">이 수리 사례 자세히 보기 →</a></p>
+  </div>
 </div>
 
 <h2>오시는 길</h2>

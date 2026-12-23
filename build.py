@@ -215,7 +215,41 @@ FOOTER_LINKS = [
 ]
 
 
-def footer_html(slug):
+MOBAR_ITEMS = [
+    # (라벨, href, 활성 키, 아이콘 svg path)
+    ("홈", ROOT, "home", '<path d="M3 10.8 12 3l9 7.8V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),
+    ("전화", "tel:" + TEL_INTL.replace("-", ""), "call", '<path d="M6.6 10.8a11.3 11.3 0 0 0 6.6 6.6l2.1-2.1a1 1 0 0 1 1.1-.2c1.1.4 2.4.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.5.6 3.6a1 1 0 0 1-.2 1.1z"/>'),
+    ("카톡", "https://pf.kakao.com/_EGlxan/chat", "talk", '<path d="M20.5 11.3c0-4.5-4.1-8.1-9.2-8.1s-9.2 3.6-9.2 8.1c0 4 3.2 7.3 7.5 7.9-.3 1.1-1 2.4-1.6 3-.2.2 0 .5.3.4 1.9-.5 3.9-1.9 5-3 .9.1 1.9.2 2.9.2 5.2 0 9.3-3.6 9.3-8.1z"/>'),
+    ("수리사례", ROOT + "cases.html", "cases", '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3.7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v.8M9 10h6M9 14h6M9 18h4"/>'),
+    ("오시는 길", ROOT + "visit.html", "visit", '<path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>'),
+]
+
+
+def mobar_html(active_key=""):
+    items = []
+    for label, href, key, path in MOBAR_ITEMS:
+        cur = ' aria-current="page"' if active_key and active_key == key else ""
+        cls = "mb" + (" mb-on" if active_key and active_key == key else "") + (" mb-call" if key == "call" else "")
+        if key == "talk":
+            extra = ' target="_blank" rel="noopener"'
+        else:
+            extra = ""
+        if key == "call":
+            aria = f' aria-label="전화 상담 {esc(TEL)}"'
+        elif key == "talk":
+            aria = ' aria-label="카카오톡 상담 (새 창)"'
+        else:
+            aria = ""
+        svg = (
+            f'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" '
+            f'stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">{path}</svg>'
+        )
+        items.append(f'<a class="{cls}" href="{href}"{cur}{extra}{aria}>{svg}<span>{esc(label)}</span></a>')
+    body = "".join(items)
+    return f'<nav class="mobar" aria-label="빠른 메뉴">{body}</nav>'
+
+
+def footer_html(slug, active_key=""):
     links = []
     for label, url in FOOTER_LINKS:
         if url.startswith("http"):
@@ -254,7 +288,8 @@ def footer_html(slug):
     이 홈페이지는 회원가입이나 개인정보 입력 없이 이용할 수 있습니다. 예약과 문의는 전화 또는 카카오톡·네이버 톡톡으로 받습니다.<br>
     © 2026 아이테크 천안아이폰수리센터. All rights reserved.
   </div>
-</footer>'''
+</footer>
+{mobar_html(active_key)}'''
 
 
 # ------------------------------------------------------------------ 구조화 데이터
@@ -680,7 +715,7 @@ def head_html(p, canonical, robots=None, jsonld=None, is_404=False, preload_img=
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E1F33">
 <meta name="google-site-verification" content="-XtlcKJPE5gcmYBiEQshGPLZocR4W26OSQh1jVn499o" />
 <meta name="naver-site-verification" content="8e4d35d8b62b9a0aa278cb8a8e189b25252e48b1" />
@@ -714,7 +749,7 @@ def head_html(p, canonical, robots=None, jsonld=None, is_404=False, preload_img=
 <meta name="ICBM" content="{LAT}, {LNG}">
 <link rel="icon" type="image/png" href="{ROOT}images/itech-icon.png">
 <link rel="apple-touch-icon" href="{ROOT}images/itech-icon.png">{preload}
-<link rel="stylesheet" href="{ROOT}assets/style.css?v=20261223a">{jsonld_html}
+<link rel="stylesheet" href="{ROOT}assets/style.css?v=20261223b">{jsonld_html}
 </head>'''
 
 
@@ -757,7 +792,6 @@ def hero_band(p):
     from PIL import Image
     with Image.open(os.path.join(BASE_DIR, "images", hero["img"])) as im:
         hw, hh = im.size
-    facts = "".join(f"<li>{esc(x)}</li>" for x in hero["facts"])
     return f'''<section class="hero-band">
   <div class="wrap hero">
     <div class="hero-copy">
@@ -769,12 +803,16 @@ def hero_band(p):
         <a class="btn kakao" href="https://pf.kakao.com/_EGlxan/chat" target="_blank" rel="noopener">카카오톡 상담</a>
         <a class="btn ghost" href="{ROOT}visit.html">오시는 길·택배</a>
       </div>
-      <ul class="hero-badges" aria-label="아이테크 천안아이폰수리센터 핵심 안내">{facts}</ul>
     </div>
     <figure class="hero-media">
       <img src="{ROOT}images/{hero["img"]}" alt="{esc(hero["alt"])}" width="{hw}" height="{hh}" fetchpriority="high" loading="eager" decoding="async">
       <figcaption>현미경과 인두기로 메인보드를 확인하는 작업대 — 아이테크 천안아이폰수리센터</figcaption>
     </figure>
+    <ul class="hero-stats" aria-label="아이테크 천안아이폰수리센터 핵심 숫자">
+      <li><b>리뷰 520건</b><span>네이버 플레이스 별점 4.89</span></li>
+      <li><b>13,000건+</b><span>천안 1인 단일 매장 기준 누적 수리</span></li>
+      <li><b>2013년부터</b><span>천안 신부동 같은 자리 13년 운영</span></li>
+    </ul>
   </div>
 </section>'''
 
@@ -808,7 +846,7 @@ def render_page(p):
 </article>
 </main>
 
-{footer_html(p.get("slug", ""))}
+{footer_html(p.get("slug", ""), active_key_for(p))}
 </body>
 </html>
 '''

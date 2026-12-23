@@ -43,24 +43,25 @@ nav.main a{display:block;color:#CBD9E8;font-size:15px;font-weight:600;letter-spa
 nav.main a:hover{color:#fff;background:rgba(255,255,255,.07);text-decoration:none}
 nav.main a[aria-current="page"]{color:#fff;background:rgba(1,112,185,.42);border-bottom-color:var(--accent)}
 
-/* ── 히어로 밴드 (첫 화면) ─────────────────────────────────── */
+/* ── 히어로 밴드 (첫 화면) — 깊은 다크 차콜 + 오렌지 포인트 1색 ───── */
 .hero-band{position:relative;overflow:hidden;color:#fff;border-bottom:4px solid var(--accent);
   background:
-    linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),
-    radial-gradient(900px 420px at 82% 18%,rgba(1,112,185,.4) 0%,rgba(1,112,185,0) 65%),
-    linear-gradient(128deg,#091625 0%,#0E1F33 46%,#0C3355 100%);
-  background-size:34px 34px,34px 34px,auto,auto}
-.hero{display:grid;grid-template-columns:1.06fr .94fr;gap:44px;align-items:center;max-width:1180px;padding-top:54px;padding-bottom:54px}
+    radial-gradient(760px 380px at 88% 4%,rgba(232,150,46,.18) 0%,rgba(232,150,46,0) 68%),
+    radial-gradient(620px 340px at 6% 100%,rgba(255,255,255,.045) 0%,rgba(255,255,255,0) 70%),
+    linear-gradient(140deg,#131417 0%,#191A1E 52%,#1F1C18 100%)}
+.hero{position:relative;display:grid;grid-template-columns:1.06fr .94fr;gap:26px 44px;align-items:center;max-width:1180px;padding-top:50px;padding-bottom:44px}
 .hero-copy h1{color:#fff;font-size:42px;line-height:1.26;margin:0 0 16px;letter-spacing:-.035em}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:5px 13px;border:1px solid rgba(232,150,46,.6);background:rgba(232,150,46,.14);border-radius:999px;color:#FFD79A;font-size:12.5px;font-weight:700;letter-spacing:.02em}
-.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:0 0 auto}
-.hero-lead{color:#C9DAEB;font-size:17px;line-height:1.78;margin:0 0 24px;max-width:600px}
-.hero-badges{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:22px 0 0}
-.hero-badges li{margin:0;padding:6px 12px;font-size:13px;font-weight:600;color:#EAF2F9;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-left:3px solid var(--accent);border-radius:6px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 14px;padding:0;border:0;background:none;border-radius:0;color:var(--accent);font-size:13.5px;font-weight:800;letter-spacing:.03em}
+.eyebrow::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--accent);flex:0 0 auto}
+.hero-lead{color:#C7CED8;font-size:17px;line-height:1.78;margin:0 0 24px;max-width:600px}
+.hero .btn.phone{padding:13px 26px;font-size:15.5px}
+.hero-stats{grid-column:1/-1;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 0;padding:0}
+.hero-stats li{margin:0;padding:16px 14px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:12px;text-align:center;line-height:1.3}
+.hero-stats b{display:block;font-size:27px;font-weight:800;color:#fff;letter-spacing:-.02em;line-height:1.25;white-space:nowrap}
+.hero-stats span{display:block;margin-top:3px;font-size:12.5px;font-weight:600;color:#B4BDC9;line-height:1.45;word-break:keep-all}
 .hero-media{margin:0;position:relative}
-.hero-media img{width:100%;display:block;border-radius:16px;border:1px solid rgba(255,255,255,.2);box-shadow:0 26px 60px rgba(0,0,0,.45)}
-.hero-media figcaption{margin-top:10px;text-align:right;font-size:12.5px;color:#9FB7CE;line-height:1.55}
+.hero-media img{width:100%;display:block;border-radius:16px;border:1px solid rgba(255,255,255,.16);box-shadow:0 26px 60px rgba(0,0,0,.5)}
+.hero-media figcaption{margin-top:10px;text-align:right;font-size:12.5px;color:#A2ACB9;line-height:1.55}
 
 /* ── 본문 기본 ──────────────────────────────────────────── */
 .breadcrumb{font-size:13px;color:#64748B;padding:18px 22px 0}
@@ -218,6 +219,38 @@ footer.site a{color:#8FC5EE}
 .copy{font-size:12.5px;color:#8DA3B9;margin-top:24px;line-height:1.7;border-top:1px solid rgba(255,255,255,.1);padding-top:16px}
 footer .copy{font-size:12.5px}
 
+/* ── 수리 전·후 비교 슬라이더 ────────────────────────────── */
+.ba-card{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:22px;align-items:center;margin:16px 0 10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.ba{--pos:50%;position:relative;overflow:hidden;border-radius:12px;background:#0C0D0F;aspect-ratio:4/3;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize}
+.ba-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ba-img.ba-after{clip-path:inset(0 0 0 var(--pos))}
+.ba-tag{position:absolute;top:12px;z-index:2;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;color:#fff;line-height:1.5;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.ba-tag-before{left:12px;background:#C2412D}
+.ba-tag-after{right:12px;background:#2E7D4F}
+.ba-hint{position:absolute;left:50%;top:13px;transform:translateX(-50%);z-index:2;padding:4px 12px;border-radius:999px;background:rgba(0,0,0,.66);color:#fff;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.55);pointer-events:none;z-index:2}
+.ba-knob{position:absolute;top:50%;left:var(--pos);transform:translate(-50%,-50%);z-index:3;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#1A1206;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.45);pointer-events:none}
+.ba-knob svg{width:22px;height:22px;display:block}
+.ba-range{position:absolute;inset:0;z-index:4;width:100%;height:100%;margin:0;padding:0;opacity:0;pointer-events:none;-webkit-appearance:none;appearance:none;background:transparent}
+.ba--drag .ba-knob{transform:translate(-50%,-50%) scale(1.06)}
+.ba:has(.ba-range:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.ba-info h3{margin:0 0 8px;font-size:19px;color:var(--navy);line-height:1.4}
+.ba-info p{margin:0 0 12px;font-size:15px;color:#3A4A5B;line-height:1.7}
+.ba-info .ba-link{margin:14px 0 0}
+
+/* ── 모바일 하단 플로팅 메뉴 바 (769px 이상 숨김) ─────────── */
+.mobar{display:none}
+@media (max-width:768px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .mobar{position:fixed;left:0;right:0;bottom:0;z-index:90;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#121418;border-top:1px solid rgba(255,255,255,.1);box-shadow:0 -8px 24px rgba(0,0,0,.28)}
+  .mobar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px;color:#B8C2CE;font-size:11px;font-weight:700;letter-spacing:-.01em;line-height:1.2;text-decoration:none;border-radius:8px}
+  .mobar a svg{width:21px;height:21px;display:block}
+  .mobar a:hover{text-decoration:none}
+  .mobar a.mb-on{color:var(--accent)}
+  .mobar a.mb-call{color:#1A1206;background:var(--accent);border-radius:10px;margin:0 2px;box-shadow:0 4px 12px rgba(232,150,46,.35)}
+  .mobar a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+}
+
 /* ── 반응형 ─────────────────────────────────────────────── */
 @media (max-width:1120px){
   .hd-hours{display:none}
@@ -230,6 +263,7 @@ footer .copy{font-size:12.5px}
   .hero-copy h1{font-size:34px}
   .hero-media{order:-1}
   .hero-media figcaption{text-align:left}
+  .ba-card{grid-template-columns:1fr;gap:14px;padding:10px}
   .two{grid-template-columns:1fr}
   .fgrid{grid-template-columns:1fr 1fr}
   .strip{grid-template-columns:repeat(3,1fr)}
@@ -268,7 +302,10 @@ footer .copy{font-size:12.5px}
   .breadcrumb{padding:14px 15px 0}
   .hero-copy h1{font-size:29px}
   .hero-lead{font-size:15.5px}
-  .hero-badges li{font-size:12px}
+  .hero-stats{gap:8px}
+  .hero-stats li{padding:11px 6px 10px;border-radius:10px}
+  .hero-stats b{font-size:15.5px;white-space:normal;letter-spacing:-.01em}
+  .hero-stats span{font-size:10.5px;margin-top:2px}
   .strip{grid-template-columns:repeat(2,1fr)}
   .strip div{border-left:0;border-top:1px solid var(--line-soft)}
   .strip div:nth-child(-n+2){border-top:0}

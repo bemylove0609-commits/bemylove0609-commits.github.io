@@ -111,6 +111,39 @@ def back(href="services.html", label="모델별 수리 항목 전체 보기"):
     return f'<p class="backlink"><a href="{PH}{href}">← {label}</a></p>'
 
 
+def before_after(before_name, before_alt, after_name, after_alt, label="수리 전·후 비교 슬라이더", hint="밀어서 비교"):
+    """같은 기기의 실제 수리 전·후 사진을 포개 놓고 좌우로 밀어 비교하는 슬라이더."""
+    bw, bh = dims(before_name)
+    aw, ah = dims(after_name)
+    knob = ('<span class="ba-knob" aria-hidden="true">'
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" '
+            'stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 7 4.5 12l5 5M14.5 7l5 5-5 5"/></svg></span>')
+    script = ('<script>(function(){var bs=document.querySelectorAll("[data-ba]");'
+              'for(var i=0;i<bs.length;i++){(function(b){if(b.getAttribute("data-ba-ready"))return;'
+              'b.setAttribute("data-ba-ready","1");var r=b.querySelector(".ba-range");if(!r)return;'
+              'function s(){b.style.setProperty("--pos",r.value+"%");}'
+              'function m(x){var c=b.getBoundingClientRect();if(!c.width)return;'
+              'r.value=Math.max(0,Math.min(100,Math.round((x-c.left)/c.width*100)));s();}'
+              'b.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"&&e.button!==0)return;'
+              'try{b.setPointerCapture(e.pointerId);}catch(err){}try{r.focus({preventScroll:true});}catch(err){}'
+              'b.classList.add("ba--drag");m(e.clientX);});'
+              'b.addEventListener("pointermove",function(e){if(b.classList.contains("ba--drag"))m(e.clientX);});'
+              'function e2(){b.classList.remove("ba--drag");}'
+              'b.addEventListener("pointerup",e2);b.addEventListener("pointercancel",e2);'
+              'r.addEventListener("input",s);r.addEventListener("change",s);s();})(bs[i]);}})();</script>')
+    return f'''<div class="ba" data-ba>
+  <img class="ba-img" src="{PH}images/{before_name}" alt="{before_alt}" width="{bw}" height="{bh}" loading="lazy" decoding="async">
+  <img class="ba-img ba-after" src="{PH}images/{after_name}" alt="{after_alt}" width="{aw}" height="{ah}" loading="lazy" decoding="async">
+  <span class="ba-tag ba-tag-before" aria-hidden="true">BEFORE</span>
+  <span class="ba-tag ba-tag-after" aria-hidden="true">AFTER</span>
+  <span class="ba-hint" aria-hidden="true">{hint}</span>
+  <span class="ba-line" aria-hidden="true"></span>
+  {knob}
+  <input class="ba-range" type="range" min="0" max="100" value="50" step="1" aria-label="{label}">
+</div>
+{script}'''
+
+
 def wp(url):
     """본진 링크. UTM은 build.py가 붙인다."""
     return url
