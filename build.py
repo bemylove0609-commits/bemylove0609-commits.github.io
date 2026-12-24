@@ -28,6 +28,12 @@ BIZ_URL = "https://itech-repair.co.kr/"
 BIZ_ID = BIZ_URL + "#localbusiness"
 ORG_ID = BIZ_URL + "#schema-publishing-organization"
 AUTHOR_URL = BIZ_URL + "author/dongmin/"  # 본진 저자 페이지(HTTP 200 확인, 2026-12-22)
+# GA4 측정 ID — 본진(itech-repair.co.kr) 홈 gtag.js에서 동일 값 확인(2026-12-24)
+GA4_ID = "G-HTK0D8Q9G7"
+# canonical을 본진에 양보하는 페이지: link canonical·hreflang은 본진 URL을 쓰고 사이트맵에서는 뺀다
+CANONICAL_TO_MAIN = {
+    "repair-price.html": BIZ_URL + "repair-price/",
+}
 ROOT = "/"
 UPDATED = "2026-12-23"
 TZ = timezone(timedelta(hours=9))
@@ -105,6 +111,23 @@ def canon_for(p):
     if p["file"] == "index.html":
         return SITE + "/"
     return SITE + "/" + p["file"]
+
+
+def canonical_link_for(p):
+    """<link rel="canonical"> 대상. 본진에 양보하는 페이지만 본진 URL, 나머지는 자기참조."""
+    return CANONICAL_TO_MAIN.get(p["file"], canon_for(p))
+
+
+GA4_SNIPPET = (
+    "<!-- Google tag (gtag.js) — 본진과 동일한 GA4 측정 ID -->\n"
+    '<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA4_ID + '"></script>\n'
+    "<script>\n"
+    "  window.dataLayer = window.dataLayer || [];\n"
+    "  function gtag(){dataLayer.push(arguments);}\n"
+    "  gtag('js', new Date());\n"
+    "  gtag('config', '" + GA4_ID + "');\n"
+    "</script>"
+)
 
 
 def root_for(p):
@@ -692,7 +715,8 @@ SERVICE_LIST = [
 ]
 
 # ------------------------------------------------------------------ HTML 조립
-def head_html(p, canonical, robots=None, jsonld=None, is_404=False, preload_img=None):
+def head_html(p, canonical, robots=None, jsonld=None, is_404=False, preload_img=None, link_canonical=None):
+    linkcanon = link_canonical or canonical
     title = esc(p["title"])
     desc = esc(p["desc"])
     lw, lh = IMG_META["itech-logo.png"]
@@ -703,8 +727,8 @@ def head_html(p, canonical, robots=None, jsonld=None, is_404=False, preload_img=
     if robots is None:
         robots = "noindex, follow" if is_404 else "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     hreflang = "" if is_404 else (
-        f'\n<link rel="alternate" hreflang="ko-KR" href="{canonical}">'
-        f'\n<link rel="alternate" hreflang="x-default" href="{canonical}">'
+        f'\n<link rel="alternate" hreflang="ko-KR" href="{linkcanon}">'
+        f'\n<link rel="alternate" hreflang="x-default" href="{linkcanon}">'
     )
     preload = f'\n<link rel="preload" as="image" href="{SITE}/images/{preload_img}" fetchpriority="high">' if preload_img else ""
     jsonld_html = ""
@@ -721,7 +745,7 @@ def head_html(p, canonical, robots=None, jsonld=None, is_404=False, preload_img=
 <meta name="naver-site-verification" content="8e4d35d8b62b9a0aa278cb8a8e189b25252e48b1" />
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{canonical}">{hreflang}
+<link rel="canonical" href="{linkcanon}">{hreflang}
 <link rel="alternate" type="application/rss+xml" title="아이테크 천안아이폰수리센터 RSS" href="{SITE}/feed.xml">
 <link rel="alternate" type="text/plain" title="llms.txt — AI용 사이트 안내" href="{SITE}/llms.txt">
 <link rel="alternate" type="text/plain" title="llms-full.txt — 전 페이지 안내" href="{SITE}/llms-full.txt">
@@ -750,6 +774,7 @@ def head_html(p, canonical, robots=None, jsonld=None, is_404=False, preload_img=
 <link rel="icon" type="image/png" href="{ROOT}images/itech-icon.png">
 <link rel="apple-touch-icon" href="{ROOT}images/itech-icon.png">{preload}
 <link rel="stylesheet" href="{ROOT}assets/style.css?v=20261223b">{jsonld_html}
+{GA4_SNIPPET}
 </head>'''
 
 
@@ -822,7 +847,7 @@ def render_page(p):
     body = p["body"].replace("{{R}}", ROOT).replace("{PH}", ROOT)
     body = add_utm(body, p.get("slug", ""))
     graph = build_graph(p)
-    head = head_html(p, canonical, jsonld=graph, preload_img=content_image(p))
+    head = head_html(p, canonical, jsonld=graph, preload_img=content_image(p), link_canonical=canonical_link_for(p))
     hdr = header_html(active_key_for(p))
     crumb = breadcrumb_html(p)
     if p["type"] == "home":
@@ -1259,10 +1284,10 @@ def developer_ai_txt():
 ## Stack
 
 - Static HTML, one file per page (root, flat .html), served by GitHub Pages from the account bemylove0609-commits, repository bemylove0609-commits.github.io (user site), branch main, folder /.
-- No framework, no build step at request time, no cookies, no login, no client-side routing, no analytics script.
-- Every page carries one JSON-LD `@graph` block (Organization, LocalBusiness with hasOfferCatalog, WebSite, Person, WebPage/ProfilePage/CollectionPage with datePublished·dateModified·primaryImageOfPage·speakable·mainEntity, BlogPosting for the 10 repair case articles, BreadcrumbList, Service, FAQPage, ItemList, HowTo as applicable) plus full OG/Twitter tags (image width/height/alt), theme-color, geo meta, ko-KR/x-default hreflang, llms.txt/llms-full.txt alternate links and a self-referencing canonical.
+- No framework, no build step at request time, no cookies, no login, no client-side routing. The only third-party script is the Google Analytics 4 tag (gtag.js, measurement ID G-HTK0D8Q9G7), the same property as the main site https://itech-repair.co.kr/.
+- Every page carries one JSON-LD `@graph` block (Organization, LocalBusiness with hasOfferCatalog, WebSite, Person, WebPage/ProfilePage/CollectionPage with datePublished·dateModified·primaryImageOfPage·speakable·mainEntity, BlogPosting for the 10 repair case articles, BreadcrumbList, Service, FAQPage, ItemList, HowTo as applicable) plus full OG/Twitter tags (image width/height/alt), theme-color, geo meta, ko-KR/x-default hreflang, llms.txt/llms-full.txt alternate links and a canonical link (self-referencing on every page except /repair-price.html, whose canonical points to https://itech-repair.co.kr/repair-price/).
 - robots meta: `index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1` (404 only: `noindex, follow`).
-- sitemap.xml includes Google image-sitemap entries (one real image per page, no placeholder).
+- sitemap.xml includes Google image-sitemap entries (one real image per page, no placeholder). It lists 52 pages; /repair-price.html is omitted because its canonical points to https://itech-repair.co.kr/repair-price/.
 - Single stylesheet: /assets/style.css (no external CSS or JS libraries).
 - Generated by a local Python script (build.py) from data/itech-store.json and content_*.py, and checked by validate_site.py before publishing.
 - The site is the account root user site: site root is https://bemylove0609-commits.github.io/ and every internal link is root-relative (starts with /).
@@ -1292,7 +1317,7 @@ def developer_ai_txt():
 
 ## Data and privacy
 
-- The site sets no cookies and runs no analytics script; it stores nothing about a visitor.
+- The site sets no cookies of its own and stores nothing about a visitor. Every page loads the Google Analytics 4 tag (G-HTK0D8Q9G7) shared with the main site https://itech-repair.co.kr/, which may set its own measurement cookies.
 - It publishes no customer names, phone numbers, order numbers or device identifiers. If a page appears to contain one, it is an error — report it to the shop (010-9090-7382).
 - Photos are the shop owner's own workbench photos, resized and with all EXIF metadata removed.
 
@@ -1488,6 +1513,8 @@ def sitemap_xml():
     parts = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
     for p in PAGES:
+        if p["file"] in CANONICAL_TO_MAIN:
+            continue  # canonical을 본진에 양보한 페이지는 사이트맵에서 제외
         loc = canon_for(p)
         img_fn = page_primary_image(p)
         img_alt = content_image_alt(p, img_fn) if img_fn != OG_IMAGE else None
@@ -1575,7 +1602,7 @@ def readme_md():
 | `robots.txt` · `robots-ai.txt` | 검색·AI 크롤러 허용 목록(봇 {len(BOTS)}종 + `*`) |
 | `llms.txt` · `llms-full.txt` · `llm.txt` | AI용 요약 / 전 페이지 요약 / 영문 축약 |
 | `ai.txt` · `ai.json` · `identity.json` · `brand.txt` · `faq-ai.txt` · `developer-ai.txt` | 허용·금지, 매장 신원, 표기 규칙, 사전 답변, 기술 문맥 |
-| `sitemap.xml` · `feed.xml` | 페이지 {len(PAGES)}개 사이트맵 / RSS 2.0 |
+| `sitemap.xml` · `feed.xml` | 사이트맵 {len(PAGES) - len(CANONICAL_TO_MAIN)}개(본진에 canonical을 양보한 `repair-price.html` 제외) / RSS 2.0 {len(PAGES)}개 |
 | `data/itech-store.json` | 매장 사실 단일 원본 (전화·주소·영업시간·정책·채널) |
 | `data/itech-places.csv` | 매장·주변 거점 좌표 |
 | `data/itech-pages.json` | 페이지 인벤토리 (빌드 시 content_*.py에서 생성) |

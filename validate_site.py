@@ -25,6 +25,11 @@ from PIL import Image
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://bemylove0609-commits.github.io"
+GA4_ID = "G-HTK0D8Q9G7"  # 본진(itech-repair.co.kr)과 동일한 GA4 측정 ID
+# canonical을 본진에 양보한 페이지(사이트맵 제외) — build.py의 CANONICAL_TO_MAIN과 동일하게 유지
+CANONICAL_TO_MAIN = {
+    "repair-price.html": "https://itech-repair.co.kr/repair-price/",
+}
 BIZ_URL = "https://itech-repair.co.kr/"
 BIZ_ID = BIZ_URL + "#localbusiness"
 ORG_ID = BIZ_URL + "#schema-publishing-organization"
@@ -153,14 +158,15 @@ for s in SLUGS:
     if meta and desc != meta.get("desc", desc):
         pass
 
-    # canonical
+    # canonical — repair-price.html은 본진 URL로 양보(2026-12-24), 나머지는 자기참조
     canon = doc.xpath("string(//link[@rel='canonical']/@href)").strip()
     if is404:
         exp = SITE + "/404.html"
     else:
         exp = meta["url"]
-    if canon != exp:
-        err(f"{s}: canonical 불일치 {canon!r} != {exp!r}")
+    exp_link = CANONICAL_TO_MAIN.get(s, exp)
+    if canon != exp_link:
+        err(f"{s}: canonical 불일치 {canon!r} != {exp_link!r}")
 
     # robots — 색인 페이지는 리치 스니펫 지시문까지, 404는 noindex
     robots = doc.xpath("string(//meta[@name='robots']/@content)").strip()
@@ -209,7 +215,7 @@ for s in SLUGS:
     if not is404:
         for hl in ("ko-KR", "x-default"):
             hv = doc.xpath(f"string(//link[@rel='alternate'][@hreflang='{hl}']/@href)").strip()
-            if hv != exp:
+            if hv != exp_link:
                 err(f"{s}: hreflang {hl} 없음/불일치")
     if not doc.xpath("//link[@rel='author']/@href"):
         err(f"{s}: rel=author 없음")
@@ -217,6 +223,7 @@ for s in SLUGS:
         err(f"{s}: icon/apple-touch-icon 없음")
     if not doc.xpath("//link[@rel='stylesheet']/@href"):
         err(f"{s}: stylesheet 없음")
+
 
     # JSON-LD
     scripts = doc.xpath("//script[@type='application/ld+json']/text()")
@@ -620,6 +627,30 @@ for s in SLUGS:
     links = doc.xpath("//a/@href")
     all_links[s] = links
 
+# ------------------------------------------------------------------ 2a. GA4(gtag.js) 검사 — 53p + 404
+# 모든 HTML의 <head> 안에 본진(itech-repair.co.kr)과 동일한 G-HTK0D8Q9G7 표준 스니펫이 1회만, 중복 0건
+ga_ok = 0
+for s, (doc, raw) in docs.items():
+    ga_src = doc.xpath("//head/script[@src='https://www.googletagmanager.com/gtag/js?id=" + GA4_ID + "']")
+    if len(ga_src) != 1:
+        err(f"{s}: GA4 gtag.js 스크립트 {len(ga_src)}개 (head 안에 1개여야 함)")
+    ga_inline = [t for t in doc.xpath("//head/script[not(@src)]/text()") if f"gtag('config', '{GA4_ID}')" in t]
+    if len(ga_inline) != 1:
+        err(f"{s}: GA4 config 인라인 스크립트 {len(ga_inline)}개 (head 안에 1개여야 함)")
+    if "gtag('js', new Date());" not in "".join(ga_inline):
+        err(f"{s}: GA4 gtag('js', new Date()) 누락")
+    if "dataLayer" not in "".join(ga_inline):
+        err(f"{s}: GA4 dataLayer 초기화 누락")
+    if raw.count(GA4_ID) != 2:
+        err(f"{s}: GA4 측정 ID {raw.count(GA4_ID)}회 (스크립트 src·config 각 1회, 총 2회여야 함)")
+    if raw.count("googletagmanager.com/gtag/js") != 1:
+        err(f"{s}: gtag.js 참조 {raw.count('googletagmanager.com/gtag/js')}회 (1회여야 함)")
+    for other in set(re.findall(r"G-[A-Z0-9]{8,}", raw)) - {GA4_ID}:
+        err(f"{s}: 다른 GA4 측정 ID 혼입 {other}")
+    if len(ga_src) == 1 and len(ga_inline) == 1:
+        ga_ok += 1
+print(f"[GA4] {ga_ok}/{len(docs)}개 HTML — head 안 표준 gtag.js({GA4_ID}) 1회·중복 0건")
+
 # ------------------------------------------------------------------ 2b. 엔티티(@id·url) 본진 워드프레스 통일 검사
 OLD_ENTITY_IDS = (SITE + "/#itech", SITE + "/#org")
 EXPECTED_SAMEAS = [c["url"] for c in STORE["channels"]] + [SITE + "/"]
@@ -863,10 +894,14 @@ except Exception as e:
     items, feed_links = [], []
 
 canon_set = {m["url"] for m in META}
-if len(locs) != len(META) or set(locs) != canon_set:
-    err(f"sitemap.xml URL 불일치: {len(locs)}개 / 페이지 {len(META)}개")
-if len(sm_imgs) != len(META):
-    err(f"sitemap.xml image:image 수 {len(sm_imgs)} != 페이지 {len(META)}")
+sitemap_set = {m["url"] for m in META if m["file"] not in CANONICAL_TO_MAIN}
+if len(locs) != len(sitemap_set) or set(locs) != sitemap_set:
+    err(f"sitemap.xml URL 불일치: {len(locs)}개 / 기대 {len(sitemap_set)}개")
+if len(sm_imgs) != len(sitemap_set):
+    err(f"sitemap.xml image:image 수 {len(sm_imgs)} != 기대 {len(sitemap_set)}")
+for u in CANONICAL_TO_MAIN.values():
+    if u in locs:
+        err(f"sitemap.xml에 본진 canonical 양보 URL 직접 등재: {u}")
 if len(feed_links) != len(META) or set(feed_links) != canon_set:
     err(f"feed.xml link 불일치: {len(feed_links)} / {len(META)}")
 print(f"[사이트맵/피드] sitemap {len(locs)} URL · image:image {len(sm_imgs)}개 · feed {len(feed_links)} item 검증")

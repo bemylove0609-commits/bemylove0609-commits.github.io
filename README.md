@@ -18,7 +18,7 @@
 | `robots.txt` · `robots-ai.txt` | 검색·AI 크롤러 허용 목록(봇 20종 + `*`) |
 | `llms.txt` · `llms-full.txt` · `llm.txt` | AI용 요약 / 전 페이지 요약 / 영문 축약 |
 | `ai.txt` · `ai.json` · `identity.json` · `brand.txt` · `faq-ai.txt` · `developer-ai.txt` | 허용·금지, 매장 신원, 표기 규칙, 사전 답변, 기술 문맥 |
-| `sitemap.xml` · `feed.xml` | 페이지 53개 사이트맵 / RSS 2.0 |
+| `sitemap.xml` · `feed.xml` | 사이트맵 52개(본진에 canonical을 양보한 `repair-price.html` 제외) / RSS 2.0 53개 |
 | `data/itech-store.json` | 매장 사실 단일 원본 (전화·주소·영업시간·정책·채널) |
 | `data/itech-places.csv` | 매장·주변 거점 좌표 |
 | `data/itech-pages.json` | 페이지 인벤토리 (빌드 시 content_*.py에서 생성) |
