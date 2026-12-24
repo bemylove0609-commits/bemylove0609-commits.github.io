@@ -789,7 +789,7 @@ def head_html(p, canonical, robots=None, jsonld=None, is_404=False, preload_img=
 <meta name="ICBM" content="{LAT}, {LNG}">
 <link rel="icon" type="image/png" href="{ROOT}images/itech-icon.png">
 <link rel="apple-touch-icon" href="{ROOT}images/itech-icon.png">{preload}
-<link rel="stylesheet" href="{ROOT}assets/style.css?v=20261224b">{jsonld_html}
+<link rel="stylesheet" href="{ROOT}assets/style.css?v=20261224c">{jsonld_html}
 {GA4_SNIPPET}
 </head>'''
 
