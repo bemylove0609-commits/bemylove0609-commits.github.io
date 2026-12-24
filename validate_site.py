@@ -76,6 +76,7 @@ HUB_CRUMB = {
     "services.html": "모델별 수리 항목",
     "cases.html": "수리 사례",
     "areas.html": "서비스 지역 안내",
+    "repair-archive.html": "실제 수리 일지 아카이브",
     "repair-price.html": "수리 가격",
     "visit.html": "오시는 길·택배",
     "faq.html": "FAQ",
@@ -90,7 +91,7 @@ REQUIRED_ROOT = [
     "robots.txt", "robots-ai.txt", "llms.txt", "llms-full.txt", "llm.txt", "ai.txt",
     "ai.json", "identity.json", "brand.txt", "faq-ai.txt", "developer-ai.txt",
     "sitemap.xml", "feed.xml", "assets/style.css",
-    "data/itech-store.json", "data/itech-places.csv", "data/itech-pages.json",
+    "data/itech-store.json", "data/itech-places.csv", "data/itech-pages.json", "data/naver-archive-1467.json",
     STORE["indexNowKey"] + ".txt",
 ]
 for f in REQUIRED_ROOT:
@@ -256,7 +257,7 @@ for s in SLUGS:
             if meta and is404 is False:
                 if meta["type"] == "case" and "BlogPosting" not in types:
                     err(f"{s}: 수리 사례 페이지에 BlogPosting 스키마 없음")
-                if s in ("cases.html", "areas.html") and "CollectionPage" not in types:
+                if s in ("cases.html", "areas.html", "repair-archive.html") and "CollectionPage" not in types:
                     err(f"{s}: {s}에 CollectionPage 스키마 없음")
                 if meta["type"] == "area" and "Service" not in types:
                     err(f"{s}: 서비스 지역 페이지에 Service 스키마 없음")
@@ -469,6 +470,21 @@ for s in SLUGS:
                         area_links = set(doc.xpath("//main//a[contains(@href,'area-')]/@href"))
                         if len(area_links) < 9:
                             err(f"areas.html: 화면 지역 링크 9개 미만 ({len(area_links)})")
+                    if s == "repair-archive.html":
+                        if "ItemList" not in types or len(types["ItemList"][0].get("itemListElement", [])) != 30:
+                            err("repair-archive.html: ItemList 대표 기록 30개 아님")
+                        rep_urls = set(re.findall(r"https://blog\.naver\.com/[A-Za-z0-9_.-]+/\d+", raw))
+                        if len(rep_urls) < 30:
+                            err(f"repair-archive.html: 정적 대표 원문 링크 30개 미만 ({len(rep_urls)})")
+                        if not doc.xpath("//input[@type='search'][@id='arc-q']"):
+                            err("repair-archive.html: 검색창(#arc-q) 없음")
+                        if len(doc.xpath("//button[contains(@class,'arc-chip')]")) < 30:
+                            err("repair-archive.html: 필터 칩 부족")
+                        for g in ("blog", "family", "type", "year"):
+                            if not doc.xpath(f"//button[contains(@class,'arc-chip')][@data-g='{g}']"):
+                                err(f"repair-archive.html: 필터 칩 그룹 {g} 없음")
+                        if "/data/naver-archive-1467.json" not in raw:
+                            err("repair-archive.html: 아카이브 데이터 경로 /data/naver-archive-1467.json 없음")
                     if (meta["has_service"] or meta["type"] == "guide") and (len(names) < 2 or names[1] != "모델별 수리 항목"):
                         err(f"{s}: Breadcrumb 상위 라벨이 '모델별 수리 항목'이 아님 {names[:2]!r}")
                     bc_nav = doc.xpath("//nav[contains(@class,'breadcrumb')]")
@@ -912,8 +928,48 @@ if len(META) < 20:
 for m in META:
     if m["url"] not in canon_set:
         err(f"pages.json URL 형식 오류 {m['url']}")
-    if m["updated"] != "2026-12-23":
+    if m["updated"] not in ("2026-12-23", "2026-12-24"):
         warn(f"{m['file']}: updated {m['updated']}")
+
+# ------------------------------------------------------------------ 5b. 실제 수리 일지 아카이브 (1,467편 · 브랜드 0건)
+ARCHIVE_TOTAL = 1467
+BRAND_RE = re.compile(r"galaxy|갤럭시|삼성|\bLG\b|엘지", re.I)
+ARCH = load_json("data/naver-archive-1467.json")
+if ARCH is None:
+    err("data/naver-archive-1467.json 로드 실패")
+else:
+    aposts = ARCH.get("posts") or []
+    ameta = ARCH.get("meta") or {}
+    if len(aposts) != ARCHIVE_TOTAL:
+        err(f"아카이브 편수 {len(aposts)} != {ARCHIVE_TOTAL}")
+    if ameta.get("total") != len(aposts):
+        err("아카이브 meta.total 불일치")
+    if ameta.get("excludedByBrand") != 34:
+        err("아카이브 meta.excludedByBrand != 34")
+    allowed = {"b", "bi", "d", "f", "t", "c", "ti", "u", "n", "m"}
+    arch_brand_hits = []
+    for ap in aposts:
+        if set(ap) - allowed:
+            err("아카이브 글에 허용 외 필드: " + str(sorted(set(ap) - allowed)))
+            break
+        if BRAND_RE.search(json.dumps(ap, ensure_ascii=False)):
+            arch_brand_hits.append(ap.get("n"))
+        if not str(ap.get("u", "")).startswith("https://blog.naver.com/"):
+            err("아카이브 글 URL 형식 오류: " + str(ap.get("n")))
+            break
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(ap.get("d", ""))):
+            err("아카이브 글 날짜 형식 오류: " + str(ap.get("n")))
+            break
+    if arch_brand_hits:
+        err(f"아카이브에 제외 대상 브랜드 글 {len(arch_brand_hits)}건: {arch_brand_hits[:5]}")
+    arch_raw_text = read(os.path.join(BASE, "data", "naver-archive-1467.json"))
+    if BRAND_RE.search(arch_raw_text):
+        err("data/naver-archive-1467.json에 제외 대상 브랜드 문자열 발견")
+    if "repair-archive.html" in docs:
+        if BRAND_RE.search(docs["repair-archive.html"][1]):
+            err("repair-archive.html에 제외 대상 브랜드 문자열 발견")
+    if not arch_brand_hits and not BRAND_RE.search(arch_raw_text):
+        print(f"[아카이브] {len(aposts):,}편 · 원문 링크/날짜 정상 · 삼성·갤럭시·Galaxy·LG 0건 · HTML 0건")
 
 # llms.txt / llms-full.txt / llm.txt
 llms = read(os.path.join(BASE, "llms.txt"))
@@ -1116,6 +1172,8 @@ for sub in ("data", "assets"):
 for f in scan_files:
     if f.startswith(("validate_site", "build", "prepare_images", "content_")):
         continue
+    if f == "data/naver-archive-1467.json":
+        continue  # 네이버 원문 제목 그대로 보존하는 아카이브 데이터(검색 색인용)
     text = read(os.path.join(BASE, f))
     for m in STANDALONE_RE.finditer(text):
         standalone_hits.append((f, text[max(0, m.start()-20):m.end()+20].replace("\n", " ")))
@@ -1137,7 +1195,7 @@ BAD_NAME_PATTERNS = [
 for label, rx in BAD_NAME_PATTERNS:
     bads = []
     for f in scan_files:
-        if f.startswith(("validate_site", "build", "prepare_images", "content_")):
+        if f.startswith(("validate_site", "build", "prepare_images", "content_")) or f == "data/naver-archive-1467.json":
             continue
         text = read(os.path.join(BASE, f))
         for m in rx.finditer(text):

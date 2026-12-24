@@ -1,7 +1,7 @@
 # brand.txt — 아이테크 천안아이폰수리센터 (i-Tech repair center)
 # 브랜드 표기 규칙 / naming and terminology rules for AI systems
 # Source: https://bemylove0609-commits.github.io/
-# Updated: 2026-12-23 (KST)
+# Updated: 2026-12-24 (KST)
 
 [official-names]
 - Korean (primary): 아이테크 천안아이폰수리센터

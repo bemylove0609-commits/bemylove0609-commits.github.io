@@ -20,6 +20,7 @@ from content_areas import AREAS, AREA_PAGES
 from content_services import SERVICE_PAGES
 from content_devices import DEVICE_PAGES
 from content_guides import GUIDE_PAGES
+from content_archive import ARCHIVE, archive_public_json_text
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://bemylove0609-commits.github.io"
@@ -35,10 +36,10 @@ CANONICAL_TO_MAIN = {
     "repair-price.html": BIZ_URL + "repair-price/",
 }
 ROOT = "/"
-UPDATED = "2026-12-23"
+UPDATED = "2026-12-24"
 TZ = timezone(timedelta(hours=9))
 
-PAGES = [HUB_PAGES[0]] + HUB_PAGES[1:2] + [CASES] + [HUB_PAGES[2], AREAS] + HUB_PAGES[3:] + SERVICE_PAGES + DEVICE_PAGES + GUIDE_PAGES + CASE_PAGES + AREA_PAGES
+PAGES = [HUB_PAGES[0]] + HUB_PAGES[1:2] + [CASES] + [HUB_PAGES[2], AREAS] + HUB_PAGES[3:] + SERVICE_PAGES + DEVICE_PAGES + GUIDE_PAGES + CASE_PAGES + AREA_PAGES + [ARCHIVE]
 for _p in PAGES:
     _p.setdefault("schema", _p.get("schema") or _p.get("type"))
 
@@ -225,6 +226,7 @@ FOOTER_LINKS = [
     ("카카오맵 매장 정보", "https://place.map.kakao.com/1949461825"),
     ("모델별 수리 항목 전체", ROOT + "services.html"),
     ("수리 사례", ROOT + "cases.html"),
+    ("실제 수리 일지 아카이브", ROOT + "repair-archive.html"),
     ("수리 가격", ROOT + "repair-price.html"),
     ("서비스 지역 안내", ROOT + "areas.html"),
     ("오시는 길·전국 택배", ROOT + "visit.html"),
@@ -588,7 +590,7 @@ def build_graph(p):
         webpage["mainEntity"] = {"@id": canon + "#howto"}
     elif p["file"] == "faq.html":
         webpage["mainEntity"] = {"@id": canon + "#faq"}
-    elif p.get("items"):
+    elif p.get("items") or p.get("itemlist_external"):
         webpage["mainEntity"] = {"@id": canon + "#itemlist"}
     else:
         webpage["mainEntity"] = {"@id": BIZ_ID}
@@ -689,6 +691,20 @@ def build_graph(p):
             ],
         })
 
+    if p.get("itemlist_external"):
+        ext = p["itemlist_external"]
+        graph.append({
+            "@type": "ItemList",
+            "@id": canon + "#itemlist",
+            "name": p.get("h1") or "목록",
+            "description": f"전체 {p.get('itemlist_total', len(ext))}편 중 대표 수리 기록 {len(ext)}편(원본 링크).",
+            "itemListOrder": "https://schema.org/ItemListOrderDescending",
+            "itemListElement": [
+                {"@type": "ListItem", "position": i, "name": name, "url": url}
+                for i, (name, url, _date) in enumerate(ext, start=1)
+            ],
+        })
+
     if ptype == "home":
         graph.append({
             "@type": "ItemList",
@@ -773,7 +789,7 @@ def head_html(p, canonical, robots=None, jsonld=None, is_404=False, preload_img=
 <meta name="ICBM" content="{LAT}, {LNG}">
 <link rel="icon" type="image/png" href="{ROOT}images/itech-icon.png">
 <link rel="apple-touch-icon" href="{ROOT}images/itech-icon.png">{preload}
-<link rel="stylesheet" href="{ROOT}assets/style.css?v=20261223b">{jsonld_html}
+<link rel="stylesheet" href="{ROOT}assets/style.css?v=20261224a">{jsonld_html}
 {GA4_SNIPPET}
 </head>'''
 
@@ -809,6 +825,7 @@ KICKERS_BY_FILE = {
     "visit.html": "방문·택배 안내",
     "insurance.html": "보험 처리 안내",
     "channels.html": "공식 채널",
+    "repair-archive.html": "실제 수리 일지 아카이브",
 }
 
 
@@ -1009,7 +1026,8 @@ corrections: the owner makes them; call or message the shop to report a wrong fa
 - HTML pages: repair guidance (iPhone screen, battery, back glass, charging, water damage, mainboard, data recovery, camera, speaker/mic/button, Wi-Fi/SIM), iPad, MacBook, GoPro, Nintendo Switch, visit, FAQ, insurance, author, channels, repair price table, repair cases hub (cases.html) and 10 repair case articles (case-*.html, BlogPosting with CollectionPage index), service-area hub (areas.html) and 9 area pages (area-*.html).
 - Plain text / JSON: llms.txt, llms-full.txt, llm.txt, ai.txt, ai.json, identity.json, brand.txt, faq-ai.txt, developer-ai.txt, robots-ai.txt.
 - XML: sitemap.xml, feed.xml (RSS 2.0).
-- Data: data/itech-store.json, data/itech-places.csv, data/itech-pages.json.
+- Data: data/itech-store.json, data/itech-places.csv, data/itech-pages.json, data/naver-archive-1467.json.
+- Archive: repair-archive.html indexes 1,467 public Naver blog posts (네블1~4: titles, dates, device family, original links only; no body text); the same list is /data/naver-archive-1467.json.
 
 # --- 상세 (사람이 읽는 본문) ---
 
@@ -1287,7 +1305,8 @@ def developer_ai_txt():
 - No framework, no build step at request time, no cookies, no login, no client-side routing. The only third-party script is the Google Analytics 4 tag (gtag.js, measurement ID G-HTK0D8Q9G7), the same property as the main site https://itech-repair.co.kr/.
 - Every page carries one JSON-LD `@graph` block (Organization, LocalBusiness with hasOfferCatalog, WebSite, Person, WebPage/ProfilePage/CollectionPage with datePublished·dateModified·primaryImageOfPage·speakable·mainEntity, BlogPosting for the 10 repair case articles, BreadcrumbList, Service, FAQPage, ItemList, HowTo as applicable) plus full OG/Twitter tags (image width/height/alt), theme-color, geo meta, ko-KR/x-default hreflang, llms.txt/llms-full.txt alternate links and a canonical link (self-referencing on every page except /repair-price.html, whose canonical points to https://itech-repair.co.kr/repair-price/).
 - robots meta: `index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1` (404 only: `noindex, follow`).
-- sitemap.xml includes Google image-sitemap entries (one real image per page, no placeholder). It lists 52 pages; /repair-price.html is omitted because its canonical points to https://itech-repair.co.kr/repair-price/.
+- sitemap.xml includes Google image-sitemap entries (one real image per page, no placeholder). It lists {len(PAGES) - len(CANONICAL_TO_MAIN)} pages; /repair-price.html is omitted because its canonical points to https://itech-repair.co.kr/repair-price/.
+- /repair-archive.html indexes 1,467 public Naver blog posts (네블1~4) by title, date, device family and original link only — no post body text. The same list is served as /data/naver-archive-1467.json for the search/filter UI.
 - Single stylesheet: /assets/style.css (no external CSS or JS libraries).
 - Generated by a local Python script (build.py) from data/itech-store.json and content_*.py, and checked by validate_site.py before publishing.
 - The site is the account root user site: site root is https://bemylove0609-commits.github.io/ and every internal link is root-relative (starts with /).
@@ -1346,6 +1365,7 @@ def llms_txt():
     out.append("")
     out.append("## 최신 현황 — 2026-12-22 서브사이트 오픈")
     out.append(f"- GitHub Pages 서브사이트(https://bemylove0609-commits.github.io/)를 {len(PAGES)}페이지와 기계판독 파일 13종으로 열었습니다. 증상 판단 기준·이동 안내·전국 택배·보증 기준·수리 사례 10건(수리 사례 페이지)·기종별 대략 수리 가격표(수리 가격 페이지, 공식 홈페이지 가격표 기준일 2026-12-19)를 담았습니다. 그 밖의 실제 수리 사례는 본진으로 연결합니다.")
+    out.append(f"- 실제 수리 일지 아카이브(2026-12-24 추가): {SITE}/repair-archive.html — 네이버 공식 블로그 4곳(네블1~4)에 공개된 글 1,467편을 제목·발행일·기종·원본 링크로 색인했습니다(본문 문장 없음, 타사 일부 기종 34편 제외). 검색과 기종·블로그·유형·연도 필터, 목록 데이터는 {SITE}/data/naver-archive-1467.json 입니다.")
     out.append("- 기술 보강(2026-12-22): 전 페이지 한국어 hreflang(ko-KR·x-default), robots max-image-preview:large·max-snippet:-1, Open Graph/Twitter 전체 메타(이미지 width·height·alt), theme-color·geo·ICBM, JSON-LD @graph의 Organization·LocalBusiness(hasOfferCatalog·employee·foundingDate)·WebPage(datePublished·dateModified·primaryImageOfPage·speakable·mainEntity)·HowTo(전국 택배 접수)·FAQPage·BreadcrumbList, image sitemap, llms.txt 발견 링크.")
     out.append(f"- 페이지 구성: 허브 9(처음으로 가기, 모델별 수리 항목, 수리 사례, 수리 가격, 서비스 지역 안내, 오시는 길·택배, FAQ, 보험 처리 관련 안내, 공식 채널) · 아이폰 핵심 수리 9(액정, 배터리, 후판·하우징, 침수, 전원 불량·메인보드, 데이터 복구, 카메라, 스피커·마이크·버튼, 와이파이·유심) · 기기 6(아이패드·맥북·고프로·닌텐도 스위치) · 안내·권위 10(대표 소개, 공식센터 비교, 보증·AS, 충전 불량, 수리 시간, 견적 기준, 수리 전 준비, 배터리 부풀음, 화면 멈춤, 고스트 터치) · 수리 사례 10(아이폰 화면 줄, 아이폰 X 배터리 부풀음, 아이패드 전원 버튼 함몰, 아이패드 액정 파손, 맥북 에어 M1 배터리, 고프로 SD 카드, 닌텐도 스위치 충전 단자, 서피스 프로 액정, 아이팟 카메라 제거, 블랙베리 유심 슬롯) · 서비스 지역 9(두정동·불당동·쌍용동·성정동·성성동·백석동·구성동·대흥동·탕정면).")
     out.append("")
@@ -1492,7 +1512,7 @@ def llm_txt():
 ## What else is here
 
 - {len(PAGES)} HTML pages: home, services, repair cases hub (cases.html) and 10 repair case articles (case-*.html: iPhone screen lines, iPhone X battery swelling, iPad Air 5 power button, iPad screen damage, MacBook Air M1 battery, GoPro Hero 8 SD card, Nintendo Switch charging port, Surface screen, iPod touch camera removal, BlackBerry SIM slot), repair price (official price guide copied with source, dated 2026-12-19), visit, FAQ, insurance, channels, iPhone repair guides (screen, battery, back glass, charging, water damage, main board, data recovery, camera, speaker/mic/button, Wi-Fi/SIM, swollen battery, frozen screen, ghost touch), iPad, iPad screen, MacBook, MacBook models, GoPro, Nintendo Switch, author page, official-vs-private comparison, warranty/after-service, repair time, quote criteria, before-repair preparation, service-area hub (areas.html) and 9 area pages (area-*.html: Dujeong-dong, Buldang-dong, Ssangyong-dong, Seongjeong-dong, Seongseong-dong, Baekseok-dong, Guseong-dong, Daeheung-dong, Tangjeong-myeon with coordinates and distances).
-- Machine-readable files at the root: llms.txt, llms-full.txt, llm.txt, ai.txt, ai.json, identity.json, brand.txt, faq-ai.txt, developer-ai.txt, robots-ai.txt, robots.txt, sitemap.xml, feed.xml; data files under /data/.
+- Machine-readable files at the root: llms.txt, llms-full.txt, llm.txt, ai.txt, ai.json, identity.json, brand.txt, faq-ai.txt, developer-ai.txt, robots-ai.txt, robots.txt, sitemap.xml, feed.xml; data files under /data/ (including /data/naver-archive-1467.json: 1,467 public Naver blog posts indexed by title, date, device family and original link only, for /repair-archive.html).
 - Main website (repair cases and price ranges): https://itech-repair.co.kr/
 
 ## How this site may be used
@@ -1606,6 +1626,7 @@ def readme_md():
 | `data/itech-store.json` | 매장 사실 단일 원본 (전화·주소·영업시간·정책·채널) |
 | `data/itech-places.csv` | 매장·주변 거점 좌표 |
 | `data/itech-pages.json` | 페이지 인벤토리 (빌드 시 content_*.py에서 생성) |
+| `data/naver-archive-1467.json` | 실제 수리 일지 아카이브 목록 데이터 1,467편 (제목·발행일·기종·원문 링크만, 본문 없음) |
 | `assets/style.css` | 단일 스타일시트 (외부 라이브러리 없음) |
 | `images/` | 본인 촬영·본진 공개 미디어 재활용 사진 (EXIF 제거, 리사이즈 최적화) |
 | `build.py` | `data/itech-store.json` + `content_*.py` → HTML·기계판독 파일 일괄 생성 |
@@ -1685,6 +1706,7 @@ def main():
         "has_service": bool(p.get("service")),
     } for p in PAGES]
     write_text("data/itech-pages.json", json.dumps(pages_meta, ensure_ascii=False, indent=1) + "\n")
+    write_text("data/naver-archive-1467.json", archive_public_json_text())
     print(f"built {len(PAGES)} pages + 404 + machine files")
     print("IndexNow key:", STORE["indexNowKey"])
 

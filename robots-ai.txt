@@ -1,6 +1,6 @@
 # robots-ai.txt — 아이테크 천안아이폰수리센터 (i-Tech repair center)
 # AI crawler access, robots.txt syntax. Mirrors https://bemylove0609-commits.github.io/robots.txt
-# Updated: 2026-12-23 (KST). The site is public and free to read, quote and cite.
+# Updated: 2026-12-24 (KST). The site is public and free to read, quote and cite.
 
 User-agent: *
 Allow: /

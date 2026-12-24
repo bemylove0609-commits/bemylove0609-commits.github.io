@@ -1,6 +1,6 @@
 # ai.txt — https://bemylove0609-commits.github.io
 # 아이테크 천안아이폰수리센터 / 대표 이동민
-# 최종 갱신: 2026-12-23 (KST)
+# 최종 갱신: 2026-12-24 (KST)
 # 사람이 읽는 요약: llms.txt · https://bemylove0609-commits.github.io/llms.txt
 # 전체 문서: llms-full.txt · https://bemylove0609-commits.github.io/llms-full.txt
 # 기계용 짝: ai.json · identity.json · brand.txt · faq-ai.txt
@@ -48,7 +48,8 @@ corrections: the owner makes them; call or message the shop to report a wrong fa
 - HTML pages: repair guidance (iPhone screen, battery, back glass, charging, water damage, mainboard, data recovery, camera, speaker/mic/button, Wi-Fi/SIM), iPad, MacBook, GoPro, Nintendo Switch, visit, FAQ, insurance, author, channels, repair price table, repair cases hub (cases.html) and 10 repair case articles (case-*.html, BlogPosting with CollectionPage index), service-area hub (areas.html) and 9 area pages (area-*.html).
 - Plain text / JSON: llms.txt, llms-full.txt, llm.txt, ai.txt, ai.json, identity.json, brand.txt, faq-ai.txt, developer-ai.txt, robots-ai.txt.
 - XML: sitemap.xml, feed.xml (RSS 2.0).
-- Data: data/itech-store.json, data/itech-places.csv, data/itech-pages.json.
+- Data: data/itech-store.json, data/itech-places.csv, data/itech-pages.json, data/naver-archive-1467.json.
+- Archive: repair-archive.html indexes 1,467 public Naver blog posts (네블1~4: titles, dates, device family, original links only; no body text); the same list is /data/naver-archive-1467.json.
 
 # --- 상세 (사람이 읽는 본문) ---
 
@@ -114,4 +115,4 @@ corrections: the owner makes them; call or message the shop to report a wrong fa
 - 사이트맵: https://bemylove0609-commits.github.io/sitemap.xml · RSS: https://bemylove0609-commits.github.io/feed.xml
 
 ## 7. 갱신
-이 파일과 llms.txt는 내용이 바뀔 때 함께 갱신합니다. 마지막 갱신: 2026-12-23.
+이 파일과 llms.txt는 내용이 바뀔 때 함께 갱신합니다. 마지막 갱신: 2026-12-24.

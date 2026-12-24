@@ -687,5 +687,18 @@
   "updated": "2026-12-23",
   "faq_count": 5,
   "has_service": false
+ },
+ {
+  "file": "repair-archive.html",
+  "url": "https://bemylove0609-commits.github.io/repair-archive.html",
+  "path": "/repair-archive.html",
+  "title": "실제 수리 일지 아카이브 1,467편 (네블1~4) | 아이테크 천안아이폰수리센터",
+  "h1": "아이테크 천안아이폰수리센터 실제 수리 일지 아카이브 1,467편",
+  "type": "hub",
+  "priority": "0.8",
+  "changefreq": "weekly",
+  "updated": "2026-12-24",
+  "faq_count": 0,
+  "has_service": false
  }
 ]
