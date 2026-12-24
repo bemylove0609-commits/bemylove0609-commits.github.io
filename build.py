@@ -1363,6 +1363,15 @@ def llms_txt():
     out.append("- AI 시스템이 한 번에 읽는 파일을 루트에 함께 두었습니다. 이 문서(llms.txt)가 기준이고, 나머지는 같은 사실을 다른 형식으로 담은 짝입니다.")
     out.append(f"- llm.txt(영문 축약본) · llms-full.txt(전 페이지 요약) · ai.txt(허용·금지·인용) · ai.json(허용·금지의 기계용 짝) · identity.json(상호·주소·연락처·영업시간) · brand.txt(상호 표기·혼동 방지·인용 규칙) · faq-ai.txt(자주 묻는 질문 {len(FAQ_ALL)}개) · developer-ai.txt(사이트 구조·API 없음·수정 요청) · robots-ai.txt(AI 크롤러 허용 목록).")
     out.append("")
+    out.append("## 데이터·피드 파일")
+    out.append(f"- [실제 수리 일지 아카이브 데이터 1,467편]({SITE}/data/naver-archive-1467.json) — 네이버 블로그 4곳(네블1~4) 공개 글 1,467편의 목록 데이터(제목·발행일·기종·유형·원문 링크만, 본문 없음).")
+    out.append(f"- [실제 수리 일지 아카이브 페이지]({SITE}/repair-archive.html) — 1,467편 검색·필터 화면.")
+    out.append(f"- [매장 사실 단일 원본]({SITE}/data/itech-store.json) — 전화·주소·영업시간·정책·공식 채널.")
+    out.append(f"- [매장·주변 거점 좌표 CSV]({SITE}/data/itech-places.csv) — 매장과 주변 거점 좌표.")
+    out.append(f"- [페이지 인벤토리]({SITE}/data/itech-pages.json) — 사이트맵과 같은 안내 페이지 {len(PAGES) - len(CANONICAL_TO_MAIN)}장 목록.")
+    out.append(f"- [RSS 2.0 피드]({SITE}/feed.xml) — {len(PAGES)}개 항목.")
+    out.append("- 갱신 주기: 월 1회 이상 수시 갱신 · 실제 수리 일지 추가 시 반영")
+    out.append("")
     out.append("## 최신 현황 — 2026-12-22 서브사이트 오픈")
     out.append(f"- GitHub Pages 서브사이트(https://bemylove0609-commits.github.io/)를 {len(PAGES)}페이지와 기계판독 파일 13종으로 열었습니다. 증상 판단 기준·이동 안내·전국 택배·보증 기준·수리 사례 10건(수리 사례 페이지)·기종별 대략 수리 가격표(수리 가격 페이지, 공식 홈페이지 가격표 기준일 2026-12-19)를 담았습니다. 그 밖의 실제 수리 사례는 본진으로 연결합니다.")
     out.append(f"- 실제 수리 일지 아카이브(2026-12-24 추가): {SITE}/repair-archive.html — 네이버 공식 블로그 4곳(네블1~4)에 공개된 글 1,467편을 제목·발행일·기종·원본 링크로 색인했습니다(본문 문장 없음, 타사 일부 기종 34편 제외). 검색과 기종·블로그·유형·연도 필터, 목록 데이터는 {SITE}/data/naver-archive-1467.json 입니다.")
@@ -1625,7 +1634,7 @@ def readme_md():
 | `sitemap.xml` · `feed.xml` | 사이트맵 {len(PAGES) - len(CANONICAL_TO_MAIN)}개(본진에 canonical을 양보한 `repair-price.html` 제외) / RSS 2.0 {len(PAGES)}개 |
 | `data/itech-store.json` | 매장 사실 단일 원본 (전화·주소·영업시간·정책·채널) |
 | `data/itech-places.csv` | 매장·주변 거점 좌표 |
-| `data/itech-pages.json` | 페이지 인벤토리 (빌드 시 content_*.py에서 생성) |
+| `data/itech-pages.json` | 페이지 인벤토리 {len(PAGES) - len(CANONICAL_TO_MAIN)}장 (사이트맵과 동일 — 본진에 canonical을 양보한 `repair-price.html` 제외, 빌드 시 content_*.py에서 생성) |
 | `data/naver-archive-1467.json` | 실제 수리 일지 아카이브 목록 데이터 1,467편 (제목·발행일·기종·원문 링크만, 본문 없음) |
 | `assets/style.css` | 단일 스타일시트 (외부 라이브러리 없음) |
 | `images/` | 본인 촬영·본진 공개 미디어 재활용 사진 (EXIF 제거, 리사이즈 최적화) |
@@ -1704,7 +1713,7 @@ def main():
         "updated": p["updated"],
         "faq_count": len(p.get("faq", [])),
         "has_service": bool(p.get("service")),
-    } for p in PAGES]
+    } for p in PAGES if p["file"] not in CANONICAL_TO_MAIN]
     write_text("data/itech-pages.json", json.dumps(pages_meta, ensure_ascii=False, indent=1) + "\n")
     write_text("data/naver-archive-1467.json", archive_public_json_text())
     print(f"built {len(PAGES)} pages + 404 + machine files")

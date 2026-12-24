@@ -21,7 +21,7 @@
 | `sitemap.xml` · `feed.xml` | 사이트맵 53개(본진에 canonical을 양보한 `repair-price.html` 제외) / RSS 2.0 54개 |
 | `data/itech-store.json` | 매장 사실 단일 원본 (전화·주소·영업시간·정책·채널) |
 | `data/itech-places.csv` | 매장·주변 거점 좌표 |
-| `data/itech-pages.json` | 페이지 인벤토리 (빌드 시 content_*.py에서 생성) |
+| `data/itech-pages.json` | 페이지 인벤토리 53장 (사이트맵과 동일 — 본진에 canonical을 양보한 `repair-price.html` 제외, 빌드 시 content_*.py에서 생성) |
 | `data/naver-archive-1467.json` | 실제 수리 일지 아카이브 목록 데이터 1,467편 (제목·발행일·기종·원문 링크만, 본문 없음) |
 | `assets/style.css` | 단일 스타일시트 (외부 라이브러리 없음) |
 | `images/` | 본인 촬영·본진 공개 미디어 재활용 사진 (EXIF 제거, 리사이즈 최적화) |

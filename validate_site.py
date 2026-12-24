@@ -30,6 +30,23 @@ GA4_ID = "G-HTK0D8Q9G7"  # 본진(itech-repair.co.kr)과 동일한 GA4 측정 ID
 CANONICAL_TO_MAIN = {
     "repair-price.html": "https://itech-repair.co.kr/repair-price/",
 }
+# canonical을 양보해 인벤토리(data/itech-pages.json)·사이트맵에서 빠진 페이지의 HTML 검사용 메타
+# (HTML 파일 자체는 존재하므로 구조·스키마 검사 대상에는 그대로 포함한다)
+YIELDED_META = {
+    "repair-price.html": {
+        "file": "repair-price.html",
+        "url": "https://bemylove0609-commits.github.io/repair-price.html",
+        "path": "/repair-price.html",
+        "title": "수리 가격 · 기종별 수리 비용 안내 — 아이테크 천안아이폰수리센터",
+        "h1": "수리 가격 · 기종별 수리 비용 안내",
+        "type": "hub",
+        "priority": "0.9",
+        "changefreq": "monthly",
+        "updated": "2026-12-23",
+        "faq_count": 4,
+        "has_service": False,
+    },
+}
 BIZ_URL = "https://itech-repair.co.kr/"
 BIZ_ID = BIZ_URL + "#localbusiness"
 ORG_ID = BIZ_URL + "#schema-publishing-organization"
@@ -66,7 +83,12 @@ def pages_meta():
 
 
 STORE = store()
-META = pages_meta()
+PAGES_JSON = pages_meta()   # data/itech-pages.json 그대로 — 사이트맵과 같은 인벤토리(canonical 양보 페이지 제외)
+META = list(PAGES_JSON)
+for _yf, _ym in YIELDED_META.items():
+    # canonical 양보 페이지는 인벤토리·사이트맵에는 없지만 HTML 구조 검사 대상에는 포함한다
+    if _yf not in {m["file"] for m in META}:
+        META.append(_ym)
 SLUGS = [m["file"] for m in META]
 CANON = {m["file"]: m["url"] for m in META}
 
@@ -921,8 +943,13 @@ for u in CANONICAL_TO_MAIN.values():
 if len(feed_links) != len(META) or set(feed_links) != canon_set:
     err(f"feed.xml link 불일치: {len(feed_links)} / {len(META)}")
 print(f"[사이트맵/피드] sitemap {len(locs)} URL · image:image {len(sm_imgs)}개 · feed {len(feed_links)} item 검증")
-if PJ != META:
+INVENTORY = [m for m in META if m["file"] not in CANONICAL_TO_MAIN]
+if PJ != INVENTORY:
     err("data/itech-pages.json이 내구 메타와 다름")
+if any(m["file"] in CANONICAL_TO_MAIN for m in PJ):
+    err("data/itech-pages.json에 canonical 양보 페이지 잔존")
+if len(PJ) != len(locs):
+    err(f"data/itech-pages.json {len(PJ)}항목 != 사이트맵 {len(locs)} URL")
 if len(META) < 20:
     err(f"페이지 수가 너무 적음: {len(META)}")
 for m in META:
@@ -986,6 +1013,12 @@ if llms.count("](" + SITE + "/") < len(META):
     err("llms.txt 페이지 목록 개수 부족")
 if "## 페이지" not in llms or "## AI 문서" not in llms or "## AI가 인용할 때 지켜 주세요" not in llms:
     err("llms.txt 필수 섹션 누락")
+for _need_link in ("/data/naver-archive-1467.json", "/repair-archive.html", "/feed.xml",
+                   "/data/itech-store.json", "/data/itech-places.csv", "/data/itech-pages.json"):
+    if "](" + SITE + _need_link + ")" not in llms:
+        err(f"llms.txt 링크 누락: {_need_link}")
+if "- 갱신 주기: 월 1회 이상 수시 갱신 · 실제 수리 일지 추가 시 반영" not in llms:
+    err("llms.txt 갱신 주기 문구 누락")
 if "## Files at the root" not in llm or "llms" not in llm.lower():
     err("llm.txt 형식 오류")
 for word in ("마지막 갱신:", "## 00.", "## AI 인용 규칙", "## FAQ 전체 요약"):
@@ -1444,7 +1477,7 @@ if not old_hits:
     print(f"[루트 이전] 구 주소 잔존 0건 (검사 파일 {len(_scan_files)}개 · 패턴 {len(OLD_PATTERNS)}종)")
 
 # ------------------------------------------------------------------ 출력
-print(f"페이지 {len(META)}장 + 404.html 검사 / HTML {len(docs)}개")
+print(f"페이지 {len(PAGES_JSON)}장(인벤토리·사이트맵) + canonical 양보 {len(META) - len(PAGES_JSON)}장 + 404.html 검사 / HTML {len(docs)}개")
 for s, chars, maxrun, attach in style_report:
     print(f"  - {s:32s} 본문 {chars:5d}자 | ~합니다 연속 최대 {maxrun} | 붙여쓰기 {attach}")
 print()

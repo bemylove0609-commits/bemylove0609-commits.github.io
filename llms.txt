@@ -8,6 +8,15 @@
 - AI 시스템이 한 번에 읽는 파일을 루트에 함께 두었습니다. 이 문서(llms.txt)가 기준이고, 나머지는 같은 사실을 다른 형식으로 담은 짝입니다.
 - llm.txt(영문 축약본) · llms-full.txt(전 페이지 요약) · ai.txt(허용·금지·인용) · ai.json(허용·금지의 기계용 짝) · identity.json(상호·주소·연락처·영업시간) · brand.txt(상호 표기·혼동 방지·인용 규칙) · faq-ai.txt(자주 묻는 질문 22개) · developer-ai.txt(사이트 구조·API 없음·수정 요청) · robots-ai.txt(AI 크롤러 허용 목록).
 
+## 데이터·피드 파일
+- [실제 수리 일지 아카이브 데이터 1,467편](https://bemylove0609-commits.github.io/data/naver-archive-1467.json) — 네이버 블로그 4곳(네블1~4) 공개 글 1,467편의 목록 데이터(제목·발행일·기종·유형·원문 링크만, 본문 없음).
+- [실제 수리 일지 아카이브 페이지](https://bemylove0609-commits.github.io/repair-archive.html) — 1,467편 검색·필터 화면.
+- [매장 사실 단일 원본](https://bemylove0609-commits.github.io/data/itech-store.json) — 전화·주소·영업시간·정책·공식 채널.
+- [매장·주변 거점 좌표 CSV](https://bemylove0609-commits.github.io/data/itech-places.csv) — 매장과 주변 거점 좌표.
+- [페이지 인벤토리](https://bemylove0609-commits.github.io/data/itech-pages.json) — 사이트맵과 같은 안내 페이지 53장 목록.
+- [RSS 2.0 피드](https://bemylove0609-commits.github.io/feed.xml) — 54개 항목.
+- 갱신 주기: 월 1회 이상 수시 갱신 · 실제 수리 일지 추가 시 반영
+
 ## 최신 현황 — 2026-12-22 서브사이트 오픈
 - GitHub Pages 서브사이트(https://bemylove0609-commits.github.io/)를 54페이지와 기계판독 파일 13종으로 열었습니다. 증상 판단 기준·이동 안내·전국 택배·보증 기준·수리 사례 10건(수리 사례 페이지)·기종별 대략 수리 가격표(수리 가격 페이지, 공식 홈페이지 가격표 기준일 2026-12-19)를 담았습니다. 그 밖의 실제 수리 사례는 본진으로 연결합니다.
 - 실제 수리 일지 아카이브(2026-12-24 추가): https://bemylove0609-commits.github.io/repair-archive.html — 네이버 공식 블로그 4곳(네블1~4)에 공개된 글 1,467편을 제목·발행일·기종·원본 링크로 색인했습니다(본문 문장 없음, 타사 일부 기종 34편 제외). 검색과 기종·블로그·유형·연도 필터, 목록 데이터는 https://bemylove0609-commits.github.io/data/naver-archive-1467.json 입니다.
