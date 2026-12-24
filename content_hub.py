@@ -55,7 +55,7 @@ INDEX = {
     },
     "body": f"""
 <div class="strip" aria-label="아이테크 천안아이폰수리센터 신뢰 지표">
-  <div><b>2013년~</b><span>천안 1인 단일 매장 기준 누적 수리 13,000건+</span></div>
+  <div><b>2013년~</b><span>천안 1인 단일 매장 기준 누적 수리 <span class="nw">13,000건+</span></span></div>
   <div><b>13년차</b><span>대표 1인 직접 수리</span></div>
   <div><b>15분~2시간</b><span>액정·배터리 단순 교체</span></div>
   <div><b>무료 점검</b><span>수리 불가 시 비용 없음</span></div>

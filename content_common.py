@@ -99,11 +99,13 @@ def cta(title="기종·증상 상담 접수 안내",
     return f'''<div class="cta">
 <h2>{title}</h2>
 <p>{text}</p>
-<div class="btnrow">
-<a class="btn solid" href="tel:+821090907382">전화 010-9090-7382</a>
-<a class="btn ghost" href="{PH}visit.html">오시는 길 보기</a>
+<div class="btnrow cta-row">
+<a class="btn solid" href="tel:+821090907382">전화 상담 010-9090-7382</a>
+<a class="btn kakao" href="https://pf.kakao.com/_EGlxan/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+<a class="btn naver" href="https://talk.naver.com/ct/wcautu" target="_blank" rel="noopener">네이버 톡톡</a>
+<a class="btn ghost" href="{PH}visit.html">오시는 길·택배</a>
 </div>
-<p class="cta-note">전국 택배 접수 가능 · 카카오톡 상담 <b>itech7787</b> · <a href="https://pf.kakao.com/_EGlxan/chat">카톡 상담 열기</a></p>
+<p class="cta-note">전국 택배 접수 가능 · 카카오톡 상담 <b>itech7787</b> · 네이버 톡톡 문의</p>
 </div>'''
 
 

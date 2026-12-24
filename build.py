@@ -789,7 +789,7 @@ def head_html(p, canonical, robots=None, jsonld=None, is_404=False, preload_img=
 <meta name="ICBM" content="{LAT}, {LNG}">
 <link rel="icon" type="image/png" href="{ROOT}images/itech-icon.png">
 <link rel="apple-touch-icon" href="{ROOT}images/itech-icon.png">{preload}
-<link rel="stylesheet" href="{ROOT}assets/style.css?v=20261224a">{jsonld_html}
+<link rel="stylesheet" href="{ROOT}assets/style.css?v=20261224b">{jsonld_html}
 {GA4_SNIPPET}
 </head>'''
 
@@ -840,9 +840,10 @@ def hero_band(p):
       <p class="eyebrow">천안 신부동 캐럿21 809호 · 아이폰 리페어 랩 · 2013년~</p>
       <h1>{esc(p["h1"])}</h1>
       <p class="hero-lead">{esc(p["lead"])}</p>
-      <div class="btnrow left">
+      <div class="btnrow left cta-row">
         <a class="btn phone" href="tel:{TEL_INTL.replace('-', '')}">전화 상담 {esc(TEL)}</a>
         <a class="btn kakao" href="https://pf.kakao.com/_EGlxan/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+        <a class="btn naver" href="https://talk.naver.com/ct/wcautu" target="_blank" rel="noopener">네이버 톡톡</a>
         <a class="btn ghost" href="{ROOT}visit.html">오시는 길·택배</a>
       </div>
     </div>
@@ -919,7 +920,8 @@ def render_404():
 <div class="wrap notfound">
 <h1>페이지를 찾을 수 없습니다</h1>
 <p>주소가 바뀌었거나 없는 페이지입니다.</p>
-<p class="btnrow center"><a class="btn primary" href="{ROOT}">처음으로 가기</a> <a class="btn outline" href="{ROOT}services.html">모델별 수리 항목 보기</a> <a class="btn outline" href="{ROOT}visit.html">오시는 길·택배</a></p>
+<p class="btnrow center"><a class="btn primary" href="{ROOT}">처음으로 가기</a> <a class="btn outline" href="{ROOT}services.html">모델별 수리 항목 보기</a></p>
+<p class="btnrow center cta-row"><a class="btn phone" href="tel:{TEL_INTL.replace('-', '')}">전화 상담 {esc(TEL)}</a> <a class="btn kakao" href="https://pf.kakao.com/_EGlxan/chat" target="_blank" rel="noopener">카카오톡 상담</a> <a class="btn naver" href="https://talk.naver.com/ct/wcautu" target="_blank" rel="noopener">네이버 톡톡</a> <a class="btn outline" href="{ROOT}visit.html">오시는 길·택배</a></p>
 </div>
 </main>
 {footer_html("")}
