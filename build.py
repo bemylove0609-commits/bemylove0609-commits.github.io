@@ -236,7 +236,7 @@ FOOTER_LINKS = [
     ("공식 채널 모아보기", ROOT + "channels.html"),
     ("llms.txt (AI용 요약)", ROOT + "llms.txt"),
     ("sitemap.xml", ROOT + "sitemap.xml"),
-    ("개인정보처리방침(본진)", WP["privacy"]),
+    ("개인정보처리방침", WP["privacy"]),
 ]
 
 
