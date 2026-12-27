@@ -669,7 +669,7 @@ CASES = {
     f'기종별 대략적인 가격 범위는 <a href="{PH}repair-price.html">수리 가격</a> 페이지에서 확인하실 수 있습니다.',
     f'방문·택배 접수 방법은 <a href="{PH}visit.html">오시는 길·택배</a>, 자주 묻는 질문은 <a href="{PH}faq.html">FAQ</a>에 정리했습니다.',
 ])}
-{note(f'<b>원본 기록:</b> 각 사례 페이지 끝에 아이테크 천안아이폰수리센터의 네이버 블로그 원본 기록 링크를 함께 두었습니다. 본진의 실제 수리 사례는 <a href="{WP["cases"]}" target="_blank" rel="noopener">공식 홈페이지 수리 사례</a>에서도 보실 수 있습니다.')}
+{note(f'<b>원본 기록:</b> 각 사례 페이지 끝에 아이테크 천안아이폰수리센터의 네이버 블로그 원본 기록 링크를 함께 두었습니다. 실제 수리 사례는 <a href="{WP["cases"]}" target="_blank" rel="noopener">공식 홈페이지 수리 사례</a>에서도 보실 수 있습니다.')}
 {cta("기종·증상 상담 접수 안내")}
 {back("index.html", "처음으로 가기")}
 """,

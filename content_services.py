@@ -75,7 +75,7 @@ SCREEN = {
 
 <h2>전국 택배 접수</h2>
 <p>방문이 어려운 분은 전국 어디서나 택배로 맡길 수 있습니다. 보내기 전에 전화나 카카오톡(itech7787)으로 기종과 증상을 알려주시면 부품 재고를 확인해 둡니다. 성함·연락처·증상을 적은 메모지를 기기와 함께 넣고, 에어캡으로 충분히 포장해 <b>충남 천안시 동남구 만남로 6 캐럿21 809호 아이테크 천안아이폰수리센터(010-9090-7382)</b>로 보내 주세요. 수리가 끝나면 다시 안전하게 포장해 발송합니다.</p>
-<p>본진의 실제 사례는 <a href="{WP['case_iphone_screen_line']}" target="_blank" rel="noopener">천안 아이폰 액정 화면 줄 수리 사례</a>와 <a href="{WP['price']}" target="_blank" rel="noopener">기종별 수리 비용 안내</a>에서 보실 수 있습니다.</p>
+<p>공식 홈페이지의 실제 사례는 <a href="{WP['case_iphone_screen_line']}" target="_blank" rel="noopener">천안 아이폰 액정 화면 줄 수리 사례</a>와 <a href="{WP['price']}" target="_blank" rel="noopener">기종별 수리 비용 안내</a>에서 보실 수 있습니다.</p>
 
 {faqs(F_SCREEN)}
 
@@ -149,7 +149,7 @@ BATT = {
 
 <h2>전국 택배 접수</h2>
 <p>전국에서 택배 접수가 됩니다. 보내기 전에 기종과 증상을 전화·카카오톡(itech7787)으로 알려주시면 배터리 재고를 확인해 둡니다. 메모지에 성함, 연락처, 증상을 적어 기기와 함께 넣고 에어캡으로 충분히 포장해 <b>충남 천안시 동남구 만남로 6 캐럿21 809호 아이테크 천안아이폰수리센터</b> 앞으로 보내 주세요. 배터리가 부푼 기기는 충격을 주지 않도록 특히 조심해서 포장해 주시고, 수리 후에는 다시 안전하게 포장해 발송합니다.</p>
-<p>실제 배터리 교체 사례와 대략적인 비용 범위는 본진의 <a href="{WP['case_iphone_battery']}" target="_blank" rel="noopener">천안 아이폰 배터리 교체 작업 안내</a>와 <a href="{WP['price']}" target="_blank" rel="noopener">기종별 수리 비용 안내</a>에서 보실 수 있습니다.</p>
+<p>실제 배터리 교체 사례와 대략적인 비용 범위는 공식 홈페이지의 <a href="{WP['case_iphone_battery']}" target="_blank" rel="noopener">천안 아이폰 배터리 교체 작업 안내</a>와 <a href="{WP['price']}" target="_blank" rel="noopener">기종별 수리 비용 안내</a>에서 보실 수 있습니다.</p>
 
 {faqs(F_BATT)}
 
@@ -315,7 +315,7 @@ WATER = {
 
 <h2>전국 택배 접수</h2>
 <p>전국에서 택배 접수가 됩니다. 물에 빠진 기기는 <b>충전하지 말고</b> 전원을 끈 상태로 보내 주세요. 성함·연락처·물에 빠진 시간대를 적은 메모지를 함께 넣고, 에어캡으로 충분히 포장해 <b>충남 천안시 동남구 만남로 6 캐럿21 809호 아이테크 천안아이폰수리센터(010-9090-7382)</b>로 보내 주시면 됩니다. 보내기 전에 전화·카카오톡(itech7787)으로 먼저 알려주시면 도착하면 바로 점검합니다.</p>
-<p>고프로 침수 사례는 본진의 <a href="{WP['case_gopro8_water']}" target="_blank" rel="noopener">고프로8 침수 메인보드 수리</a>에서, 아이패드 회로 수리는 <a href="{WP['case_ipad_mainboard']}" target="_blank" rel="noopener">아이패드 메인보드 회로 수리</a>에서 보실 수 있습니다.</p>
+<p>고프로 침수 사례는 공식 홈페이지의 <a href="{WP['case_gopro8_water']}" target="_blank" rel="noopener">고프로8 침수 메인보드 수리</a>에서, 아이패드 회로 수리는 <a href="{WP['case_ipad_mainboard']}" target="_blank" rel="noopener">아이패드 메인보드 회로 수리</a>에서 보실 수 있습니다.</p>
 
 {faqs(F_WATER)}
 

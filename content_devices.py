@@ -90,7 +90,7 @@ IPAD = {
 
 <h2>전국 택배 접수</h2>
 <p>전국에서 택배 접수가 됩니다. 보내기 전에 전화·카카오톡(itech7787)으로 모델 번호와 증상을 알려주시면 부품 재고를 확인해 둡니다. 성함·연락처·증상 메모지를 함께 넣고, 에어캡으로 충분히 포장해 <b>충남 천안시 동남구 만남로 6 캐럿21 809호 아이테크 천안아이폰수리센터(010-9090-7382)</b>로 보내 주세요. 수리 후에는 다시 안전하게 포장해 발송합니다.</p>
-<p>본진의 아이패드 수리 사례는 <a href="{WP['case_ipad_a2436']}" target="_blank" rel="noopener">아이패드 프로 12.9인치(A2436) 배터리 교체</a>, <a href="{WP['case_ipad_charging']}" target="_blank" rel="noopener">아이패드 충전 불량 단자 교체</a>, <a href="{WP['case_ipad_mainboard']}" target="_blank" rel="noopener">아이패드 메인보드 회로 수리</a>에서 보실 수 있습니다. 대략적인 비용 범위는 <a href="{WP['price']}" target="_blank" rel="noopener">기종별 수리 비용 안내</a>를 참고해 주세요.</p>
+<p>공식 홈페이지의 아이패드 수리 사례는 <a href="{WP['case_ipad_a2436']}" target="_blank" rel="noopener">아이패드 프로 12.9인치(A2436) 배터리 교체</a>, <a href="{WP['case_ipad_charging']}" target="_blank" rel="noopener">아이패드 충전 불량 단자 교체</a>, <a href="{WP['case_ipad_mainboard']}" target="_blank" rel="noopener">아이패드 메인보드 회로 수리</a>에서 보실 수 있습니다. 대략적인 비용 범위는 <a href="{WP['price']}" target="_blank" rel="noopener">기종별 수리 비용 안내</a>를 참고해 주세요.</p>
 
 {faqs(F_IPAD)}
 
@@ -176,7 +176,7 @@ IPAD_SCREEN = {
 
 <h2>전국 택배 접수</h2>
 <p>전국에서 택배 접수가 됩니다. 보내기 전에 전화·카카오톡(itech7787)으로 모델 번호와 증상을 알려주세요. 깨진 유리에 테이프를 붙여 고정하고, 에어캡으로 충분히 포장해 <b>충남 천안시 동남구 만남로 6 캐럿21 809호 아이테크 천안아이폰수리센터</b>로 보내면 됩니다. 수리 후에는 다시 안전하게 포장해 발송합니다.</p>
-<p>본진의 아이패드 액정 수리 사례는 <a href="{WP['case_ipad_screen']}" target="_blank" rel="noopener">천안 아이패드 액정 수리 업체 아이테크 천안아이폰수리센터 — 유리 파손 교체 수리</a>에서 보실 수 있습니다.</p>
+<p>공식 홈페이지의 아이패드 액정 수리 사례는 <a href="{WP['case_ipad_screen']}" target="_blank" rel="noopener">천안 아이패드 액정 수리 업체 아이테크 천안아이폰수리센터 — 유리 파손 교체 수리</a>에서 보실 수 있습니다.</p>
 
 {faqs(F_IPAD_SCREEN)}
 
@@ -260,7 +260,7 @@ MACBOOK = {
 
 <h2>전국 택배 접수</h2>
 <p>전국에서 택배 접수가 됩니다. 보내기 전에 전화·카카오톡(itech7787)으로 모델명과 증상을 알려주시면 부품 재고를 확인해 둡니다. 성함·연락처·증상을 적은 메모지를 함께 넣고, 맥북은 충격에 약하니 에어캡과 박스로 충분히 포장해 <b>충남 천안시 동남구 만남로 6 캐럿21 809호 아이테크 천안아이폰수리센터(010-9090-7382)</b>로 보내 주세요. 수리 후에는 다시 안전하게 포장해 발송합니다.</p>
-<p>본진의 맥북 수리 사례는 <a href="{WP['case_macbook_battery']}" target="_blank" rel="noopener">천안 맥북 배터리 교체 작업</a>, <a href="{WP['case_macbook_a1990']}" target="_blank" rel="noopener">맥북 프로 15인치 A1990·A1953 배터리 교체</a>, <a href="{WP['macbook_cat']}" target="_blank" rel="noopener">맥북 수리 카테고리</a>에서 보실 수 있습니다.</p>
+<p>공식 홈페이지의 맥북 수리 사례는 <a href="{WP['case_macbook_battery']}" target="_blank" rel="noopener">천안 맥북 배터리 교체 작업</a>, <a href="{WP['case_macbook_a1990']}" target="_blank" rel="noopener">맥북 프로 15인치 A1990·A1953 배터리 교체</a>, <a href="{WP['macbook_cat']}" target="_blank" rel="noopener">맥북 수리 카테고리</a>에서 보실 수 있습니다.</p>
 
 {faqs(F_MAC)}
 
@@ -345,7 +345,7 @@ MACBOOK_REPAIR = {
 
 <h2>전국 택배 접수</h2>
 <p>전국에서 택배 접수가 됩니다. 보내기 전에 전화·카카오톡(itech7787)으로 모델 번호와 증상을 알려주세요. 성함·연락처·증상을 적은 메모지를 함께 넣고, 맥북은 박스와 에어캡으로 충분히 포장해 <b>충남 천안시 동남구 만남로 6 캐럿21 809호 아이테크 천안아이폰수리센터(010-9090-7382)</b>로 보내 주세요. 수리 후에는 다시 안전하게 포장해 발송합니다.</p>
-<p>본진의 사례는 <a href="{WP['case_macbook_a1990']}" target="_blank" rel="noopener">맥북 프로 15인치 A1990·A1953 배터리 교체</a>와 <a href="{WP['case_macbook_battery']}" target="_blank" rel="noopener">천안 맥북 배터리 교체 작업</a>에서 보실 수 있습니다.</p>
+<p>공식 홈페이지의 사례는 <a href="{WP['case_macbook_a1990']}" target="_blank" rel="noopener">맥북 프로 15인치 A1990·A1953 배터리 교체</a>와 <a href="{WP['case_macbook_battery']}" target="_blank" rel="noopener">천안 맥북 배터리 교체 작업</a>에서 보실 수 있습니다.</p>
 
 {faqs(F_MAC_MODEL)}
 
@@ -427,7 +427,7 @@ GOPRO = {
 
 <h2>전국 택배 접수</h2>
 <p>고프로는 전국 택배 접수가 많습니다. 보내기 전에 전화·카카오톡(itech7787)으로 기종과 증상을 알려주시면 부품 재고를 확인해 둡니다. 성함·연락처·증상을 적은 메모지를 함께 넣고, 배터리를 분리한 뒤 에어캡으로 충분히 포장해 <b>충남 천안시 동남구 만남로 6 캐럿21 809호 아이테크 천안아이폰수리센터(010-9090-7382)</b>로 보내 주세요. 수리 후에는 다시 안전하게 포장해 발송합니다.</p>
-<p>본진의 고프로 사례는 <a href="{WP['case_gopro8_water']}" target="_blank" rel="noopener">고프로8 침수 메인보드 수리</a>, <a href="{WP['case_gopro10_wifi']}" target="_blank" rel="noopener">고프로 히어로 10 와이파이·블루투스 제거 작업</a>에서 보실 수 있습니다.</p>
+<p>공식 홈페이지의 고프로 사례는 <a href="{WP['case_gopro8_water']}" target="_blank" rel="noopener">고프로8 침수 메인보드 수리</a>, <a href="{WP['case_gopro10_wifi']}" target="_blank" rel="noopener">고프로 히어로 10 와이파이·블루투스 제거 작업</a>에서 보실 수 있습니다.</p>
 
 {faqs(F_GOPRO)}
 
@@ -509,7 +509,7 @@ SWITCH = {
 
 <h2>전국 택배 접수</h2>
 <p>전국에서 택배 접수가 됩니다. 보내기 전에 전화·카카오톡(itech7787)으로 기종(스위치·라이트·OLED 등)과 증상을 알려주시면 부품 재고를 확인해 둡니다. 성함·연락처·증상을 적은 메모지를 함께 넣고, 조이콘을 분리한 뒤 에어캡으로 충분히 포장해 <b>충남 천안시 동남구 만남로 6 캐럿21 809호 아이테크 천안아이폰수리센터(010-9090-7382)</b>로 보내 주세요. 수리 후에는 다시 안전하게 포장해 발송합니다.</p>
-<p>본진의 닌텐도 스위치 사례는 <a href="{WP['case_switch_charging']}" target="_blank" rel="noopener">천안 닌텐도 스위치 충전 불량 충전 단자 교체 수리</a>에서 보실 수 있습니다.</p>
+<p>공식 홈페이지의 닌텐도 스위치 사례는 <a href="{WP['case_switch_charging']}" target="_blank" rel="noopener">천안 닌텐도 스위치 충전 불량 충전 단자 교체 수리</a>에서 보실 수 있습니다.</p>
 
 {faqs(F_SWITCH)}
 
