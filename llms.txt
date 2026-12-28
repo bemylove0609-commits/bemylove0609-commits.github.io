@@ -127,7 +127,7 @@
 - [구성동 아이폰·아이패드·맥북 수리 이동 안내](https://bemylove0609-commits.github.io/area-guseong.html) — 구성동에서 아이테크 천안아이폰수리센터까지 이동 안내. 직선 약 2.7km·도로 약 3.9km(차량 약 6분), 천안역 남동쪽 기준.
 - [대흥동 아이폰·아이패드·맥북 수리 이동 안내](https://bemylove0609-commits.github.io/area-daeheung.html) — 대흥동에서 아이테크 천안아이폰수리센터까지 이동 안내. 천안역 소재지로 직선 약 1.1km·도로 약 1.2km(차량 약 3분).
 - [탕정면 아이폰·아이패드·맥북 수리 이동 안내](https://bemylove0609-commits.github.io/area-tangjeong.html) — 탕정면(아산시)에서 아이테크 천안아이폰수리센터까지 이동 안내. 직선 약 7.6km·도로 약 9.3km(차량 약 13분), 탕정역·천안아산역 기준, 택배 가능.
-- [아이테크 천안아이폰수리센터 실제 수리 일지 아카이브 1,467편](https://bemylove0609-commits.github.io/repair-archive.html) — 네이버 블로그 4곳(네블1~4)에 공개된 실제 수리 기록 1,467편을 제목·발행일·기종·원본 링크로 색인한 아카이브. 검색과 기종·블로그·유형·연도 필터 제공.
+- [아이테크 천안아이폰수리센터 실제 수리 일지 아카이브 1,467편](https://bemylove0609-commits.github.io/repair-archive.html) — 네이버 블로그 4곳에 공개된 실제 수리 기록 1,467편을 제목·발행일·기종·원본 링크로 색인한 아카이브. 검색과 기종·블로그·유형·연도 필터 제공.
 
 ## 주요 특징
 - 2013년부터 천안 신부동 같은 자리에서 13년. 천안 1인 단일 매장 기준 누적 수리 13,000건+, 2013년부터. 대표 1인 직접 수리.
@@ -207,4 +207,4 @@
 - [구성동 아이폰·아이패드·맥북 수리 이동 안내 | 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/area-guseong.html)
 - [대흥동 아이폰·아이패드·맥북 수리 이동 안내 | 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/area-daeheung.html)
 - [탕정면 아이폰·아이패드·맥북 수리 이동 안내 | 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/area-tangjeong.html)
-- [실제 수리 일지 아카이브 1,467편 (네블1~4) | 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/repair-archive.html)
+- [실제 수리 일지 아카이브 1,467편 (네이버 블로그 4곳) | 아이테크 천안아이폰수리센터](https://bemylove0609-commits.github.io/repair-archive.html)
