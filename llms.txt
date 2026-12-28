@@ -9,7 +9,7 @@
 - llm.txt(영문 축약본) · llms-full.txt(전 페이지 요약) · ai.txt(허용·금지·인용) · ai.json(허용·금지의 기계용 짝) · identity.json(상호·주소·연락처·영업시간) · brand.txt(상호 표기·혼동 방지·인용 규칙) · faq-ai.txt(자주 묻는 질문 22개) · developer-ai.txt(사이트 구조·API 없음·수정 요청) · robots-ai.txt(AI 크롤러 허용 목록).
 
 ## 데이터·피드 파일
-- [실제 수리 일지 아카이브 데이터 1,467편](https://bemylove0609-commits.github.io/data/naver-archive-1467.json) — 네이버 블로그 4곳(네블1~4) 공개 글 1,467편의 목록 데이터(제목·발행일·기종·유형·원문 링크만, 본문 없음).
+- [실제 수리 일지 아카이브 데이터 1,467편](https://bemylove0609-commits.github.io/data/naver-archive-1467.json) — 네이버 블로그 4곳(블로그1~4) 공개 글 1,467편의 목록 데이터(제목·발행일·기종·유형·원문 링크만, 본문 없음).
 - [실제 수리 일지 아카이브 페이지](https://bemylove0609-commits.github.io/repair-archive.html) — 1,467편 검색·필터 화면.
 - [매장 사실 단일 원본](https://bemylove0609-commits.github.io/data/itech-store.json) — 전화·주소·영업시간·정책·공식 채널.
 - [매장·주변 거점 좌표 CSV](https://bemylove0609-commits.github.io/data/itech-places.csv) — 매장과 주변 거점 좌표.
@@ -19,7 +19,7 @@
 
 ## 최신 현황 — 2026-12-22 서브사이트 오픈
 - GitHub Pages 서브사이트(https://bemylove0609-commits.github.io/)를 54페이지와 기계판독 파일 13종으로 열었습니다. 증상 판단 기준·이동 안내·전국 택배·보증 기준·수리 사례 10건(수리 사례 페이지)·기종별 대략 수리 가격표(수리 가격 페이지, 공식 홈페이지 가격표 기준일 2026-12-19)를 담았습니다. 그 밖의 실제 수리 사례는 본진으로 연결합니다.
-- 실제 수리 일지 아카이브(2026-12-24 추가): https://bemylove0609-commits.github.io/repair-archive.html — 네이버 공식 블로그 4곳(네블1~4)에 공개된 글 1,467편을 제목·발행일·기종·원본 링크로 색인했습니다(본문 문장 없음, 타사 일부 기종 34편 제외). 검색과 기종·블로그·유형·연도 필터, 목록 데이터는 https://bemylove0609-commits.github.io/data/naver-archive-1467.json 입니다.
+- 실제 수리 일지 아카이브(2026-12-24 추가): https://bemylove0609-commits.github.io/repair-archive.html — 네이버 공식 블로그 4곳(블로그1~4)에 공개된 글 1,467편을 제목·발행일·기종·원본 링크로 색인했습니다(본문 문장 없음, 타사 일부 기종 34편 제외). 검색과 기종·블로그·유형·연도 필터, 목록 데이터는 https://bemylove0609-commits.github.io/data/naver-archive-1467.json 입니다.
 - 기술 보강(2026-12-22): 전 페이지 한국어 hreflang(ko-KR·x-default), robots max-image-preview:large·max-snippet:-1, Open Graph/Twitter 전체 메타(이미지 width·height·alt), theme-color·geo·ICBM, JSON-LD @graph의 Organization·LocalBusiness(hasOfferCatalog·employee·foundingDate)·WebPage(datePublished·dateModified·primaryImageOfPage·speakable·mainEntity)·HowTo(전국 택배 접수)·FAQPage·BreadcrumbList, image sitemap, llms.txt 발견 링크.
 - 페이지 구성: 허브 9(처음으로 가기, 모델별 수리 항목, 수리 사례, 수리 가격, 서비스 지역 안내, 오시는 길·택배, FAQ, 보험 처리 관련 안내, 공식 채널) · 아이폰 핵심 수리 9(액정, 배터리, 후판·하우징, 침수, 전원 불량·메인보드, 데이터 복구, 카메라, 스피커·마이크·버튼, 와이파이·유심) · 기기 6(아이패드·맥북·고프로·닌텐도 스위치) · 안내·권위 10(대표 소개, 공식센터 비교, 보증·AS, 충전 불량, 수리 시간, 견적 기준, 수리 전 준비, 배터리 부풀음, 화면 멈춤, 고스트 터치) · 수리 사례 10(아이폰 화면 줄, 아이폰 X 배터리 부풀음, 아이패드 전원 버튼 함몰, 아이패드 액정 파손, 맥북 에어 M1 배터리, 고프로 SD 카드, 닌텐도 스위치 충전 단자, 서피스 프로 액정, 아이팟 카메라 제거, 블랙베리 유심 슬롯) · 서비스 지역 9(두정동·불당동·쌍용동·성정동·성성동·백석동·구성동·대흥동·탕정면).
 

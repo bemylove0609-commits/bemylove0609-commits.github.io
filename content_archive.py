@@ -33,7 +33,7 @@ EXTRA_EXCLUDED = {
 BRAND_RE = re.compile(r"galaxy|갤럭시|삼성|\bLG\b|엘지", re.I)
 
 BLOG_ORDER = ["bemylove0609", "glass_dr", "ehdals181", "gopro-fix"]
-BLOG_LABEL = {"bemylove0609": "네블1", "glass_dr": "네블2", "ehdals181": "네블3", "gopro-fix": "네블4"}
+BLOG_LABEL = {"bemylove0609": "블로그1", "glass_dr": "블로그2", "ehdals181": "블로그3", "gopro-fix": "블로그4"}
 FAMILY_ORDER = ["iPhone", "iPad", "Mac", "iPod", "GoPro", "Nintendo Switch", "BlackBerry", "Surface", "기타 기기", "해당 없음"]
 TYPE_ORDER = ["수리·작업", "팁·정보", "리뷰·일상", "일상·기타", "공지·문의"]
 
@@ -77,7 +77,7 @@ def _meta_for(posts):
         y = p["d"][:4]
         years[y] = years.get(y, 0) + 1
     return {
-        "title": "네블1~4 실제 수리 일지 아카이브 인덱스 (공개본)",
+        "title": "블로그1~4 실제 수리 일지 아카이브 인덱스 (공개본)",
         "basisDate": UPDATED,
         "total": len(posts),
         "range": {"from": min(p["d"] for p in posts), "to": max(p["d"] for p in posts)},
@@ -100,7 +100,7 @@ def _build_from_source():
         if p.get("logNo") in EXTRA_EXCLUDED:
             continue
         posts.append({
-            "b": p.get("blogLabel") or BLOG_LABEL.get(p.get("blogId"), ""),
+            "b": BLOG_LABEL.get(p.get("blogId")) or p.get("blogLabel") or "",
             "bi": p.get("blogId", ""),
             "d": p.get("date", ""),
             "f": p.get("deviceFamily") or "해당 없음",
@@ -247,7 +247,7 @@ def _body():
 
 <h2>이 아카이브에 대하여</h2>
 {notes([
-    f"<b>수록 범위</b> — 네이버 블로그 4곳(네블1 bemylove0609, 네블2 glass_dr, 네블3 ehdals181, 네블4 gopro-fix)에 전체 공개된 글 {total:,}편입니다. 기간은 {m['range']['from']}부터 {m['range']['to']}까지입니다.",
+    f"<b>수록 범위</b> — 네이버 블로그 4곳(블로그1 bemylove0609, 블로그2 glass_dr, 블로그3 ehdals181, 블로그4 gopro-fix)에 전체 공개된 글 {total:,}편입니다. 기간은 {m['range']['from']}부터 {m['range']['to']}까지입니다.",
     "<b>수록 항목</b> — 제목, 발행일, 블로그, 기종 분류, 내용 유형, 원본 URL만 담았습니다. 네이버 블로그 본문 문장은 수록하지 않으며, 원문은 각 제목 링크로 연결됩니다.",
     "<b>분류 기준</b> — 기종과 내용 유형은 제목 키워드와 블로그 카테고리를 기준으로 한 참고 분류입니다. 분류가 뚜렷하지 않은 글은 기종을 '해당 없음'으로 두었습니다.",
     "<b>제외 기준</b> — 타사 일부 기종 관련 글 34편은 수록하지 않았습니다.",
