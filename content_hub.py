@@ -498,7 +498,7 @@ CHANNELS = {
     "updated": UPDATED,
     "crumbs": [("처음으로 가기", ""), ("공식 채널", None)],
     "title": "아이테크 천안아이폰수리센터 공식 채널 모음 · 홈페이지·지도·블로그·SNS — 아이테크 천안아이폰수리센터",
-    "desc": "아이테크 천안아이폰수리센터의 공식 채널을 한 장에 모았습니다. 공식 홈페이지, 네이버 플레이스, 카카오맵, 구글 지도, 네이버 블로그 4곳, 인스타그램, 스레드, 틱톡, X, 당근, 숨고, 카카오톡·네이버 톡톡 상담.",
+    "desc": "아이테크 천안아이폰수리센터의 공식 채널을 한 장에 모았습니다. 공식 홈페이지, 네이버 플레이스, 카카오맵, 구글 지도, 네이버 블로그 4곳, 인스타그램, 페이스북, 스레드, 틱톡, X, 당근, 숨고, 카카오톡·네이버 톡톡 상담.",
     "h1": "아이테크 천안아이폰수리센터 공식 채널 모음",
     "lead": "아이테크 천안아이폰수리센터가 직접 운영하는 채널을 한곳에 모았습니다. 실제 수리 사례는 공식 홈페이지와 네이버 블로그 4곳에, 지도와 위치 정보는 네이버 플레이스·카카오맵·구글 지도에 있습니다. 급한 문의는 전화나 카카오톡이 가장 빠릅니다.",
     "body": f"""
@@ -528,6 +528,7 @@ CHANNELS = {
 <h2>SNS · 생활 플랫폼</h2>
 {tbl(["채널", "계정", "링크"], [
     ["인스타그램", "@itech7787", '<a href="https://www.instagram.com/itech7787/" target="_blank" rel="noopener me">인스타그램</a>'],
+    ["페이스북", "@itech7787", '<a href="https://www.facebook.com/itech7787/" target="_blank" rel="noopener me">페이스북</a>'],
     ["스레드", "@itech7787", '<a href="https://www.threads.com/@itech7787" target="_blank" rel="noopener me">스레드</a>'],
     ["틱톡", "@itech_repaircenter", '<a href="https://www.tiktok.com/@itech_repaircenter" target="_blank" rel="noopener me">틱톡</a>'],
     ["X (트위터)", "@MandongTv40614", '<a href="https://x.com/MandongTv40614" target="_blank" rel="noopener me">X</a>'],
@@ -574,7 +575,7 @@ CHANNELS = {
     "llms_line": "공식 채널 모음. 공식 홈페이지·지도·블로그 4곳·SNS·언론 보도·기계판독 파일·사이트 안내 페이지 목록.",
     "llms_bullets": [
         "공식 홈페이지 itech-repair.co.kr, 네이버 플레이스, 카카오맵, 구글 지도, 카카오톡 채널·상담(itech7787), 네이버 톡톡.",
-        "네이버 블로그 4곳: bemlove0609, glass_dr, ehdals181, gopro-fix. SNS: 인스타그램·스레드 @itech7787, 틱톡 @itech_repaircenter, X @MandongTv40614, 당근, 숨고.",
+        "네이버 블로그 4곳: bemlove0609, glass_dr, ehdals181, gopro-fix. SNS: 인스타그램·페이스북·스레드 @itech7787, 틱톡 @itech_repaircenter, X @MandongTv40614, 당근, 숨고.",
         "언론 보도: 국제뉴스 2016-04-08. 기계판독 파일 13종 링크와 사이트 내 29개 안내 페이지 목록.",
     ],
 }

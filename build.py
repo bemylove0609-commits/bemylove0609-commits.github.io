@@ -72,13 +72,13 @@ def _dedupe(seq):
     return out
 
 
-# 기존 공식 채널 18개 + 이 GitHub Pages 서브사이트(양방향 sameAs 유지, 중복 제거)
+# 기존 공식 채널 19개 + 이 GitHub Pages 서브사이트(양방향 sameAs 유지, 중복 제거)
 SAMEAS = _dedupe([c["url"] for c in STORE["channels"]] + [SITE + "/"])
 
 UTM_HOSTS = (
     "itech-repair.co.kr", "blog.naver.com", "m.place.naver.com", "place.map.kakao.com",
     "www.google.com", "maps.google.com", "pf.kakao.com", "talk.naver.com", "soomgo.com",
-    "www.daangn.com", "www.instagram.com", "www.threads.com", "www.tiktok.com", "x.com",
+    "www.daangn.com", "www.instagram.com", "www.facebook.com", "www.threads.com", "www.tiktok.com", "x.com",
     "www.gukjenews.com",
 )
 
