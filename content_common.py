@@ -17,7 +17,7 @@ def dims(name):
     return _DIMS[name]
 
 
-def img(name, alt, priority=False, lazy=True, caption=None, cls="photo"):
+def img(name, alt, priority=False, lazy=True, caption=None, cls="photo", style=None):
     w, h = dims(name)
     if priority:
         extra = ' fetchpriority="high" loading="eager" decoding="async"'
@@ -25,8 +25,9 @@ def img(name, alt, priority=False, lazy=True, caption=None, cls="photo"):
         extra = ' loading="lazy" decoding="async"'
     else:
         extra = ' decoding="async"'
+    style_attr = f' style="{style}"' if style else ''
     tag = (f'<img src="{PH}images/{name}" alt="{alt}" width="{w}" height="{h}"'
-           f'{extra} class="{cls}">')
+           f'{extra} class="{cls}"{style_attr}>')
     if caption:
         return f'<figure class="photo">{tag}<figcaption>{caption}</figcaption></figure>'
     return tag
