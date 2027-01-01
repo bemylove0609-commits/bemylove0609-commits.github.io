@@ -747,8 +747,8 @@ PRICE_CALC_SECTION = f'''<h2>수리비 계산기</h2>
 <p class="calc-src">가격은 이 페이지의 기종별 가격표(원본 기준일 {PRICE_REFERENCE_DATE})와 같은 값입니다. 예상 소요시간은 <a href="{{PH}}iphone-repair-time.html">수리 시간 안내</a>에 명시된 항목만 표시하고, 나머지는 정밀 점검 후 안내드립니다.</p>'''
 
 PRICE_CONDITIONS_SECTION = f'''<h2>수리 비용·추가 조건</h2>
-{tbl(["항목", "내용"], PRICE_CONDITIONS, label="수리 비용·추가 조건 표")}
-{faqs(F_PRICE_QUICK, "수리 비용 빠른 답변")}
+{tbl(["항목", "안내"], PRICE_CONDITIONS, label="수리 비용·추가 조건 표")}
+{faqs(F_PRICE_QUICK, "수리 비용 자주 묻는 질문")}
 <p class="calc-ref">※ 안내 기준일: {PRICE_GUIDE_DATE}</p>'''
 
 PRICE_TRACK_LINE = f'''<p class="statline">천안 1인 단일 매장 기준 <b>누적 수리 13,000건+</b> · 2013년 8월 개업</p>
