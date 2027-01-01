@@ -410,3 +410,35 @@ footer .copy{font-size:12.5px}
   .arc-group{flex-direction:column;gap:4px}
   .arc-glabel{padding-top:0}
 }
+
+/* ── GEO 보강 (2027-01-01): 누적 수리 각주 · 수리비 계산기 ───────────── */
+.statline{margin:14px 0 2px;font-size:15.5px;color:var(--navy);line-height:1.5}
+.statline b{color:var(--brand-dark)}
+.statnote{margin:0 0 14px;font-size:12.5px;color:var(--muted);line-height:1.55;letter-spacing:-.01em}
+.hero-statnote{grid-column:1/-1;margin:-4px 0 0;color:#98A5B5;font-size:12px}
+.calc{margin:14px 0 8px;padding:18px 18px 16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.calc [hidden]{display:none!important}
+.calc-step{margin:0 0 8px;font-size:13px;font-weight:800;color:var(--brand-dark);letter-spacing:.02em}
+.calc-step:not(:first-child){margin-top:16px}
+.calc-chips{display:flex;flex-wrap:wrap;gap:8px}
+.calc-chip{appearance:none;-webkit-appearance:none;border:1.5px solid #B9D5EA;background:#fff;color:var(--navy);font:inherit;font-size:14.5px;font-weight:700;line-height:1.35;border-radius:10px;padding:9px 14px;cursor:pointer;word-break:keep-all;transition:border-color .15s,background .15s,color .15s}
+.calc-chip:hover{border-color:var(--brand);color:var(--brand)}
+.calc-chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.calc-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.calc-sym{font-weight:600;font-size:14px;border-radius:999px;padding:8px 13px}
+.calc-hint{margin:0;font-size:14px;color:var(--muted)}
+.calc-result{margin-top:16px;padding:16px;background:#fff;border:1px solid #A9CDE8;border-left:4px solid var(--accent);border-radius:0 12px 12px 0}
+.calc-picked{margin:0 0 10px;font-size:15px;font-weight:800;color:var(--navy)}
+.calc-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 10px}
+.calc-out div{margin:0;padding:12px 14px;background:var(--brand-soft);border:1px solid #C9DFF0;border-radius:10px}
+.calc-out dt{font-size:12.5px;font-weight:700;color:var(--brand-dark)}
+.calc-out dd{margin:2px 0 0;font-size:18px;font-weight:800;color:var(--navy);line-height:1.35}
+.calc-meta{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.55}
+.calc-src{margin:8px 0 20px;font-size:13px;color:var(--muted);line-height:1.6}
+.calc-ref{margin:14px 0 0;font-size:13px;color:var(--muted);text-align:right}
+@media (max-width:520px){
+  .calc{padding:14px 12px 14px}
+  .calc-out{grid-template-columns:1fr}
+  .calc-chip{font-size:14px;padding:8px 12px}
+  .calc-ref{text-align:left}
+}

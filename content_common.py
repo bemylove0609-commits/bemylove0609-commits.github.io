@@ -7,6 +7,8 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PH = "{{R}}"
+# 누적 수리 13,000건+ 각주 — 홈·수리 가격·대표 소개에서 같이 쓰는 1줄 (기준 2027-01-01)
+TRACK_NOTE = "※ 2013년 8월 개업 이후 매장 누적 수리 건수 (자체 매출 집계 장부 기준 · 2027년 1월)"
 _DIMS = {}
 
 

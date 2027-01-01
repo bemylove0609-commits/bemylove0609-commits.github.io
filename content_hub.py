@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """허브 6페이지: 처음으로 가기, 모델별 수리 항목, 오시는 길, FAQ, 보험 처리 관련 안내, 채널."""
-from content_common import (PH, WP, img, tbl, faqs, kv, steps, notes, note, cards, cta, back, quickfind, before_after)
+from content_common import (PH, WP, img, tbl, faqs, kv, steps, notes, note, cards, cta, back, quickfind, before_after, TRACK_NOTE)
 from content_faq import FAQ_ALL
 
 UPDATED = "2026-12-23"
@@ -14,7 +14,19 @@ F_HOME = qs(0, 3, 5, 6, 8)
 F_SERVICES = qs(3, 4, 5, 15)
 F_VISIT = qs(1, 2, 3, 4, 5)
 F_INSURANCE = qs(11, 6, 9, 8)
-F_PRICE = qs(6, 7, 9, 8)
+# 수리 가격 페이지 — 가격표 바로 아래 「수리 비용·추가 조건」과 함께 두는 결론 우선 짧은 FAQ 4개 (기준일 2027-01-01, 본진과 같은 문구)
+F_PRICE_QUICK = [
+    ("표시된 수리비 외에 추가 금액이 생기나요?",
+     "단순 부품 교체는 표시된 금액(부가세 포함, 현금·카드 동일) 그대로입니다. 침수 세척·메인보드 회로 손상·동시 파손 등 추가 작업이 필요한 경우에만 작업 전 먼저 안내하고 동의를 받은 뒤 진행합니다."),
+    ("수리가 불가능하면 점검비가 나오나요?",
+     "0원(무료)입니다. 정밀 점검 후 수리 불가 판정이거나 고객이 수리를 취소하면 점검료를 받지 않습니다."),
+    ("어떤 부품으로 수리하나요? 외주인가요?",
+     "외주 없이 대표가 직접 수리하며, 부품은 기기 추출 정품·재생·호환 등급 중에서 기종과 증상에 맞게 사전 안내 후 선택하실 수 있습니다."),
+    ("수리하면 데이터가 지워지나요? 보증 제외 조건은 무엇인가요?",
+     "기본적으로 데이터 초기화 없이 진행하지만, 안전을 위해 사전 백업을 권장합니다. 기존 30일 자체 보증에서 사용자 외부 충격·파손·침수 재발 등은 제외됩니다."),
+]
+F_PRICE_GENERAL = qs(6, 7, 9, 8)
+F_PRICE = F_PRICE_QUICK + F_PRICE_GENERAL
 
 # 증상별 빠른 찾기 칩 (처음으로 가기·모델별 수리 항목에서 공용)
 QUICK_FIND = [
@@ -43,20 +55,20 @@ INDEX = {
     "type": "home",
     "priority": "1.0",
     "changefreq": "weekly",
-    "updated": UPDATED,
-    "title": "아이테크 천안아이폰수리센터 · 천안 신부동 아이폰·아이패드·맥북·고프로 수리 13년",
+    "updated": "2027-01-01",
+    "title": "아이테크 천안아이폰수리센터 · 천안 신부동 아이폰·아이패드·맥북·고프로 수리 14년 차",
     "desc": "천안 신부동 캐럿21 809호 아이테크 천안아이폰수리센터. 천안 1인 단일 매장 기준 누적 수리 13,000건+, 2013년부터. 아이폰·아이패드·맥북·고프로·닌텐도 스위치를 수리합니다. 침수·전원 불량·메인보드(BGA)·데이터 복구, 간단 수리는 보통 15분~2시간, 전국 택배.",
     "h1": "아이테크 천안아이폰수리센터",
     "lead": "아이테크 천안아이폰수리센터입니다. 2013년부터 같은 자리에서 아이폰·아이패드·맥북·고프로·닌텐도 스위치를 고쳐 왔습니다. 화면·배터리처럼 간단한 교체는 보통 15분에서 2시간, 메인보드·침수는 점검 후 예상 비용을 먼저 안내드립니다. 전국 택배 접수도 됩니다.",
     "hero": {
         "img": "hero-bench.jpg",
         "alt": "아이테크 천안아이폰수리센터 작업대에서 현미경과 인두기로 메인보드를 수리하는 모습",
-        "facts": ["2013년 개업 · 같은 자리 13년", "천안 1인 단일 매장 기준 누적 수리 13,000건+", "단순 교체 15분~2시간", "보증 1달(30일)", "전국 택배 접수"],
+        "facts": ["2013년 개업 · 같은 자리 14년 차", "천안 1인 단일 매장 기준 누적 수리 13,000건+", "단순 교체 15분~2시간", "보증 1달(30일)", "전국 택배 접수"],
     },
     "body": f"""
 <div class="strip" aria-label="아이테크 천안아이폰수리센터 신뢰 지표">
   <div><b>2013년~</b><span>천안 1인 단일 매장 기준 누적 수리 <span class="nw">13,000건+</span></span></div>
-  <div><b>13년차</b><span>대표 1인 직접 수리</span></div>
+  <div><b>14년 차</b><span>대표 1인 직접 수리</span></div>
   <div><b>15분~2시간</b><span>액정·배터리 단순 교체</span></div>
   <div><b>무료 점검</b><span>수리 불가 시 비용 없음</span></div>
   <div><b>30일 보증</b><span>부품·작업 1달 기준</span></div>
@@ -72,7 +84,7 @@ INDEX = {
     {"title": "아이폰 후판·하우징", "text": "뒷유리 균열과 하우징 들뜸, 무선충전 코일과 카메라 손상 여부를 함께 봅니다.", "href": "iphone-back-glass.html"},
     {"title": "아이폰 충전 불량", "text": "케이블과 충전기부터 충전 단자, 보드 회로까지 차례대로 짚어 봅니다.", "href": "iphone-charging.html"},
     {"title": "침수·메인보드·데이터 복구", "text": "물에 빠진 기기를 분해해 부식과 잔류 수분을 확인하고, 데이터를 살리는 쪽으로 먼저 봅니다.", "href": "water-damage.html"},
-    {"title": "전원 안 켜짐·메인보드", "text": "강제 재시동으로 안 되면 칩셋 단위로 원인을 찾습니다. BGA 리워크 13년입니다.", "href": "mainboard-power-short.html"},
+    {"title": "전원 안 켜짐·메인보드", "text": "강제 재시동으로 안 되면 칩셋 단위로 원인을 찾습니다. BGA 리워크 14년 차입니다.", "href": "mainboard-power-short.html"},
     {"title": "데이터 복구", "text": "무한사과, 복구 모드, 전원 불량으로 데이터를 열지 못하는 기기. 초기화 전 상담 필요.", "href": "data-recovery.html"},
     {"title": "아이패드 수리", "text": "액정·배터리·충전·메인보드. 모델 번호부터 확인한 뒤 작업 범위를 정합니다.", "href": "ipad.html"},
     {"title": "아이패드 액정 파손", "text": "유리만 교체할 수 있는 모델인지, 패널까지 봐야 하는 모델인지 구분합니다.", "href": "ipad-screen-repair.html"},
@@ -91,7 +103,7 @@ INDEX = {
 
 <h2>아이테크 천안아이폰수리센터를 고르는 이유</h2>
 {notes([
-    "<b>천안 1인 단일 매장 기준 누적 수리 13,000건+, 2013년부터</b> — 2013년 8월 20일 개업 후 13년, 충남 천안시 동남구 만남로 6 캐럿21 809호 같은 자리에서 대표 이동민이 1인으로 직접 수리해 왔습니다. 구 아이픽스코리아 천안직영점 출신입니다.",
+    "<b>천안 1인 단일 매장 기준 누적 수리 13,000건+, 2013년부터</b> — 2013년 8월 20일 개업 후 14년 차, 충남 천안시 동남구 만남로 6 캐럿21 809호 같은 자리에서 대표 이동민이 1인으로 직접 수리해 왔습니다. 구 아이픽스코리아 천안직영점 출신입니다.",
     "<b>보드 레벨·BGA 수리</b> — 메인보드를 통째로 바꾸는 대신 문제 칩셋을 찾아 인두기와 열풍기로 교체합니다. 다른 업체에서 수리 불가로 돌아온 기기도 다시 봅니다.",
     "<b>점검 무료·수리 불가 시 비용 없음</b> — 상태를 먼저 보고, 고칠 수 없으면 기본 작업비나 점검료를 받지 않습니다.",
     "<b>예상 비용을 먼저</b> — 분해 점검 후 상태와 예상 시간·비용을 먼저 말씀드리고, 동의하신 뒤 작업을 시작합니다.",
@@ -642,13 +654,114 @@ def _price_tables():
     return "\n".join(out)
 
 
+# ---- 수리 가격 페이지 부가 블록 (기준일 2027-01-01) ----------------------------------
+PRICE_GUIDE_DATE = "2027-01-01"
+# GEO 3 — 수리 비용·추가 조건 5행 표. 본진 수리 가격 안내와 같은 문구·기준.
+PRICE_CONDITIONS = [
+    ["점검료 (수리 불가 시)", "0원 (무료)"],
+    ["부가세 · 결제", "표시 금액은 부가세 포함 · 현금·카드 동일"],
+    ["추가 비용 발생 조건", "단순 교체 외 침수 세척·메인보드 손상·동시 파손 시 사전 안내 및 동의 후에만 발생"],
+    ["부품 등급", "기기 추출 정품 · 재생 · 호환 등급 (기종·증상별 사전 안내 후 선택)"],
+    ["작업 · 데이터", "대표 직접 수리 (외주 없음) · 기본 초기화 없음 (사전 백업 권장)"],
+]
+# GEO 2 — 누적 수리 13,000건+ 각주 (content_common.TRACK_NOTE를 홈·수리 가격·대표 소개에서 같이 쓴다)
+# GEO 4 — 정적 수리비 계산기. 위 REPAIR_PRICES 값만 그대로 쓰고 새 숫자는 넣지 않는다.
+CALC_DEVICE_LABELS = {
+    "아이폰 수리 비용": "아이폰",
+    "아이패드 수리 비용": "아이패드",
+    "맥북 수리 비용": "맥북",
+    "고프로 카메라 수리 비용": "고프로",
+    "닌텐도 스위치 수리 비용": "닌텐도 스위치",
+    "서피스 프로 수리 비용": "서피스 프로",
+}
+# 예상 소요시간은 수리 시간 안내 페이지(iphone-repair-time.html)에 명시된 항목만 적는다. 나머지는 정밀 점검 후 안내.
+CALC_TIME = {
+    ("아이폰 수리 비용", "액정 교체 수리"): "15분~2시간",
+    ("아이폰 수리 비용", "배터리 교체"): "15분~2시간",
+    ("아이패드 수리 비용", "강화유리·액정 교체 수리"): "15분~2시간",
+    ("아이패드 수리 비용", "배터리 교체"): "15분~2시간",
+    ("맥북 수리 비용", "배터리 교체"): "20분 안팎",
+}
+
+
+def _calc_html():
+    devs, groups = [], []
+    for di, (cat, rows) in enumerate(REPAIR_PRICES, start=1):
+        did = f"d{di}"
+        label = CALC_DEVICE_LABELS[cat]
+        devs.append(f'<button type="button" class="calc-chip" data-dev="{did}" aria-pressed="false">{label}</button>')
+        btns = []
+        for name, price, _lo, _hi in rows:
+            t = CALC_TIME.get((cat, name), "")
+            tattr = f' data-time="{t}"' if t else ""
+            btns.append(
+                f'<button type="button" class="calc-chip calc-sym" data-dev="{did}" data-name="{name}"'
+                f' data-price="{price}"{tattr} aria-pressed="false">{name}</button>')
+        groups.append(f'<div class="calc-syms" data-dev="{did}" data-label="{label}" hidden>' + "".join(btns) + "</div>")
+    script = (
+        '<script>(function(){var r=document.getElementById("calc");if(!r)return;'
+        'var dv=r.querySelectorAll(".calc-chip[data-dev]:not(.calc-sym)"),gp=r.querySelectorAll(".calc-syms"),'
+        'sy=r.querySelectorAll(".calc-sym"),hint=document.getElementById("calc-hint"),'
+        'box=document.getElementById("calc-result"),pk=document.getElementById("calc-picked"),'
+        'pr=document.getElementById("calc-price"),tm=document.getElementById("calc-time");'
+        'function press(l,on){for(var i=0;i<l.length;i++){l[i].setAttribute("aria-pressed",l[i]===on?"true":"false");}}'
+        'function hide(){box.hidden=true;pk.textContent="";pr.textContent="";tm.textContent="";press(sy,null);}'
+        'for(var i=0;i<dv.length;i++){dv[i].addEventListener("click",function(){'
+        'var id=this.getAttribute("data-dev");press(dv,this);hide();'
+        'for(var k=0;k<gp.length;k++){gp[k].hidden=gp[k].getAttribute("data-dev")!==id;}'
+        'if(hint){hint.hidden=true;}});}'
+        'for(var j=0;j<sy.length;j++){sy[j].addEventListener("click",function(){'
+        'press(sy,this);var g=this.parentNode;'
+        'pk.textContent=g.getAttribute("data-label")+" · "+this.getAttribute("data-name");'
+        'pr.textContent=this.getAttribute("data-price");'
+        'tm.textContent=this.getAttribute("data-time")||"정밀 점검 후 안내";'
+        'box.hidden=false;});}'
+        '})();</script>'
+    )
+    return f'''<div class="calc" id="calc">
+  <p class="calc-step" id="calc-step1">1단계 · 기기 선택</p>
+  <div class="calc-chips" role="group" aria-labelledby="calc-step1">{''.join(devs)}</div>
+  <p class="calc-step" id="calc-step2">2단계 · 증상 선택</p>
+  <p class="calc-hint" id="calc-hint">기기를 먼저 선택하면 그 기기의 수리 항목이 나옵니다.</p>
+  {''.join(groups)}
+  <div class="calc-result" id="calc-result" hidden aria-live="polite">
+    <p class="calc-picked" id="calc-picked"></p>
+    <dl class="calc-out">
+      <div><dt>예상 비용 범위</dt><dd class="calc-price" id="calc-price"></dd></div>
+      <div><dt>예상 소요시간</dt><dd id="calc-time"></dd></div>
+    </dl>
+    <p class="calc-meta">부가세 포함 · 현금/카드 동일 · 기준일 {PRICE_GUIDE_DATE} · 정밀 점검 후 최종 확정</p>
+    <div class="btnrow left cta-row">
+      <a class="btn phone" href="tel:+821090907382">전화 상담 010-9090-7382</a>
+      <a class="btn kakao" href="https://pf.kakao.com/_EGlxan/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+      <a class="btn naver" href="https://talk.naver.com/ct/wcautu" target="_blank" rel="noopener">네이버 톡톡</a>
+    </div>
+  </div>
+</div>
+{script}'''
+
+
+PRICE_CALC_SECTION = f'''<h2>수리비 계산기</h2>
+<p>기종과 증상을 고르면 아래 가격표에 있는 대략적인 비용 범위를 바로 보여 드립니다. 표시 금액은 부가세 포함이고 현금과 카드가 같으며, 최종 비용은 정밀 점검 후 확정됩니다.</p>
+{_calc_html()}
+<p class="calc-src">가격은 이 페이지의 기종별 가격표(원본 기준일 {PRICE_REFERENCE_DATE})와 같은 값입니다. 예상 소요시간은 <a href="{{PH}}iphone-repair-time.html">수리 시간 안내</a>에 명시된 항목만 표시하고, 나머지는 정밀 점검 후 안내드립니다.</p>'''
+
+PRICE_CONDITIONS_SECTION = f'''<h2>수리 비용·추가 조건</h2>
+{tbl(["항목", "내용"], PRICE_CONDITIONS, label="수리 비용·추가 조건 표")}
+{faqs(F_PRICE_QUICK, "수리 비용 빠른 답변")}
+<p class="calc-ref">※ 안내 기준일: {PRICE_GUIDE_DATE}</p>'''
+
+PRICE_TRACK_LINE = f'''<p class="statline">천안 1인 단일 매장 기준 <b>누적 수리 13,000건+</b> · 2013년 8월 개업</p>
+<p class="statnote">{TRACK_NOTE}</p>'''
+
+
 REPAIR_PRICE = {
     "slug": "repair-price",
     "file": "repair-price.html",
     "type": "hub",
     "priority": "0.9",
     "changefreq": "monthly",
-    "updated": UPDATED,
+    "updated": PRICE_GUIDE_DATE,
     "crumbs": [("처음으로 가기", ""), ("수리 가격", None)],
     "title": "수리 가격 · 기종별 수리 비용 안내 — 아이테크 천안아이폰수리센터",
     "desc": "아이테크 천안아이폰수리센터 공식 홈페이지 수리 비용 안내를 그대로 옮긴 가격표입니다. 천안 1인 단일 매장 기준 누적 수리 13,000건+, 2013년부터. 아이폰·아이패드·맥북·고프로·닌텐도 스위치·서피스 프로 6개 기종 30개 항목의 가격 범위와 기준일(2026-12-19).",
@@ -658,12 +771,15 @@ REPAIR_PRICE = {
 {img("hero-bench.jpg", "아이테크 천안아이폰수리센터 작업대에서 현미경과 인두기로 메인보드를 수리하는 모습", priority=True, caption="현미경과 인두기로 메인보드를 확인하는 작업대 — 아이테크 천안아이폰수리센터")}
 {note(f'<b>원본 가격표 기준:</b> <a href="{PRICE_SOURCE_URL}" target="_blank" rel="noopener">아이테크 천안아이폰수리센터 공식 홈페이지 수리 비용 안내</a>의 가격표(기준일 {PRICE_REFERENCE_DATE})를 그대로 옮겼습니다. 금액은 모델·파손 상태·부품 수급에 따라 달라지는 대략적인 범위입니다.')}
 <p>기종별 대략적인 수리 비용 기준표입니다. 정확한 비용은 파손 상태와 모델, 점검 결과에 따라 달라질수 있으며 방문·사진 상담 때 안내해 드립니다. 기기 연식과 모델 라인업에 따라 가격 차이가 크니 정확한 수리 비용보다는 대략적인 안내 용도로 봐 주세요.</p>
+{PRICE_CALC_SECTION}
 {_price_tables()}
 <p>※ 위 비용은 대략적인 기준이며, 모델과 파손 상태, 부품 수급 상황에 따라 달라질 수 있습니다. 수리 전 무료 점검으로 정확한 견적을 안내해 드리며, 수리가 불가한 경우 점검료는 청구하지 않습니다.</p>
+{PRICE_TRACK_LINE}
 <p>문의 전화: <a href="tel:+821090907382">010-9090-7382</a> · 카카오톡: itech7787<br>주소: 충남 천안시 동남구 만남로 6 캐럿21 809호<br>영업시간: 평일 10:00~20:00 · 토요일 10:00~17:00 · 일요일 휴무</p>
 <p>기준일: {PRICE_REFERENCE_DATE} (예상 비용 범위이며, 기기 상태에 따라 달라질 수 있습니다.)</p>
 <p>결제는 카드·계좌입금·현금 모두 같은 금액이고, 수리후 보증은 수리 부품·작업 기준 1달(30일)입니다. 점검이 무료이며, 수리가 불가능한 경우에는 작업비를 받지 않습니다. 여행자보험·일상생활배상책임보험 청구용 수리 서류가 필요하면 <a href="{PH}insurance.html">보험 처리 관련 안내</a>를 먼저 확인해 주세요. 기종별 수리 항목은 <a href="{PH}services.html">모델별 수리 항목</a>에서 찾아볼수 있고, 방문·택배 접수 방법은 <a href="{PH}visit.html">오시는 길·택배</a>에 정리해 두었습니다. 점검 결과에 따라 정확한 견적은 상담 때 안내받을수 있고, 택배로 보내시면 도착 후 점검까지 보통 하루~이틀 걸릴수 있습니다.</p>
-{faqs(F_PRICE)}
+{PRICE_CONDITIONS_SECTION}
+{faqs(F_PRICE_GENERAL)}
 {note(f'<b>원본 가격표 기준:</b> 이 페이지의 가격 범위는 아이테크 천안아이폰수리센터 공식 홈페이지의 <a href="{PRICE_SOURCE_URL}" target="_blank" rel="noopener">수리 비용 안내</a>(기준일 {PRICE_REFERENCE_DATE})를 그대로 옮긴 것입니다. 실제 비용은 점검 후 안내드립니다.')}
 {cta("정확한 비용은 점검 후 안내")}
 {back("index.html", "처음으로 가기")}

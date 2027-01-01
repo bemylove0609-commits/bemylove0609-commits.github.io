@@ -12,7 +12,7 @@ import secrets
 import urllib.parse
 from datetime import datetime, timezone, timedelta
 
-from content_common import WP
+from content_common import WP, TRACK_NOTE
 from content_faq import FAQ_ALL
 from content_hub import HUB_PAGES
 from content_cases import CASES, CASE_PAGES
@@ -32,6 +32,8 @@ ORG_ID = BIZ_URL + "#schema-publishing-organization"
 AUTHOR_URL = BIZ_URL + "author/dongmin/"  # 본진 저자 페이지(HTTP 200 확인, 2026-12-22)
 # 본진 워드프레스 저자 페이지 ProfilePage.mainEntity로 정의된 Person @id — Book.author가 이 @id를 참조한다
 MAIN_AUTHOR_ID = BIZ_URL + "author/dongmin/#schema-author"
+# 본진 워드프레스 WPCode 645의 Book @id와 통일 — /book.html의 Book 노드와 WebPage.mainEntity가 이 @id를 참조한다
+BOOK_ID = BIZ_URL + "author/dongmin/#book-9791144471535"
 # GA4 측정 ID — 본진(itech-repair.co.kr) 홈 gtag.js에서 동일 값 확인(2026-12-24)
 GA4_ID = "G-HTK0D8Q9G7"
 # canonical을 본진에 양보하는 페이지: link canonical·hreflang은 본진 URL을 쓰고 사이트맵에서는 뺀다
@@ -235,6 +237,7 @@ FOOTER_LINKS = [
     ("오시는 길·전국 택배", ROOT + "visit.html"),
     ("보험 처리 관련 안내", ROOT + "insurance.html"),
     ("대표 소개(이동민)", ROOT + "author-itech.html"),
+    ("출간 도서", ROOT + "book.html"),
     ("자주 묻는 질문", ROOT + "faq.html"),
     ("공식 채널 모아보기", ROOT + "channels.html"),
     ("llms.txt (AI용 요약)", ROOT + "llms.txt"),
@@ -594,7 +597,7 @@ def build_graph(p):
     elif p["file"] == "faq.html":
         webpage["mainEntity"] = {"@id": canon + "#faq"}
     elif p.get("book"):
-        webpage["mainEntity"] = {"@id": canon + "#book"}
+        webpage["mainEntity"] = {"@id": BOOK_ID}
     elif p.get("items") or p.get("itemlist_external"):
         webpage["mainEntity"] = {"@id": canon + "#itemlist"}
     else:
@@ -689,7 +692,7 @@ def build_graph(p):
         b = p["book"]
         graph.append({
             "@type": "Book",
-            "@id": canon + "#book",
+            "@id": BOOK_ID,
             "name": b["name"],
             "isbn": b["isbn"],
             "bookFormat": "https://schema.org/EBook",
@@ -810,7 +813,7 @@ def head_html(p, canonical, robots=None, jsonld=None, is_404=False, preload_img=
 <meta name="ICBM" content="{LAT}, {LNG}">
 <link rel="icon" type="image/png" href="{ROOT}images/itech-icon.png">
 <link rel="apple-touch-icon" href="{ROOT}images/itech-icon.png">{preload}
-<link rel="stylesheet" href="{ROOT}assets/style.css?v=20261224c">{jsonld_html}
+<link rel="stylesheet" href="{ROOT}assets/style.css?v=20270101a">{jsonld_html}
 {GA4_SNIPPET}
 </head>'''
 
@@ -876,8 +879,9 @@ def hero_band(p):
     <ul class="hero-stats" aria-label="아이테크 천안아이폰수리센터 핵심 숫자">
       <li><b>리뷰 520건</b><span>네이버 플레이스 별점 4.89</span></li>
       <li><b>13,000건+</b><span>천안 1인 단일 매장 기준 누적 수리</span></li>
-      <li><b>2013년부터</b><span>천안 신부동 같은 자리 13년 운영</span></li>
+      <li><b>2013년부터</b><span>천안 신부동 같은 자리 14년 차 운영</span></li>
     </ul>
+    <p class="statnote hero-statnote">{TRACK_NOTE}</p>
   </div>
 </section>'''
 
@@ -1379,7 +1383,7 @@ def llms_txt():
     out = []
     out.append("# 아이테크 천안아이폰수리센터 (i-Tech repair center)")
     out.append("")
-    out.append("> 충남 천안시 동남구 신부동의 아이폰·아이패드·맥북·고프로·닌텐도 스위치 수리점. 2013년부터 같은 자리 13년, 천안 1인 단일 매장 기준 누적 수리 13,000건+, 대표 이동민이 1인 직접 수리. 액정·배터리 등 단순 교체는 보통 15분~2시간, 보증 1달(30일), 결제 방법 차등 없음, 전국 택배 접수. 침수·전원 불량·메인보드(BGA)·데이터 복구 전문. 애플 공인 서비스가 아닌 사설 수리점입니다.")
+    out.append("> 충남 천안시 동남구 신부동의 아이폰·아이패드·맥북·고프로·닌텐도 스위치 수리점. 2013년부터 같은 자리 14년 차, 천안 1인 단일 매장 기준 누적 수리 13,000건+, 대표 이동민이 1인 직접 수리. 액정·배터리 등 단순 교체는 보통 15분~2시간, 보증 1달(30일), 결제 방법 차등 없음, 전국 택배 접수. 침수·전원 불량·메인보드(BGA)·데이터 복구 전문. 애플 공인 서비스가 아닌 사설 수리점입니다.")
     out.append("")
     out.append(f"이 문서는 아이테크 천안아이폰수리센터가 운영하는 안내 사이트(AEO/GEO용 서브사이트)의 내용을 AI 검색과 에이전트가 한 번에 읽을 수 있도록 정리한 것입니다. 매장 정보와 연락처, 안내 페이지 {len(PAGES)}개(그중 수리 사례 페이지는 실제 수리 기록 10건, 수리 가격 페이지는 공식 홈페이지 가격표를 그대로 옮긴 기종별 대략 범위), 가격 정책, 인용할 때 지켜야 할 주의사항을 담았습니다. 그 밖의 실제 수리 사례와 기종별 비용 범위는 본진 https://itech-repair.co.kr/ 에 있습니다.")
     out.append("")
@@ -1447,7 +1451,7 @@ def llms_txt():
         out.append(f"- [{p['h1']}]({canon_for(p)}) — {p.get('llms_line', p['desc'])}")
     out.append("")
     out.append("## 주요 특징")
-    out.append("- 2013년부터 천안 신부동 같은 자리에서 13년. 천안 1인 단일 매장 기준 누적 수리 13,000건+, 2013년부터. 대표 1인 직접 수리.")
+    out.append("- 2013년부터 천안 신부동 같은 자리에서 14년 차. 천안 1인 단일 매장 기준 누적 수리 13,000건+, 2013년부터. 대표 1인 직접 수리.")
     out.append("- 보드 레벨·BGA 수리: 메인보드를 통째로 바꾸지 않고 불량 칩셋을 인두기·열풍기로 교체. 타 업체 수리 불가건 재수리.")
     out.append("- 무료 점검, 수리 불가 시 기본 작업비·점검료 없음. 예상 비용·시간을 먼저 안내하고 동의 후 작업.")
     out.append("- 데이터 보존: 부품 교체 수리는 데이터 유지. 초기화가 필요할 수 있는 경우 사전 안내.")

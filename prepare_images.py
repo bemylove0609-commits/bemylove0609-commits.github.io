@@ -107,7 +107,7 @@ def make_og(logo):
         f_big = f_mid = f_sm = ImageFont.load_default()
     d.text((40, 250), "아이테크", font=f_big, fill=(255, 255, 255))
     d.text((40, 308), "천안아이폰수리센터", font=f_mid, fill=(242, 163, 58))
-    d.text((40, 372), "천안 신부동 · 2013년부터 13년", font=f_sm, fill=(214, 230, 244))
+    d.text((40, 372), "천안 신부동 · 2013년부터 14년 차", font=f_sm, fill=(214, 230, 244))
     d.text((40, 410), "아이폰·아이패드·맥북·고프로·닌텐도 스위치", font=f_sm, fill=(214, 230, 244))
     d.text((40, 448), "침수 · 전원 불량 · 메인보드 · 데이터 복구", font=f_sm, fill=(214, 230, 244))
     d.rectangle([40, 515, 460, 518], fill=(1, 112, 185))

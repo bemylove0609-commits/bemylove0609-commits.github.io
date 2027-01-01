@@ -42,8 +42,8 @@ YIELDED_META = {
         "type": "hub",
         "priority": "0.9",
         "changefreq": "monthly",
-        "updated": "2026-12-23",
-        "faq_count": 4,
+        "updated": "2027-01-01",
+        "faq_count": 8,
         "has_service": False,
     },
 }
@@ -52,6 +52,7 @@ BIZ_ID = BIZ_URL + "#localbusiness"
 ORG_ID = BIZ_URL + "#schema-publishing-organization"
 AUTHOR_URL = BIZ_URL + "author/dongmin/"  # 본진 저자 페이지(HTTP 200 확인, 2026-12-22)
 MAIN_AUTHOR_ID = BIZ_URL + "author/dongmin/#schema-author"  # 본진 ProfilePage.mainEntity Person @id — Book.author 참조
+BOOK_ID = BIZ_URL + "author/dongmin/#book-9791144471535"  # 본진 WPCode 645와 통일한 Book @id — /book.html Book 노드·WebPage.mainEntity 참조
 GSC_META = "-XtlcKJPE5gcmYBiEQshGPLZocR4W26OSQh1jVn499o"
 NAVER_META = "8e4d35d8b62b9a0aa278cb8a8e189b25252e48b1"
 DAUM_HASH = "#DaumWebMasterTool:e039bedc8246884e7e140989715a1ea3ef82bddd0d5b83f07c281280539af887:ANvGM16H7lreemQleAEgWQ=="
@@ -330,7 +331,7 @@ for s in SLUGS:
                 if meta["type"] == "profile":
                     exp_me = SITE + "/#person"
                 elif meta["type"] == "book":
-                    exp_me = meta["url"] + "#book"
+                    exp_me = BOOK_ID
                 elif meta["type"] == "case":
                     exp_me = meta["url"] + "#article"
                 elif meta["type"] == "area":
@@ -357,8 +358,8 @@ for s in SLUGS:
                         for bkf in ("@id", "name", "isbn", "author", "publisher", "url", "inLanguage", "image", "description"):
                             if not bk.get(bkf):
                                 err(f"{s}: Book {bkf} 비어 있음")
-                        if bk.get("@id") != meta["url"] + "#book":
-                            err(f"{s}: Book @id 오류 {bk.get('@id')!r}")
+                        if bk.get("@id") != BOOK_ID:
+                            err(f"{s}: Book @id 오류 {bk.get('@id')!r} != {BOOK_ID!r}")
                         if bk.get("isbn") != "979-11-444-7153-5":
                             err(f"{s}: Book isbn 불일치 {bk.get('isbn')!r}")
                         if (bk.get("author") or {}).get("@id") != MAIN_AUTHOR_ID:
@@ -438,11 +439,12 @@ for s in SLUGS:
                         offs = [o for g in groups for o in (g.get("itemListElement") or [])]
                         if len(offs) != 30:
                             err(f"repair-price.html: 가격 Offer {len(offs)}개 (30개여야 함)")
-                        # 화면 표(6개×5행)와 이름·범위·통화 일치
-                        tables = doc.xpath("//article//table")
+                        # 화면 표(6개×5행)와 이름·범위·통화 일치 — 헤더가 '수리 항목/대략 비용'인 가격표만 센다(추가 조건 표는 별도 검사)
+                        tables = [t for t in doc.xpath("//article//table")
+                                  if [" ".join(x.text_content().split()) for x in t.xpath("./thead/tr/th")][:2] == ["수리 항목", "대략 비용"]]
                         rows = []
                         for tb in tables:
-                            for tr in tb.xpath(".//tbody/tr"):
+                            for tr in tb.xpath("./tbody/tr"):
                                 tds = [" ".join(td.text_content().split()) for td in tr.xpath("./td")]
                                 if len(tds) >= 2:
                                     rows.append((tds[0], tds[1]))
@@ -478,6 +480,54 @@ for s in SLUGS:
                         # 출처 링크 필수(상단·하단)
                         if len(doc.xpath("//article//a[contains(@href,'itech-repair.co.kr/repair-price/')]")) < 2:
                             err("repair-price.html: 원본 가격표 출처 링크(상단·하단) 부족")
+                        # GEO 1 — 가격표 H2 제목 6개(맥북 수리 비용 포함) 확인
+                        _h2s = [" ".join(h.text_content().split()) for h in doc.xpath("//article//h2")]
+                        for _need_h2 in ("아이폰 수리 비용", "아이패드 수리 비용", "맥북 수리 비용", "고프로 카메라 수리 비용", "닌텐도 스위치 수리 비용", "서피스 프로 수리 비용"):
+                            if _need_h2 not in _h2s:
+                                err(f"repair-price.html: 가격표 H2 '{_need_h2}' 없음")
+                        if "<h2>맥북 수리 비용</h2>" not in raw:
+                            err("repair-price.html: <h2>맥북 수리 비용</h2> 표기 아님")
+                        # GEO 3 — 수리 비용·추가 조건 5행 표 + 결론 우선 FAQ 4개 + 안내 기준일 2027-01-01
+                        _cond = doc.xpath("//article//table[@aria-label='수리 비용·추가 조건 표']")
+                        if len(_cond) != 1:
+                            err("repair-price.html: '수리 비용·추가 조건' 표 없음")
+                        else:
+                            _crows = [[" ".join(td.text_content().split()) for td in tr.xpath("./td")] for tr in _cond[0].xpath("./tbody/tr")]
+                            _exp_cond = [
+                                ["점검료 (수리 불가 시)", "0원 (무료)"],
+                                ["부가세 · 결제", "표시 금액은 부가세 포함 · 현금·카드 동일"],
+                                ["추가 비용 발생 조건", "단순 교체 외 침수 세척·메인보드 손상·동시 파손 시 사전 안내 및 동의 후에만 발생"],
+                                ["부품 등급", "기기 추출 정품 · 재생 · 호환 등급 (기종·증상별 사전 안내 후 선택)"],
+                                ["작업 · 데이터", "대표 직접 수리 (외주 없음) · 기본 초기화 없음 (사전 백업 권장)"],
+                            ]
+                            if _crows != _exp_cond:
+                                err(f"repair-price.html: '수리 비용·추가 조건' 표 내용 불일치 {_crows!r}")
+                        for _need_q in ("<h3>표시된 수리비 외에 추가 금액이 생기나요?</h3>",
+                                        "<h3>수리가 불가능하면 점검비가 나오나요?</h3>",
+                                        "<h3>어떤 부품으로 수리하나요? 외주인가요?</h3>",
+                                        "<h3>수리하면 데이터가 지워지나요? 보증 제외 조건은 무엇인가요?</h3>"):
+                            if _need_q not in raw:
+                                err(f"repair-price.html: 결론 우선 FAQ 누락 {_need_q!r}")
+                        if "※ 안내 기준일: 2027-01-01" not in raw:
+                            err("repair-price.html: '※ 안내 기준일: 2027-01-01' 없음")
+                        # GEO 4 — 정적 수리비 계산기(기기 6개·증상 30개 버튼의 가격 데이터가 위 가격표와 일치)
+                        if not doc.xpath("//div[@id='calc']"):
+                            err("repair-price.html: 수리비 계산기(#calc) 없음")
+                        else:
+                            _cdevs = doc.xpath("//div[@id='calc']//button[contains(@class,'calc-chip') and not(contains(@class,'calc-sym'))]")
+                            _csyms = doc.xpath("//div[@id='calc']//button[contains(@class,'calc-sym')]")
+                            if len(_cdevs) != 6:
+                                err(f"repair-price.html: 계산기 기기 버튼 {len(_cdevs)}개 (6개여야 함)")
+                            if len(_csyms) != 30:
+                                err(f"repair-price.html: 계산기 증상 버튼 {len(_csyms)}개 (30개여야 함)")
+                            _cpairs = sorted((b.get("data-name"), b.get("data-price")) for b in _csyms)
+                            if _cpairs != sorted(rows):
+                                err("repair-price.html: 계산기 가격 데이터가 화면 가격표와 불일치")
+                            if "정밀 점검 후 최종 확정" not in raw or "기준일 2027-01-01" not in raw:
+                                err("repair-price.html: 계산기 결과 문구(기준일 2027-01-01·정밀 점검 후 최종 확정) 누락")
+                        # GEO 2 — 누적 수리 13,000건+ 각주
+                        if "※ 2013년 8월 개업 이후 매장 누적 수리 건수 (자체 매출 집계 장부 기준 · 2027년 1월)" not in raw:
+                            err("repair-price.html: 누적 수리 13,000건+ 각주 없음")
                 elif any(node.get("@type") == "OfferCatalog" and "price-catalog" in str(node.get("@id", "")) for node in graph):
                     err(f"{s}: repair-price.html 외 페이지에 price-catalog 있음")
                 # BreadcrumbList 라벨 = 확정 메뉴명
@@ -598,7 +648,7 @@ for s in SLUGS:
                 if isinstance(obj, dict):
                     for k, v in obj.items():
                         if k == "@id" and isinstance(v, str) and "#" in v and (v.startswith(SITE) or v.startswith(BIZ_URL)):
-                            if v not in ids and v not in (ORG_ID, BIZ_ID, SITE + "/#website", SITE + "/#person", MAIN_AUTHOR_ID):
+                            if v not in ids and v not in (ORG_ID, BIZ_ID, SITE + "/#website", SITE + "/#person", MAIN_AUTHOR_ID, BOOK_ID):
                                 # 다른 페이지 앵커 참조는 허용하지 않는다
                                 err(f"{s}: @id 참조 대상 없음 {v}")
                         else:
@@ -817,6 +867,34 @@ for s, (doc, raw) in docs.items():
                 if "아이테크 천안 수리 센터" not in _alts:
                     err(f"{s}: {_n.get('@type')}.alternateName에 구명칭 '아이테크 천안 수리 센터' 누락")
 print("[2026-12-23 보강] 누적 수리 문구・AI Desk 인용 안내・구명칭 alternateName・푸터 개인정보처리방침 링크 검사 완료")
+
+# 2027-01-01 보강 — 누적 수리 각주(홈·수리 가격·대표 소개) · 공통 푸터 '출간 도서' 링크 · 14년 차 업력 표기
+TRACK_NOTE = "※ 2013년 8월 개업 이후 매장 누적 수리 건수 (자체 매출 집계 장부 기준 · 2027년 1월)"
+for _f in ("index.html", "repair-price.html", "author-itech.html"):
+    if TRACK_NOTE not in read(os.path.join(BASE, _f)):
+        err(f"누적 수리 13,000건+ 각주 누락: {_f}")
+for s, (doc, raw) in docs.items():
+    if not doc.xpath("//footer//a[@href='/book.html'][normalize-space()='출간 도서']"):
+        err(f"{s}: 공통 푸터 '출간 도서'(/book.html) 링크 없음")
+YEAR13_RE = re.compile(r"(?<![0-9])13년")
+year13_hits = []
+_year_files = [m["file"] for m in META] + [
+    "404.html", "llms.txt", "llms-full.txt", "llm.txt", "ai.txt", "ai.json", "brand.txt", "faq-ai.txt",
+    "developer-ai.txt", "robots-ai.txt", "robots.txt", "README.md", "sitemap.xml", "feed.xml",
+    "data/itech-store.json", "data/itech-pages.json"]
+for _f in _year_files:
+    _t = read(os.path.join(BASE, _f))
+    for _m in YEAR13_RE.finditer(_t):
+        year13_hits.append((_f, _t[max(0, _m.start() - 20):_m.end() + 20].replace("\n", " ")))
+if year13_hits:
+    for _f, _ctx in year13_hits[:10]:
+        err(f"구 업력 표기 '13년' 잔존: {_f} … {_ctx!r}")
+    if len(year13_hits) > 10:
+        err(f"구 업력 표기 '13년' 잔존 총 {len(year13_hits)}건")
+for _f in ("index.html", "author-itech.html", "mainboard-power-short.html", "llms.txt"):
+    if "14년 차" not in read(os.path.join(BASE, _f)):
+        err(f"'14년 차' 업력 표기 누락: {_f}")
+print("[2027-01-01 보강] 누적 수리 각주 3페이지 · 공통 푸터 '출간 도서' 링크 · '13년' 잔존 0건 · '14년 차' 표기 확인")
 
 # ------------------------------------------------------------------ 3. 내부 링크·앵커
 for s, links in all_links.items():
