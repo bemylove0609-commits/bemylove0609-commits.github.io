@@ -13,15 +13,15 @@
 
 | 경로 | 내용 |
 |---|---|
-| `index.html` 외 `*.html` | 안내 페이지 54장 (루트 평면, 슬러그 규칙 유지) |
+| `index.html` 외 `*.html` | 안내 페이지 55장 (루트 평면, 슬러그 규칙 유지) |
 | `404.html` | 없는 주소 안내 (`noindex, follow`) |
 | `robots.txt` · `robots-ai.txt` | 검색·AI 크롤러 허용 목록(봇 20종 + `*`) |
 | `llms.txt` · `llms-full.txt` · `llm.txt` | AI용 요약 / 전 페이지 요약 / 영문 축약 |
 | `ai.txt` · `ai.json` · `identity.json` · `brand.txt` · `faq-ai.txt` · `developer-ai.txt` | 허용·금지, 매장 신원, 표기 규칙, 사전 답변, 기술 문맥 |
-| `sitemap.xml` · `feed.xml` | 사이트맵 53개(본진에 canonical을 양보한 `repair-price.html` 제외) / RSS 2.0 54개 |
+| `sitemap.xml` · `feed.xml` | 사이트맵 54개(본진에 canonical을 양보한 `repair-price.html` 제외) / RSS 2.0 55개 |
 | `data/itech-store.json` | 매장 사실 단일 원본 (전화·주소·영업시간·정책·채널) |
 | `data/itech-places.csv` | 매장·주변 거점 좌표 |
-| `data/itech-pages.json` | 페이지 인벤토리 53장 (사이트맵과 동일 — 본진에 canonical을 양보한 `repair-price.html` 제외, 빌드 시 content_*.py에서 생성) |
+| `data/itech-pages.json` | 페이지 인벤토리 54장 (사이트맵과 동일 — 본진에 canonical을 양보한 `repair-price.html` 제외, 빌드 시 content_*.py에서 생성) |
 | `data/naver-archive-1467.json` | 실제 수리 일지 아카이브 목록 데이터 1,467편 (제목·발행일·기종·원문 링크만, 본문 없음) |
 | `assets/style.css` | 단일 스타일시트 (외부 라이브러리 없음) |
 | `images/` | 본인 촬영·본진 공개 미디어 재활용 사진 (EXIF 제거, 리사이즈 최적화) |

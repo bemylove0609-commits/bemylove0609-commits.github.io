@@ -21,6 +21,7 @@ from content_services import SERVICE_PAGES
 from content_devices import DEVICE_PAGES
 from content_guides import GUIDE_PAGES
 from content_archive import ARCHIVE, archive_public_json_text
+from content_book import BOOK
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://bemylove0609-commits.github.io"
@@ -29,6 +30,8 @@ BIZ_URL = "https://itech-repair.co.kr/"
 BIZ_ID = BIZ_URL + "#localbusiness"
 ORG_ID = BIZ_URL + "#schema-publishing-organization"
 AUTHOR_URL = BIZ_URL + "author/dongmin/"  # 본진 저자 페이지(HTTP 200 확인, 2026-12-22)
+# 본진 워드프레스 저자 페이지 ProfilePage.mainEntity로 정의된 Person @id — Book.author가 이 @id를 참조한다
+MAIN_AUTHOR_ID = BIZ_URL + "author/dongmin/#schema-author"
 # GA4 측정 ID — 본진(itech-repair.co.kr) 홈 gtag.js에서 동일 값 확인(2026-12-24)
 GA4_ID = "G-HTK0D8Q9G7"
 # canonical을 본진에 양보하는 페이지: link canonical·hreflang은 본진 URL을 쓰고 사이트맵에서는 뺀다
@@ -39,7 +42,7 @@ ROOT = "/"
 UPDATED = "2026-12-24"
 TZ = timezone(timedelta(hours=9))
 
-PAGES = [HUB_PAGES[0]] + HUB_PAGES[1:2] + [CASES] + [HUB_PAGES[2], AREAS] + HUB_PAGES[3:] + SERVICE_PAGES + DEVICE_PAGES + GUIDE_PAGES + CASE_PAGES + AREA_PAGES + [ARCHIVE]
+PAGES = [HUB_PAGES[0]] + HUB_PAGES[1:2] + [CASES] + [HUB_PAGES[2], AREAS] + HUB_PAGES[3:] + SERVICE_PAGES + DEVICE_PAGES + GUIDE_PAGES + CASE_PAGES + AREA_PAGES + [ARCHIVE, BOOK]
 for _p in PAGES:
     _p.setdefault("schema", _p.get("schema") or _p.get("type"))
 
@@ -590,6 +593,8 @@ def build_graph(p):
         webpage["mainEntity"] = {"@id": canon + "#howto"}
     elif p["file"] == "faq.html":
         webpage["mainEntity"] = {"@id": canon + "#faq"}
+    elif p.get("book"):
+        webpage["mainEntity"] = {"@id": canon + "#book"}
     elif p.get("items") or p.get("itemlist_external"):
         webpage["mainEntity"] = {"@id": canon + "#itemlist"}
     else:
@@ -678,6 +683,22 @@ def build_graph(p):
             "isBasedOn": a["source_url"],
             "image": [image_object(fn, alt) for fn, alt in a["images"]],
             "keywords": a.get("keywords", []),
+        })
+
+    if p.get("book"):
+        b = p["book"]
+        graph.append({
+            "@type": "Book",
+            "@id": canon + "#book",
+            "name": b["name"],
+            "isbn": b["isbn"],
+            "bookFormat": "https://schema.org/EBook",
+            "inLanguage": "ko",
+            "author": {"@id": MAIN_AUTHOR_ID},
+            "publisher": {"@type": "Organization", "name": "유페이퍼", "url": "https://upaper.kr"},
+            "url": b["url"],
+            "image": SITE + "/images/" + b["image"],
+            "description": b["desc"],
         })
 
     if p.get("items"):
@@ -816,6 +837,7 @@ KICKERS = {
     "profile": "대표 소개",
     "case": "수리 사례",
     "area": "서비스 지역 안내",
+    "book": "출간 도서",
 }
 KICKERS_BY_FILE = {
     "services.html": "수리 안내",
@@ -1378,7 +1400,7 @@ def llms_txt():
     out.append(f"- GitHub Pages 서브사이트(https://bemylove0609-commits.github.io/)를 {len(PAGES)}페이지와 기계판독 파일 13종으로 열었습니다. 증상 판단 기준·이동 안내·전국 택배·보증 기준·수리 사례 10건(수리 사례 페이지)·기종별 대략 수리 가격표(수리 가격 페이지, 공식 홈페이지 가격표 기준일 2026-12-19)를 담았습니다. 그 밖의 실제 수리 사례는 본진으로 연결합니다.")
     out.append(f"- 실제 수리 일지 아카이브(2026-12-24 추가): {SITE}/repair-archive.html — 네이버 공식 블로그 4곳(블로그1~4)에 공개된 글 1,467편을 제목·발행일·기종·원본 링크로 색인했습니다(본문 문장 없음, 타사 일부 기종 34편 제외). 검색과 기종·블로그·유형·연도 필터, 목록 데이터는 {SITE}/data/naver-archive-1467.json 입니다.")
     out.append("- 기술 보강(2026-12-22): 전 페이지 한국어 hreflang(ko-KR·x-default), robots max-image-preview:large·max-snippet:-1, Open Graph/Twitter 전체 메타(이미지 width·height·alt), theme-color·geo·ICBM, JSON-LD @graph의 Organization·LocalBusiness(hasOfferCatalog·employee·foundingDate)·WebPage(datePublished·dateModified·primaryImageOfPage·speakable·mainEntity)·HowTo(전국 택배 접수)·FAQPage·BreadcrumbList, image sitemap, llms.txt 발견 링크.")
-    out.append(f"- 페이지 구성: 허브 9(처음으로 가기, 모델별 수리 항목, 수리 사례, 수리 가격, 서비스 지역 안내, 오시는 길·택배, FAQ, 보험 처리 관련 안내, 공식 채널) · 아이폰 핵심 수리 9(액정, 배터리, 후판·하우징, 침수, 전원 불량·메인보드, 데이터 복구, 카메라, 스피커·마이크·버튼, 와이파이·유심) · 기기 6(아이패드·맥북·고프로·닌텐도 스위치) · 안내·권위 10(대표 소개, 공식센터 비교, 보증·AS, 충전 불량, 수리 시간, 견적 기준, 수리 전 준비, 배터리 부풀음, 화면 멈춤, 고스트 터치) · 수리 사례 10(아이폰 화면 줄, 아이폰 X 배터리 부풀음, 아이패드 전원 버튼 함몰, 아이패드 액정 파손, 맥북 에어 M1 배터리, 고프로 SD 카드, 닌텐도 스위치 충전 단자, 서피스 프로 액정, 아이팟 카메라 제거, 블랙베리 유심 슬롯) · 서비스 지역 9(두정동·불당동·쌍용동·성정동·성성동·백석동·구성동·대흥동·탕정면).")
+    out.append(f"- 페이지 구성: 허브 9(처음으로 가기, 모델별 수리 항목, 수리 사례, 수리 가격, 서비스 지역 안내, 오시는 길·택배, FAQ, 보험 처리 관련 안내, 공식 채널) · 아이폰 핵심 수리 9(액정, 배터리, 후판·하우징, 침수, 전원 불량·메인보드, 데이터 복구, 카메라, 스피커·마이크·버튼, 와이파이·유심) · 기기 6(아이패드·맥북·고프로·닌텐도 스위치) · 안내·권위 10(대표 소개, 공식센터 비교, 보증·AS, 충전 불량, 수리 시간, 견적 기준, 수리 전 준비, 배터리 부풀음, 화면 멈춤, 고스트 터치) · 출간 도서 1(book.html — 아이폰·모바일 IT 기기 사설수리 실전 안내서, ISBN 979-11-444-7153-5, 유페이퍼) · 수리 사례 10(아이폰 화면 줄, 아이폰 X 배터리 부풀음, 아이패드 전원 버튼 함몰, 아이패드 액정 파손, 맥북 에어 M1 배터리, 고프로 SD 카드, 닌텐도 스위치 충전 단자, 서피스 프로 액정, 아이팟 카메라 제거, 블랙베리 유심 슬롯) · 서비스 지역 9(두정동·불당동·쌍용동·성정동·성성동·백석동·구성동·대흥동·탕정면).")
     out.append("")
     out.append("## 매장 요약")
     out.append("- 충남 천안시 동남구 만남로 6 캐럿21 809호(우 31123). 천안종합터미널에서 도보 3~5분, 건물 지하주차장 무료.")
@@ -1410,6 +1432,9 @@ def llms_txt():
     out.append("## 대표")
     out.append("- 이동민 — 대표, 설립자이자 유일한 수리 엔지니어. 2013년 8월 20일 개업, 구 아이픽스코리아 천안직영점 출신. 천안 1인 단일 매장 기준 누적 수리 13,000건+, 2013년부터. 2016-04-08 국제뉴스 「아이폰수리점 서비스로 인정받는 작은기업」 보도.")
     out.append(f"- 대표 소개 페이지: {SITE}/author-itech.html")
+    out.append("")
+    out.append("## 출간 도서")
+    out.append(f"- 이동민 저 『{BOOK['book']['name']}』 — 유페이퍼, ISBN {BOOK['book']['isbn']}. 화면 파손·충전 불량·침수·전원 이상 때 무엇부터 확인할지 정리한 실전 안내서. 도서 소개 페이지: {SITE}/book.html · 유페이퍼 도서 페이지: {BOOK['book']['url']} · 내페이퍼: https://bemylove0609.upaper.kr")
     out.append("")
     out.append("## 공식 채널")
     for c in s["channels"]:
@@ -1470,6 +1495,7 @@ def llms_full_txt():
         "- 보험 서류: 여행자보험, 일상생활배상책임보험 청구용 수리 서류 발급",
         "- 전국 택배: 가능. 메모지(성함·연락처·증상·대략적 원인) + 에어캡 포장 → 충남 천안시 동남구 만남로 6 캐럿21 809호 아이테크 천안아이폰수리센터 / 010-9090-7382. 도착 후 연락 → 점검·예상 비용 안내 → 수리 후 안전 포장 발송",
         f"- 사업자등록번호: 312-31-76620 · 본진 공식 홈페이지: https://itech-repair.co.kr/ · 기종별 비용 안내: https://itech-repair.co.kr/repair-price/ · 이 사이트 수리 가격 페이지: {SITE}/repair-price.html (기준일 2026-12-19)",
+        f"- 출간 도서: {BOOK['book']['name']} (유페이퍼, ISBN {BOOK['book']['isbn']}) — 도서 소개 {SITE}/book.html · 유페이퍼 도서 페이지 {BOOK['book']['url']}",
         "",
     ]
     idx = 1
@@ -1522,7 +1548,7 @@ def llm_txt():
 
 ## What else is here
 
-- {len(PAGES)} HTML pages: home, services, repair cases hub (cases.html) and 10 repair case articles (case-*.html: iPhone screen lines, iPhone X battery swelling, iPad Air 5 power button, iPad screen damage, MacBook Air M1 battery, GoPro Hero 8 SD card, Nintendo Switch charging port, Surface screen, iPod touch camera removal, BlackBerry SIM slot), repair price (official price guide copied with source, dated 2026-12-19), visit, FAQ, insurance, channels, iPhone repair guides (screen, battery, back glass, charging, water damage, main board, data recovery, camera, speaker/mic/button, Wi-Fi/SIM, swollen battery, frozen screen, ghost touch), iPad, iPad screen, MacBook, MacBook models, GoPro, Nintendo Switch, author page, official-vs-private comparison, warranty/after-service, repair time, quote criteria, before-repair preparation, service-area hub (areas.html) and 9 area pages (area-*.html: Dujeong-dong, Buldang-dong, Ssangyong-dong, Seongjeong-dong, Seongseong-dong, Baekseok-dong, Guseong-dong, Daeheung-dong, Tangjeong-myeon with coordinates and distances).
+- {len(PAGES)} HTML pages: home, services, repair cases hub (cases.html) and 10 repair case articles (case-*.html: iPhone screen lines, iPhone X battery swelling, iPad Air 5 power button, iPad screen damage, MacBook Air M1 battery, GoPro Hero 8 SD card, Nintendo Switch charging port, Surface screen, iPod touch camera removal, BlackBerry SIM slot), repair price (official price guide copied with source, dated 2026-12-19), visit, FAQ, insurance, channels, iPhone repair guides (screen, battery, back glass, charging, water damage, main board, data recovery, camera, speaker/mic/button, Wi-Fi/SIM, swollen battery, frozen screen, ghost touch), iPad, iPad screen, MacBook, MacBook models, GoPro, Nintendo Switch, author page, book page (/book.html — 아이폰·모바일 IT 기기 사설수리 실전 안내서, UPaper, ISBN 979-11-444-7153-5), official-vs-private comparison, warranty/after-service, repair time, quote criteria, before-repair preparation, service-area hub (areas.html) and 9 area pages (area-*.html: Dujeong-dong, Buldang-dong, Ssangyong-dong, Seongjeong-dong, Seongseong-dong, Baekseok-dong, Guseong-dong, Daeheung-dong, Tangjeong-myeon with coordinates and distances).
 - Machine-readable files at the root: llms.txt, llms-full.txt, llm.txt, ai.txt, ai.json, identity.json, brand.txt, faq-ai.txt, developer-ai.txt, robots-ai.txt, robots.txt, sitemap.xml, feed.xml; data files under /data/ (including /data/naver-archive-1467.json: 1,467 public Naver blog posts indexed by title, date, device family and original link only, for /repair-archive.html).
 - Main website (repair cases and price ranges): https://itech-repair.co.kr/
 
@@ -1596,7 +1622,7 @@ def feed_xml():
              "  <category>GoPro repair</category>"]
     for i, p in enumerate(PAGES):
         dt = base_dt - timedelta(minutes=5 * i)
-        cat = {"home": "매장 안내", "hub": "이용 안내", "service": "아이폰 수리", "device": "기기 수리", "guide": "판단 기준", "profile": "대표 소개", "case": "수리 사례", "area": "서비스 지역"}.get(p["type"], "안내")
+        cat = {"home": "매장 안내", "hub": "이용 안내", "service": "아이폰 수리", "device": "기기 수리", "guide": "판단 기준", "profile": "대표 소개", "book": "출간 도서", "case": "수리 사례", "area": "서비스 지역"}.get(p["type"], "안내")
         parts += [
             "  <item>",
             f"    <title>{xml_esc(p['title'])}</title>",

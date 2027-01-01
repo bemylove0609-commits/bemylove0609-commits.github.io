@@ -51,6 +51,7 @@ BIZ_URL = "https://itech-repair.co.kr/"
 BIZ_ID = BIZ_URL + "#localbusiness"
 ORG_ID = BIZ_URL + "#schema-publishing-organization"
 AUTHOR_URL = BIZ_URL + "author/dongmin/"  # 본진 저자 페이지(HTTP 200 확인, 2026-12-22)
+MAIN_AUTHOR_ID = BIZ_URL + "author/dongmin/#schema-author"  # 본진 ProfilePage.mainEntity Person @id — Book.author 참조
 GSC_META = "-XtlcKJPE5gcmYBiEQshGPLZocR4W26OSQh1jVn499o"
 NAVER_META = "8e4d35d8b62b9a0aa278cb8a8e189b25252e48b1"
 DAUM_HASH = "#DaumWebMasterTool:e039bedc8246884e7e140989715a1ea3ef82bddd0d5b83f07c281280539af887:ANvGM16H7lreemQleAEgWQ=="
@@ -328,6 +329,8 @@ for s in SLUGS:
                 # 예상 mainEntity @id
                 if meta["type"] == "profile":
                     exp_me = SITE + "/#person"
+                elif meta["type"] == "book":
+                    exp_me = meta["url"] + "#book"
                 elif meta["type"] == "case":
                     exp_me = meta["url"] + "#article"
                 elif meta["type"] == "area":
@@ -344,6 +347,38 @@ for s in SLUGS:
                     exp_me = BIZ_ID
                 if (wp.get("mainEntity") or {}).get("@id") != exp_me:
                     err(f"{s}: WebPage mainEntity 불일치 {(wp.get('mainEntity') or {}).get('@id')!r} != {exp_me!r}")
+                # 출간 도서 페이지 — Book 스키마(본진 Person @id 연결), 가격·무료 관련 문구·속성 금지
+                if meta["type"] == "book":
+                    bks = types.get("Book") or []
+                    if not bks:
+                        err(f"{s}: Book 스키마 없음")
+                    else:
+                        bk = bks[0]
+                        for bkf in ("@id", "name", "isbn", "author", "publisher", "url", "inLanguage", "image", "description"):
+                            if not bk.get(bkf):
+                                err(f"{s}: Book {bkf} 비어 있음")
+                        if bk.get("@id") != meta["url"] + "#book":
+                            err(f"{s}: Book @id 오류 {bk.get('@id')!r}")
+                        if bk.get("isbn") != "979-11-444-7153-5":
+                            err(f"{s}: Book isbn 불일치 {bk.get('isbn')!r}")
+                        if (bk.get("author") or {}).get("@id") != MAIN_AUTHOR_ID:
+                            err(f"{s}: Book.author가 본진 Person @id가 아님 {(bk.get('author') or {}).get('@id')!r}")
+                        if (bk.get("publisher") or {}).get("name") != "유페이퍼":
+                            err(f"{s}: Book.publisher 불일치 {(bk.get('publisher') or {}).get('name')!r}")
+                        if bk.get("url") != "https://bemylove0609.upaper.kr/content/1237055":
+                            err(f"{s}: Book.url 불일치 {bk.get('url')!r}")
+                        if bk.get("inLanguage") != "ko":
+                            err(f"{s}: Book.inLanguage != ko")
+                        if "offers" in bk or "isAccessibleForFree" in bk:
+                            err(f"{s}: Book에 offers/isAccessibleForFree 금지")
+                    # 본문·JSON-LD(text)에는 무료/0원 관련 문구 금지. 사이트 공통 푸터의 '건물 지하주차장 무료'(주차 안내)는 기존 푸터라 제외한다.
+                    _book_scan = " ".join(doc.xpath("//article//text()")) + " " + "".join(scripts)
+                    for tok in ("0원", "무료", "isAccessibleForFree"):
+                        if tok in _book_scan:
+                            err(f"{s}: 출간 도서 페이지 본문·JSON-LD에 금지 문구 '{tok}' 발견")
+                    for tok in ("0원", "isAccessibleForFree"):
+                        if tok in raw:
+                            err(f"{s}: 출간 도서 페이지에 금지 문구 '{tok}' 발견")
                 # Organization 심화
                 org = types["Organization"][0]
                 for ok in ("name", "legalName", "description", "url", "logo", "image", "foundingDate", "founder", "contactPoint", "sameAs"):
@@ -563,7 +598,7 @@ for s in SLUGS:
                 if isinstance(obj, dict):
                     for k, v in obj.items():
                         if k == "@id" and isinstance(v, str) and "#" in v and (v.startswith(SITE) or v.startswith(BIZ_URL)):
-                            if v not in ids and v not in (ORG_ID, BIZ_ID, SITE + "/#website", SITE + "/#person"):
+                            if v not in ids and v not in (ORG_ID, BIZ_ID, SITE + "/#website", SITE + "/#person", MAIN_AUTHOR_ID):
                                 # 다른 페이지 앵커 참조는 허용하지 않는다
                                 err(f"{s}: @id 참조 대상 없음 {v}")
                         else:
@@ -955,7 +990,7 @@ if len(META) < 20:
 for m in META:
     if m["url"] not in canon_set:
         err(f"pages.json URL 형식 오류 {m['url']}")
-    if m["updated"] not in ("2026-12-23", "2026-12-24"):
+    if m["updated"] not in ("2026-12-23", "2026-12-24", "2027-01-01"):
         warn(f"{m['file']}: updated {m['updated']}")
 
 # ------------------------------------------------------------------ 5b. 실제 수리 일지 아카이브 (1,467편 · 브랜드 0건)

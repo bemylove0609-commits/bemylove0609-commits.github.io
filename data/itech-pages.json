@@ -687,5 +687,18 @@
   "updated": "2026-12-24",
   "faq_count": 0,
   "has_service": false
+ },
+ {
+  "file": "book.html",
+  "url": "https://bemylove0609-commits.github.io/book.html",
+  "path": "/book.html",
+  "title": "출간 도서 · 아이폰·모바일 IT 기기 사설수리 실전 안내서 (ISBN 979-11-444-7153-5) — 아이테크 천안아이폰수리센터",
+  "h1": "출간 도서 — 아이폰·모바일 IT 기기 사설수리 실전 안내서",
+  "type": "book",
+  "priority": "0.8",
+  "changefreq": "monthly",
+  "updated": "2027-01-01",
+  "faq_count": 0,
+  "has_service": false
  }
 ]
