@@ -51,6 +51,22 @@
   "현금"
  ],
  "paymentNote": "결제 방법에 따른 비용 차등 없음",
+ "pricingPolicy": {
+  "taxIncluded": true,
+  "taxNote": "표시 금액은 부가세 포함",
+  "paymentSamePrice": "현금·카드·계좌입금 동일 금액",
+  "partsGrades": [
+   "기기 추출 정품",
+   "재생",
+   "호환"
+  ],
+  "partsGradesNote": "기종·증상별 사전 안내 후 선택",
+  "inspectionFeeIfNotRepairable": "0원 (무료)",
+  "extraCostConditions": "단순 교체 외 침수 세척·메인보드 손상·동시 파손 시 사전 안내 및 동의 후에만 발생",
+  "priceTableReferenceDate": "2026-12-19",
+  "conditionsReferenceDate": "2027-01-01"
+ },
+ "trackRecordBasis": "2013년 8월 개업 이후 매장 누적 수리 건수 (자체 매출 집계 장부 기준 · 2027년 1월)",
  "warranty": "수리 부품·작업 기준 1달(30일). 이용자 과실로 인한 파손·불량은 보증 제외. 간단한 재작업은 보통 무료.",
  "insurance": [
   "여행자보험",

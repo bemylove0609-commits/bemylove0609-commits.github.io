@@ -895,6 +895,17 @@ for _f in ("index.html", "author-itech.html", "mainboard-power-short.html", "llm
     if "14년 차" not in read(os.path.join(BASE, _f)):
         err(f"'14년 차' 업력 표기 누락: {_f}")
 print("[2027-01-01 보강] 누적 수리 각주 3페이지 · 공통 푸터 '출간 도서' 링크 · '13년' 잔존 0건 · '14년 차' 표기 확인")
+# 2027-01-01 AI 파일 동기화 — 부가세 포함·현금/카드 동일 · 부품 등급 3종 · 누적 수리 각주 · 수리 비용·추가 조건 기준일
+AI_SYNC_NEEDS = ("부가세 포함", "기기 추출 정품", "재생", "호환", "자체 매출 집계 장부 기준 · 2027년 1월", "2027-01-01")
+for _f in ("llms.txt", "llms-full.txt", "ai.txt", "ai.json", "identity.json", "brand.txt", "data/itech-store.json"):
+    _t = read(os.path.join(BASE, _f))
+    for _need in AI_SYNC_NEEDS:
+        if _need not in _t:
+            err(f"2027-01-01 AI 파일 동기화 누락: {_f} — {_need!r}")
+for _need in ("VAT", "기기 추출 정품", "재생", "호환", "2027-01-01", "January 2027"):
+    if _need not in read(os.path.join(BASE, "llm.txt")):
+        err(f"2027-01-01 AI 파일 동기화 누락: llm.txt — {_need!r}")
+print("[2027-01-01 AI 동기화] 부가세 포함·현금/카드 동일 · 부품 등급 3종 · 누적 수리 각주 · 안내 기준일 2027-01-01 확인")
 
 # ------------------------------------------------------------------ 3. 내부 링크·앵커
 for s, links in all_links.items():
