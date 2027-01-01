@@ -5,7 +5,7 @@
 (https://bemylove0609.upaper.kr/content/1237055)에서 2027-01-01 확인한 내용만 적는다.
 가격·무료 여부에 관한 문구와 속성(offers, isAccessibleForFree)은 넣지 않는다.
 """
-from content_common import (PH, WP, img, tbl, notes, note, cta, back)
+from content_common import (PH, WP, tbl, notes, note, cta, back)
 
 UPDATED = "2027-01-01"
 
@@ -35,7 +35,10 @@ BOOK = {
         "desc": "화면 파손, 충전 불량, 침수, 전원 이상 같은 모바일·IT 기기 고장 앞에서 무엇부터 확인해야 하는지 정리한 실전 안내서. 아이폰·아이패드·맥북·닌텐도 스위치·고프로 사용자와 수리 상담을 준비하는 사람을 위한 점검·선택 기준 안내.",
     },
     "body": f"""
-{img("book-cover.jpg", "아이폰·모바일 IT 기기 사설수리 실전 안내서 표지 — 아이테크 천안아이폰수리센터 대표 이동민 지음, 유페이퍼", priority=True, caption=" 아이폰·모바일 IT 기기 사설수리 실전 안내서 표지 — 저자 이동민, 유페이퍼", style="width:300px;max-width:100%;height:auto")}
+<figure class="photo" style="width:300px;max-width:100%">
+  <img src="{PH}images/book-cover.jpg" alt="아이폰·모바일 IT 기기 사설수리 실전 안내서 표지 — 아이테크 천안아이폰수리센터 대표 이동민 지음, 유페이퍼" width="300" height="428" fetchpriority="high" loading="eager" decoding="async" class="photo" style="width:100%;height:auto">
+  <figcaption> 아이폰·모바일 IT 기기 사설수리 실전 안내서 표지 — 저자 이동민, 유페이퍼</figcaption>
+</figure>
 
 <h2>책 소개</h2>
 <p>화면이 깨졌거나 충전이 되지 않고, 물에 빠지거나 전원이 들어오지 않을 때 무엇부터 확인해야 하는지 정리한 안내서입니다. 기기를 분해하지 않고 겉에서 확인할수 있는 방법부터 백업과 개인정보 보호 체크리스트, 공식 서비스센터와 사설 수리점을 고르는 기준, 수리를 서두르지 말아야 하는 상황까지 단계별로 다룹니다.</p>
